@@ -12,7 +12,7 @@
   // ── TOOLS DATA — Naya tool add karna ho toh yahan add karo ──
   const TOOLS = [
     // IMAGE TOOLS
-    { name: "Background Remover",      desc: "Remove backgrounds with AI. Download as PNG.",          icon: "🖼️", category: "image",      href: "https://bg.toolyfi.com" },
+    { name: "Background Remover",      desc: "Remove backgrounds with AI. Download as PNG.",          icon: "🖼️", category: "image",      href: "bg-remover-object-detection.html" },
     { name: "Image Resizer",           desc: "Resize images to any size instantly.",                   icon: "📐", category: "image",      href: "image-resizer.html" },
     { name: "Image Compressor",        desc: "Reduce image size without quality loss.",                icon: "🗜️", category: "image",      href: "image-compressor.html" },
 

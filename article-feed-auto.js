@@ -10,7 +10,7 @@ const ARTICLES = [
     tag: '🤖 AI TRENDS',
     tagBg: '#7c3aed',
     image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&h=400&fit=crop',
-    link: 'updatesworld/economic-trends-ai.html',
+    link: 'prompt-generator.html',
     category: 'Technology',
     published: new Date('2026-04-15T10:00:00'),
     keywords: ['AI', 'trends', '2026', 'technology', 'future']
@@ -22,7 +22,7 @@ const ARTICLES = [
     tag: '💻 REMOTE WORK',
     tagBg: '#059669',
     image: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=600&h=400&fit=crop',
-    link: 'updatesworld/best-free-ai-tools-2026.html',
+    link: 'ai-tool-finder.html',
     category: 'Productivity',
     published: new Date('2026-04-10T09:30:00'),
     keywords: ['remote work', 'tools', 'productivity', 'collaboration']
