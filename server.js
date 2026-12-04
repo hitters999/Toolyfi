@@ -13,7 +13,7 @@ const GONE_PREFIXES = registry.gonePrefixes || [];
 const NOINDEX_SET = new Set(registry.intentionalNoindex || []);
 
 // Protect internal, config, and script paths from public static exposure
-const BLOCKED_PREFIXES = ['/.git', '/.github', '/scripts/', '/reddit/', '/node_modules/'];
+const BLOCKED_PREFIXES = ['/.git', '/.github', '/scripts/', '/reddit/', '/node_modules/', '/public/'];
 const BLOCKED_EXACT = new Set([
   '/server.js',
   '/package.json',

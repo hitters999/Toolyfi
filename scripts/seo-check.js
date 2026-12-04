@@ -15,7 +15,7 @@ const ROOT = path.resolve(__dirname, '..');
 const registry = JSON.parse(fs.readFileSync(path.join(__dirname, 'url-registry.json'), 'utf8'));
 const ORIGIN = registry.canonicalOrigin || 'https://toolyfi.com';
 
-const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', '.aistudio', 'scripts', 'reddit', 'images']);
+const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', '.aistudio', 'scripts', 'reddit', 'images', 'public']);
 const REDIRECTS = registry.redirects || {};
 const GONE_LIST = registry.gone || [];
 const GONE_PREFIXES = registry.gonePrefixes || [];
@@ -344,7 +344,7 @@ async function main() {
     }
 
     // Test protected internal paths return 404
-    for (const priv of ['/server.js', '/package.json', '/scripts/url-registry.json', '/_redirects']) {
+    for (const priv of ['/server.js', '/package.json', '/scripts/url-registry.json', '/_redirects', '/public/assets/aistudio/Screenshot_2026_1204_235527_5f0a1ec7.jpg']) {
       const res = await httpRequest(port, priv);
       if (res.status !== 404) fail(`Protected path exposed (${res.status}): ${priv}`);
     }

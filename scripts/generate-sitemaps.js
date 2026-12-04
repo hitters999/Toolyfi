@@ -13,7 +13,7 @@ const ROOT = path.resolve(__dirname, '..');
 const registry = JSON.parse(fs.readFileSync(path.join(__dirname, 'url-registry.json'), 'utf8'));
 const ORIGIN = registry.canonicalOrigin || 'https://toolyfi.com';
 
-const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', '.aistudio', 'scripts', 'reddit', 'images']);
+const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', '.aistudio', 'scripts', 'reddit', 'images', 'public']);
 const REDIRECT_PATHS = new Set(Object.keys(registry.redirects || {}));
 const GONE_PATHS = new Set(registry.gone || []);
 const GONE_PREFIXES = registry.gonePrefixes || [];
