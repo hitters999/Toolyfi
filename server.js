@@ -30,7 +30,9 @@ const BLOCKED_EXACT = new Set([
 const INDEX_ALIASES = new Map([
   ['/index.html', '/'],
   ['/15-Seconds-For-ALLAH/index.html', '/15-Seconds-For-ALLAH/'],
-  ['/pt-br/calculadora-shopee/index.html', '/pt-br/calculadora-shopee/']
+  ['/pt-br/calculadora-shopee/index.html', '/pt-br/calculadora-shopee/'],
+  ['/pt-br/calculadora-mercado-livre/index.html', '/pt-br/calculadora-mercado-livre/'],
+  ['/pt-br/calculadora-tiktok-shop/index.html', '/pt-br/calculadora-tiktok-shop/']
 ]);
 
 app.set('trust proxy', true);
