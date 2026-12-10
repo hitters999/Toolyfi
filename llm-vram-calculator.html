@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM VRAM Calculator: GPU &amp; GGUF Memory Estimator | Toolyfi</title>
+  <meta name="description" content="Estimate local LLM VRAM for Llama, Qwen, DeepSeek &amp; Gemma across FP16, Q8 and Q4_K_M quants, KV cache context length, and GPU or Apple Silicon fit." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://toolyfi.com/llm-vram-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Toolyfi" />
+  <meta property="og:title" content="LLM VRAM Calculator: GPU &amp; GGUF Memory Estimator | Toolyfi" />
+  <meta property="og:description" content="Calculate model weights, GQA-aware KV cache, and runtime VRAM overhead for Ollama, llama.cpp, and vLLM on NVIDIA GPUs and Apple Silicon." />
+  <meta property="og:url" content="https://toolyfi.com/llm-vram-calculator.html" />
+  <meta property="og:image" content="https://toolyfi.com/logo1.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LLM VRAM Calculator: GPU &amp; GGUF Memory Estimator | Toolyfi" />
+  <meta name="twitter:description" content="Check whether Llama, Qwen, DeepSeek, or Gemma fits in your GPU VRAM or Mac unified memory across FP16, Q8, and Q4_K_M." />
+  <meta name="twitter:image" content="https://toolyfi.com/logo1.png" />
+  <meta name="theme-color" content="#172437" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/images/pwa-icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://toolyfi.com/llm-vram-calculator.html#app",
+        "name": "Toolyfi LLM VRAM & Local GPU Fit Calculator",
+        "url": "https://toolyfi.com/llm-vram-calculator.html",
+        "description": "Browser-local VRAM calculator for estimating open-weight LLM model weights, GQA KV cache memory, and runtime overhead across GGUF quantizations and GPU hardware.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "en",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": { "@type": "Organization", "name": "Toolyfi", "url": "https://toolyfi.com/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolyfi.com/" },
+          { "@type": "ListItem", "position": 2, "name": "LLM API Cost Calculator", "item": "https://toolyfi.com/llm-api-cost-calculator.html" },
+          { "@type": "ListItem", "position": 3, "name": "LLM VRAM Calculator", "item": "https://toolyfi.com/llm-vram-calculator.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much VRAM do I need to run an 8B or 70B LLM locally?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At 4-bit GGUF quantization (Q4_K_M, roughly 4.8 bits per parameter including metadata), an 8B model needs around 4.5 GB for weights plus KV cache and CUDA/Metal overhead (fitting comfortably on 8 GB to 12 GB GPUs). A 70B Q4_K_M model needs roughly 40 GB for weights alone, so 48 GB VRAM or a 64 GB Mac is typical."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does increasing context length dramatically raise VRAM usage?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every token in your active context stores Key and Value tensors across every transformer layer. Going from 4K to 64K or 128K context multiplies KV cache memory by 16x to 32x, even with Grouped Query Attention (GQA) or Q8_0 KV cache quantization."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Apple Silicon unified memory compare to NVIDIA GPU VRAM?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Apple Silicon Macs share unified memory between macOS and the GPU. By default, macOS allocates roughly 70% to 75% of total unified RAM as wired GPU memory unless overridden, so a 36 GB Mac usually leaves around 26 GB to 27 GB comfortably usable for local LLMs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this VRAM calculator send data to an external server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All weight, KV cache, and hardware fit calculations happen locally in your browser."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --ivory: #faf8f4;
+      --paper: #ffffff;
+      --ink: #172437;
+      --muted: #5b6779;
+      --coral: #ef6c54;
+      --line: #e4ddd3;
+      --soft: #f2ece3;
+      --navy-panel: #172437;
+      --sage: #e4efe8;
+      --green: #166534;
+      --amber: #b45309;
+      --red: #b91c1c;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ivory: #0f172a;
+        --paper: #172236;
+        --ink: #f1ede6;
+        --muted: #a6b2c4;
+        --line: #29364f;
+        --soft: #1d2a42;
+        --sage: #1a2d2b;
+        --green: #86efac;
+        --amber: #fcd34d;
+        --red: #fca5a5;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .serif { font-family: "Fraunces", Georgia, serif; letter-spacing: -0.02em; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+    em { font-style: italic; color: var(--coral); }
+
+    header { border-bottom: 1px solid var(--line); background: var(--paper); }
+    header .wrap { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-size: 24px; font-weight: 700; }
+    .brand img { height: 34px; width: auto; display: block; }
+    nav { display: flex; align-items: center; gap: 8px; }
+    nav a { text-decoration: none; color: var(--ink); font-size: 13px; font-weight: 600; padding: 8px 10px; white-space: nowrap; }
+    nav a:hover { text-decoration: underline; }
+    nav a.nav-cta { background: var(--coral); color: #fff; padding: 8px 14px; font-weight: 700; }
+    nav a.nav-cta:hover { text-decoration: none; }
+
+    .hero { padding: 38px 0 28px; }
+    .crumb { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+    .crumb a { color: var(--ink); text-decoration: none; }
+    .crumb a:hover { text-decoration: underline; }
+    .hero h1 { font-size: clamp(32px, 5.2vw, 54px); line-height: 1.06; margin: 0 0 14px; max-width: 17em; }
+    .hero p { color: var(--muted); max-width: 52em; margin: 0 0 16px; }
+    .meta-strip { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--muted); }
+
+    .notice { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper); padding: 13px 0; font-size: 13px; color: var(--muted); }
+    .notice strong { color: var(--ink); }
+
+    .workspace { background: var(--navy-panel); color: #f6f3ee; padding: 40px 0 54px; }
+    .workspace-head h2 { font-size: clamp(26px, 4vw, 38px); margin: 0 0 6px; }
+    .workspace-head p { color: #b7c2d6; margin: 0 0 22px; max-width: 50em; }
+
+    .grid-layout { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 920px) { .grid-layout { grid-template-columns: 1.12fr 0.88fr; align-items: start; } }
+
+    .panel, .summary-panel {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 22px;
+    }
+    .panel h3, .summary-panel h3 { margin: 0 0 14px; font-size: 19px; }
+
+    .preset-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .preset-btn {
+      font: 600 12px "Plus Jakarta Sans", sans-serif;
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .preset-btn:hover, .preset-btn.active { border-color: var(--coral); background: var(--soft); }
+
+    .field-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 560px) { .field-grid { grid-template-columns: 1fr 1fr; } }
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    input[type="number"], select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      color: var(--ink);
+      font: 600 14px "Plus Jakarta Sans", sans-serif;
+    }
+    input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--coral);
+      outline-offset: 2px;
+    }
+
+    .ctx-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .ctx-btn {
+      font: 600 11.5px "JetBrains Mono", monospace;
+      padding: 4px 8px;
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .ctx-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .summary-panel { background: var(--sage); }
+    .status-banner {
+      display: inline-block;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+    }
+    .status-ok { color: var(--green); }
+    .status-warn { color: var(--amber); }
+    .status-fail { color: var(--red); }
+
+    .kpi-hero { font-size: clamp(34px, 6vw, 52px); line-height: 1.05; margin: 4px 0 6px; }
+    .kpi-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+
+    .bar-wrap { background: var(--paper); border: 1px solid var(--line); padding: 12px; margin-bottom: 16px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+    .bar-track { height: 18px; background: var(--ivory); border: 1px solid var(--line); display: flex; overflow: hidden; }
+    .seg-weights { background: #1d4ed8; height: 100%; }
+    .seg-kv { background: #ef6c54; height: 100%; }
+    .seg-over { background: #64748b; height: 100%; }
+    .bar-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font-size: 11.5px; color: var(--muted); }
+    .dot { display: inline-block; width: 9px; height: 9px; margin-right: 5px; }
+
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: 16px; }
+    .kpi-cell { background: var(--paper); padding: 12px; }
+    .kpi-cell small { display: block; font-size: 11.5px; color: var(--muted); }
+    .kpi-cell strong { font-size: 17px; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      font: 700 13px "Plus Jakarta Sans", sans-serif;
+      padding: 11px 16px;
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .btn.primary { background: var(--ink); color: #fff; }
+
+    .table-card {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      margin-top: 22px;
+      padding: 20px;
+    }
+    .table-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .table-head h3 { margin: 0; font-size: 20px; }
+    .scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 10px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+    th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    th:nth-child(n+3), td:nth-child(n+3) { text-align: right; }
+    tr.active-row { background: var(--soft); font-weight: 700; }
+
+    .guide { padding: 48px 0; }
+    .guide h2 { font-size: clamp(24px, 4vw, 34px); margin: 0 0 12px; }
+    .guide h3 { font-size: 20px; margin: 24px 0 8px; }
+    .guide p, .guide li { color: var(--muted); max-width: 56em; }
+    .guide ul { padding-left: 20px; }
+    .related-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 18px; }
+    @media (min-width: 680px) { .related-grid { grid-template-columns: repeat(3, 1fr); } }
+    .related-card {
+      display: block;
+      padding: 16px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .related-card:hover { border-color: var(--coral); }
+    .related-card strong { display: block; margin-bottom: 4px; }
+    .related-card span { font-size: 13px; color: var(--muted); }
+
+    details { border-top: 1px solid var(--line); padding: 14px 0; }
+    details:last-of-type { border-bottom: 1px solid var(--line); }
+    summary { font-weight: 700; cursor: pointer; }
+    details p { margin: 10px 0 0; }
+
+    footer { border-top: 1px solid var(--line); padding: 24px 0; font-size: 13px; color: var(--muted); }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .footer-links a { color: var(--ink); text-decoration: none; }
+    .footer-links a:hover { text-decoration: underline; }
+    @media (max-width: 680px) { nav a.hide-sm { display: none; } }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand serif" href="https://toolyfi.com/" aria-label="Toolyfi Home">
+      <img src="logo.png" alt="Toolyfi" />
+      <span>Tooly<em>fi</em></span>
+    </a>
+    <nav aria-label="Primary Navigation">
+      <a href="#calculator">Calculator</a>
+      <a class="hide-sm" href="llm-api-cost-calculator.html">API Cost</a>
+      <a class="hide-sm" href="prompt-generator.html">Prompt Generator</a>
+      <a class="nav-cta" href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="crumb"><a href="index.html">Home</a> / <a href="index.html#directory">AI Tools</a> / LLM VRAM Calculator</div>
+      <h1 class="serif">Local LLM <em>VRAM Calculator</em> &amp; GPU Fit Estimator</h1>
+      <p>Estimate exact GPU VRAM or Apple Silicon unified memory needed to run Llama, Qwen, DeepSeek, Gemma, and Mistral locally with Ollama, llama.cpp, or vLLM—including GGUF quantization, GQA KV cache, and runtime buffers.</p>
+      <div class="meta-strip">
+        <span>100% browser-local</span>
+        <span aria-hidden="true">·</span>
+        <span>GQA-aware KV cache</span>
+        <span aria-hidden="true">·</span>
+        <span>GGUF &amp; FP16 matrix</span>
+        <span aria-hidden="true">·</span>
+        <span>NVIDIA &amp; Apple Silicon presets</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="notice">
+    <div class="wrap">
+      <strong>Sizing note:</strong> Memory footprints vary slightly by GGUF imatrix vs standard quant, FlashAttention enabled, and CUDA/Metal driver reservations. Keep roughly 10% headroom for stable token generation.
+    </div>
+  </div>
+
+  <section class="workspace" id="calculator">
+    <div class="wrap">
+      <div class="workspace-head">
+        <h2 class="serif">Model, Quantization &amp; <em>GPU Target</em></h2>
+        <p>Pick a popular open-weight model or enter custom parameters to see weights, KV cache, and maximum context length on your hardware.</p>
+      </div>
+
+      <div class="grid-layout">
+        <div class="panel">
+          <h3>Model &amp; Runtime Configuration</h3>
+          <div class="preset-bar" aria-label="Model presets">
+            <button type="button" class="preset-btn active" data-model="llama8b">Llama 3.1 8B</button>
+            <button type="button" class="preset-btn" data-model="qwen14b">Qwen 2.5 / 3 14B</button>
+            <button type="button" class="preset-btn" data-model="gemma27b">Gemma 3 27B</button>
+            <button type="button" class="preset-btn" data-model="qwen32b">Qwen 32B / DeepSeek R1</button>
+            <button type="button" class="preset-btn" data-model="llama70b">Llama 3.3 / R1 70B</button>
+            <button type="button" class="preset-btn" data-model="deepseek671b">DeepSeek V3/R1 671B</button>
+          </div>
+
+          <div class="field-grid">
+            <div>
+              <label for="paramsB">Model parameters (Billions)</label>
+              <input id="paramsB" type="number" min="0.5" step="0.5" value="8" />
+            </div>
+            <div>
+              <label for="quantSelect">Weight quantization</label>
+              <select id="quantSelect">
+                <option value="32">FP32 (32-bit, ~4.0 B/param)</option>
+                <option value="16">FP16 / BF16 (16-bit, 2.0 B/param)</option>
+                <option value="8.5">Q8_0 (8-bit GGUF, ~1.06 B/param)</option>
+                <option value="6.57">Q6_K (6-bit GGUF, ~0.82 B/param)</option>
+                <option value="5.68">Q5_K_M (5-bit GGUF, ~0.71 B/param)</option>
+                <option value="4.85" selected>Q4_K_M (4-bit GGUF, ~0.61 B/param)</option>
+                <option value="3.89">Q3_K_M (3-bit GGUF, ~0.49 B/param)</option>
+                <option value="3.06">Q2_K (2-bit GGUF, ~0.38 B/param)</option>
+              </select>
+            </div>
+            <div>
+              <label for="ctxLen">Context length (tokens)</label>
+              <input id="ctxLen" type="number" min="512" step="1024" value="8192" />
+              <div class="ctx-presets">
+                <button type="button" class="ctx-btn" data-ctx="4096">4K</button>
+                <button type="button" class="ctx-btn active" data-ctx="8192">8K</button>
+                <button type="button" class="ctx-btn" data-ctx="32768">32K</button>
+                <button type="button" class="ctx-btn" data-ctx="65536">64K</button>
+                <button type="button" class="ctx-btn" data-ctx="131072">128K</button>
+              </div>
+            </div>
+            <div>
+              <label for="kvQuant">KV cache precision</label>
+              <select id="kvQuant">
+                <option value="2" selected>FP16 (Standard, 2 bytes/elem)</option>
+                <option value="1">Q8_0 (FlashAttn, 1 byte/elem)</option>
+                <option value="0.5">Q4_0 (Aggressive, 0.5 byte/elem)</option>
+              </select>
+            </div>
+            <div>
+              <label for="layers">Transformer layers (for KV cache)</label>
+              <input id="layers" type="number" min="8" step="2" value="32" />
+            </div>
+            <div>
+              <label for="kvHeads">KV heads (GQA) &amp; head dim = 128</label>
+              <input id="kvHeads" type="number" min="1" step="1" value="8" />
+            </div>
+            <div>
+              <label for="gpuSelect">Target GPU / Apple Silicon RAM</label>
+              <select id="gpuSelect">
+                <option value="8|gpu">8 GB GPU (RTX 4060 / 3070)</option>
+                <option value="12|gpu">12 GB GPU (RTX 3060 / 4070)</option>
+                <option value="16|gpu">16 GB GPU (RTX 4060 Ti / 4080 / 5080)</option>
+                <option value="24|gpu" selected>24 GB GPU (RTX 3090 / 4090)</option>
+                <option value="32|gpu">32 GB GPU (RTX 5090)</option>
+                <option value="48|gpu">48 GB VRAM (2× RTX 3090/4090 / A6000)</option>
+                <option value="80|gpu">80 GB GPU (A100 / H100)</option>
+                <option value="16|mac">Mac 16 GB Unified (~11.5 GB usable)</option>
+                <option value="24|mac">Mac 24 GB Unified (~18 GB usable)</option>
+                <option value="36|mac">Mac 36 GB Unified (~27 GB usable)</option>
+                <option value="64|mac">Mac 64 GB Unified (~48 GB usable)</option>
+                <option value="128|mac">Mac 128 GB Unified (~96 GB usable)</option>
+              </select>
+            </div>
+            <div>
+              <label for="overhead">Runtime &amp; CUDA/Metal buffer (GiB)</label>
+              <input id="overhead" type="number" min="0" step="0.2" value="1.2" />
+            </div>
+          </div>
+        </div>
+
+        <aside class="summary-panel" aria-live="polite">
+          <div class="status-banner status-ok" id="fitBadge">Fits Cleanly</div>
+          <div class="kpi-hero serif mono" id="totalVram">0.00 GiB</div>
+          <div class="kpi-sub" id="fitSummary">Estimated total memory vs 24 GiB target GPU</div>
+
+          <div class="bar-wrap">
+            <div class="bar-head">
+              <span>Memory Allocation</span>
+              <span class="mono" id="pctUsed">0% of usable VRAM</span>
+            </div>
+            <div class="bar-track" aria-hidden="true">
+              <div class="seg-weights" id="segWeights" style="width: 30%"></div>
+              <div class="seg-kv" id="segKv" style="width: 5%"></div>
+              <div class="seg-over" id="segOver" style="width: 5%"></div>
+            </div>
+            <div class="bar-legend">
+              <span><span class="dot" style="background:#1d4ed8"></span>Weights: <strong id="legW">0</strong></span>
+              <span><span class="dot" style="background:#ef6c54"></span>KV Cache: <strong id="legKv">0</strong></span>
+              <span><span class="dot" style="background:#64748b"></span>Buffer: <strong id="legO">0</strong></span>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-cell">
+              <small>Model Weights</small>
+              <strong class="mono" id="weightsGb">0.00 GiB</strong>
+            </div>
+            <div class="kpi-cell">
+              <small>KV Cache @ Context</small>
+              <strong class="mono" id="kvGb">0.00 GiB</strong>
+            </div>
+            <div class="kpi-cell">
+              <small>Usable Target VRAM</small>
+              <strong class="mono" id="usableGb">24.00 GiB</strong>
+            </div>
+            <div class="kpi-cell">
+              <small>Max Context on Target</small>
+              <strong class="mono" id="maxCtx">—</strong>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn primary" id="copyBtn">Copy Spec Summary</button>
+            <a class="btn" href="llm-api-cost-calculator.html" style="text-decoration:none">Compare vs API Cost →</a>
+          </div>
+        </aside>
+      </div>
+
+      <div class="table-card">
+        <div class="table-head">
+          <h3 class="serif">All Quantizations Comparison (<span id="tblModelLabel">8B</span> · <span id="tblCtxLabel">8K</span> Context)</h3>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Quantization</th>
+                <th>Precision</th>
+                <th>Weights</th>
+                <th>KV Cache</th>
+                <th>Total VRAM</th>
+                <th>Fit Status</th>
+              </tr>
+            </thead>
+            <tbody id="quantRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="guide">
+    <div class="wrap">
+      <h2 class="serif">How Local LLM VRAM <em>Actually Adds Up</em></h2>
+      <p>Many hardware guides only multiply parameter count by quantization bits, which misses the memory consumed during long conversations and multi-file coding sessions:</p>
+      <ul>
+        <li><strong>Model Weights:</strong> A 4-bit GGUF model (<code>Q4_K_M</code>) averages roughly 4.85 bits per parameter once quantization scales and block metadata are included—around <code>0.56 GiB</code> per billion parameters.</li>
+        <li><strong>GQA KV Cache:</strong> Modern models like Llama 3, Qwen 2.5/3, and Gemma use Grouped Query Attention (8 or fewer KV heads instead of 32–64), cutting context memory by 4× to 8× compared to older architectures.</li>
+        <li><strong>FlashAttention &amp; KV Quantization:</strong> Enabling <code>Q8_0</code> KV cache inside Ollama or llama.cpp cuts context memory in half with virtually no noticeable quality drop.</li>
+      </ul>
+
+      <h3 class="serif">Related AI &amp; Developer Tools</h3>
+      <div class="related-grid">
+        <a class="related-card" href="llm-api-cost-calculator.html">
+          <strong>LLM API Cost Calculator</strong>
+          <span>Compare OpenAI, Claude, Gemini &amp; DeepSeek cloud API pricing vs running locally.</span>
+        </a>
+        <a class="related-card" href="prompt-generator.html">
+          <strong>AI Prompt Generator</strong>
+          <span>Structure clear prompts for coding, writing, and local LLM workflows.</span>
+        </a>
+        <a class="related-card" href="json-formatter.html">
+          <strong>JSON Formatter</strong>
+          <span>Inspect structured JSON tool outputs and schemas locally.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="guide" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="serif">Frequently Asked <em>Questions</em></h2>
+      <details>
+        <summary>How much VRAM do I need to run an 8B or 70B LLM locally?</summary>
+        <p>At Q4_K_M quantization, an 8B model takes ~4.5 GiB for weights (running smoothly on an 8 GB or 12 GB GPU), while a 70B model requires ~39.5 GiB for weights alone—making 48 GB dual-GPU rigs or 64 GB Macs the practical sweet spot.</p>
+      </details>
+      <details>
+        <summary>Why does increasing context length dramatically raise VRAM usage?</summary>
+        <p>Each active token stores Key and Value vectors for every layer. Scaling context from 8K to 128K increases KV cache memory by 16×, which can exceed the weight size of smaller models.</p>
+      </details>
+      <details>
+        <summary>How does Apple Silicon unified memory compare to NVIDIA GPU VRAM?</summary>
+        <p>macOS reserves roughly 25% of unified memory for the OS and CPU by default, leaving ~75% available as GPU memory unless manually tuned with <code>sysctl iogpu.wired_limit_mb</code>.</p>
+      </details>
+      <details>
+        <summary>Does this VRAM calculator send data to an external server?</summary>
+        <p>No. All calculations happen completely inside your browser.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Toolyfi · Local estimation reference for Ollama, llama.cpp, and vLLM.</span>
+    <div class="footer-links">
+      <a href="index.html">All Tools</a>
+      <a href="llm-api-cost-calculator.html">LLM API Cost</a>
+      <a href="prompt-generator.html">Prompt Generator</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const MODEL_PRESETS = {
+  llama8b: { label: '8B', params: 8, layers: 32, kvHeads: 8 },
+  qwen14b: { label: '14B', params: 14.8, layers: 48, kvHeads: 8 },
+  gemma27b: { label: '27B', params: 27, layers: 46, kvHeads: 16 },
+  qwen32b: { label: '32B', params: 32.5, layers: 64, kvHeads: 8 },
+  llama70b: { label: '70B', params: 70.6, layers: 80, kvHeads: 8 },
+  deepseek671b: { label: '671B MoE', params: 671, layers: 61, kvHeads: 8 }
+};
+
+const QUANTS = [
+  { name: 'FP16 / BF16', desc: 'Full half-precision', bpw: 16 },
+  { name: 'Q8_0', desc: '8-bit near-lossless', bpw: 8.5 },
+  { name: 'Q6_K', desc: '6-bit high fidelity', bpw: 6.57 },
+  { name: 'Q5_K_M', desc: '5-bit balanced', bpw: 5.68 },
+  { name: 'Q4_K_M', desc: '4-bit sweet spot', bpw: 4.85 },
+  { name: 'Q3_K_M', desc: '3-bit compact', bpw: 3.89 },
+  { name: 'Q2_K', desc: '2-bit extreme', bpw: 3.06 }
+];
+
+function getTargetHardware() {
+  const [rawGb, kind] = $('gpuSelect').value.split('|');
+  const totalGb = parseFloat(rawGb) || 24;
+  const usableGb = kind === 'mac' ? totalGb * 0.75 : totalGb;
+  return { totalGb, usableGb, kind };
+}
+
+function calcVram(bpw) {
+  const paramsB = Math.max(0.1, parseFloat($('paramsB').value) || 8);
+  const ctx = Math.max(256, parseInt($('ctxLen').value, 10) || 8192);
+  const kvBytesPerElem = parseFloat($('kvQuant').value) || 2;
+  const layers = Math.max(1, parseInt($('layers').value, 10) || 32);
+  const kvHeads = Math.max(1, parseInt($('kvHeads').value, 10) || 8);
+  const overhead = Math.max(0, parseFloat($('overhead').value) || 0);
+  const headDim = 128;
+
+  const gib = 1024 * 1024 * 1024;
+  const weightsBytes = paramsB * 1e9 * (bpw / 8);
+  const weightsGb = weightsBytes / gib;
+
+  const kvPerTokenBytes = 2 * layers * kvHeads * headDim * kvBytesPerElem;
+  const kvGb = (kvPerTokenBytes * ctx) / gib;
+  const totalGb = weightsGb + kvGb + overhead;
+
+  return { paramsB, ctx, weightsGb, kvGb, overhead, totalGb, kvPerTokenGb: kvPerTokenBytes / gib };
+}
+
+function formatCtx(tokens) {
+  if (tokens <= 0) return '0 (Weights exceed)';
+  if (tokens >= 1000000) return '1M+';
+  if (tokens >= 1024) return Math.floor(tokens / 1024).toLocaleString('en-US') + 'K';
+  return String(tokens);
+}
+
+function render() {
+  const bpw = parseFloat($('quantSelect').value) || 4.85;
+  const r = calcVram(bpw);
+  const hw = getTargetHardware();
+
+  $('totalVram').textContent = r.totalGb.toFixed(2) + ' GiB';
+  $('weightsGb').textContent = r.weightsGb.toFixed(2) + ' GiB';
+  $('kvGb').textContent = r.kvGb.toFixed(2) + ' GiB';
+  $('usableGb').textContent = hw.usableGb.toFixed(1) + ' GiB';
+  $('legW').textContent = r.weightsGb.toFixed(1) + 'G';
+  $('legKv').textContent = r.kvGb.toFixed(1) + 'G';
+  $('legO').textContent = r.overhead.toFixed(1) + 'G';
+
+  const freeForKv = hw.usableGb - r.weightsGb - r.overhead;
+  const maxCtxTokens = freeForKv > 0 ? Math.floor(freeForKv / r.kvPerTokenGb) : 0;
+  $('maxCtx').textContent = formatCtx(maxCtxTokens);
+
+  const ratio = hw.usableGb > 0 ? (r.totalGb / hw.usableGb) * 100 : 100;
+  $('pctUsed').textContent = ratio.toFixed(0) + '% of usable VRAM';
+
+  const denom = Math.max(hw.usableGb, r.totalGb, 1);
+  $('segWeights').style.width = ((r.weightsGb / denom) * 100).toFixed(1) + '%';
+  $('segKv').style.width = ((r.kvGb / denom) * 100).toFixed(1) + '%';
+  $('segOver').style.width = ((r.overhead / denom) * 100).toFixed(1) + '%';
+
+  const badge = $('fitBadge');
+  badge.className = 'status-banner';
+  if (r.totalGb <= hw.usableGb * 0.9) {
+    badge.classList.add('status-ok');
+    badge.textContent = 'Fits Cleanly on GPU';
+    $('fitSummary').textContent = `${(hw.usableGb - r.totalGb).toFixed(2)} GiB headroom remaining on ${hw.totalGb} GB ${hw.kind === 'mac' ? 'Mac' : 'GPU'}`;
+  } else if (r.totalGb <= hw.usableGb) {
+    badge.classList.add('status-warn');
+    badge.textContent = 'Tight Fit (Low Headroom)';
+    $('fitSummary').textContent = `Fits within ${hw.usableGb.toFixed(1)} GiB usable limit — consider Q8 KV cache or smaller context`;
+  } else {
+    badge.classList.add('status-fail');
+    badge.textContent = 'Exceeds VRAM (Needs CPU Offload)';
+    $('fitSummary').textContent = `${(r.totalGb - hw.usableGb).toFixed(2)} GiB over usable limit — lower quant or offload layers to RAM`;
+  }
+
+  $('tblModelLabel').textContent = r.paramsB + 'B';
+  $('tblCtxLabel').textContent = formatCtx(r.ctx);
+
+  $('quantRows').innerHTML = QUANTS.map(q => {
+    const qRes = calcVram(q.bpw);
+    const active = Math.abs(q.bpw - bpw) < 0.05;
+    let fitText = 'Needs offload';
+    let fitClass = 'status-fail';
+    if (qRes.totalGb <= hw.usableGb * 0.9) {
+      fitText = 'Fits cleanly';
+      fitClass = 'status-ok';
+    } else if (qRes.totalGb <= hw.usableGb) {
+      fitText = 'Tight fit';
+      fitClass = 'status-warn';
+    }
+    return `<tr class="${active ? 'active-row' : ''}">
+      <td class="mono">${q.name}</td>
+      <td>${q.desc}</td>
+      <td class="mono">${qRes.weightsGb.toFixed(2)} GiB</td>
+      <td class="mono">${qRes.kvGb.toFixed(2)} GiB</td>
+      <td class="mono">${qRes.totalGb.toFixed(2)} GiB</td>
+      <td class="${fitClass}">${fitText}</td>
+    </tr>`;
+  }).join('');
+}
+
+document.querySelectorAll('.preset-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const p = MODEL_PRESETS[btn.dataset.model];
+    $('paramsB').value = p.params;
+    $('layers').value = p.layers;
+    $('kvHeads').value = p.kvHeads;
+    render();
+  });
+});
+
+document.querySelectorAll('.ctx-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.ctx-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    $('ctxLen').value = btn.dataset.ctx;
+    render();
+  });
+});
+
+['paramsB', 'quantSelect', 'ctxLen', 'kvQuant', 'layers', 'kvHeads', 'gpuSelect', 'overhead'].forEach(id => {
+  $(id).addEventListener('input', render);
+  $(id).addEventListener('change', render);
+});
+
+$('copyBtn').addEventListener('click', async () => {
+  const bpw = parseFloat($('quantSelect').value) || 4.85;
+  const r = calcVram(bpw);
+  const hw = getTargetHardware();
+  const qName = $('quantSelect').options[$('quantSelect').selectedIndex].text.split(' ')[0];
+  const txt = [
+    `Toolyfi LLM VRAM Estimate (${r.paramsB}B @ ${qName}, ${formatCtx(r.ctx)} ctx)`,
+    `Model Weights: ${r.weightsGb.toFixed(2)} GiB`,
+    `KV Cache: ${r.kvGb.toFixed(2)} GiB`,
+    `Runtime Buffer: ${r.overhead.toFixed(2)} GiB`,
+    `Total VRAM Required: ${r.totalGb.toFixed(2)} GiB`,
+    `Target Hardware: ${hw.totalGb} GB (${hw.usableGb.toFixed(1)} GiB usable)`
+  ].join('\n');
+  try {
+    await navigator.clipboard.writeText(txt);
+    $('copyBtn').textContent = 'Copied';
+  } catch (e) {
+    $('copyBtn').textContent = 'Copy manually';
+  }
+  setTimeout(() => { $('copyBtn').textContent = 'Copy Spec Summary'; }, 1800);
+});
+
+render();
+</script>
+</body>
+</html>
