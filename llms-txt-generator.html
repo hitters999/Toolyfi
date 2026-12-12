@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free llms.txt Generator &amp; Validator (2026) | Toolyfi</title>
+  <meta name="description" content="Generate and validate llms.txt and llms-full.txt files adhering to the llmstxt.org standard. Prepare website documentation for AI search crawlers.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://toolyfi.com/llms-txt-generator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Toolyfi">
+  <meta property="og:title" content="Free llms.txt Generator &amp; Validator (2026) | Toolyfi">
+  <meta property="og:description" content="Create structured llms.txt files for Perplexity, ChatGPT Search, Claude, and Gemini crawlers. Validate format syntax locally in your browser.">
+  <meta property="og:url" content="https://toolyfi.com/llms-txt-generator.html">
+  <meta property="og:image" content="https://toolyfi.com/logo1.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free llms.txt Generator &amp; Validator (2026) | Toolyfi">
+  <meta name="twitter:description" content="Generate and validate llms.txt standard files to optimize your website for AI agents and LLM indexers.">
+  <meta name="twitter:image" content="https://toolyfi.com/logo1.png">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "llms.txt Generator & Validator",
+        "url": "https://toolyfi.com/llms-txt-generator.html",
+        "description": "Browser-based tool to generate and validate llms.txt files following the llmstxt.org proposal for AI search engines and LLM context crawlers.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "inLanguage": "en",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": { "@type": "Organization", "name": "Toolyfi", "url": "https://toolyfi.com/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolyfi.com/" },
+          { "@type": "ListItem", "position": 2, "name": "AI Tools", "item": "https://toolyfi.com/llm-api-cost-calculator.html" },
+          { "@type": "ListItem", "position": 3, "name": "llms.txt Generator", "item": "https://toolyfi.com/llms-txt-generator.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is an llms.txt file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An llms.txt file is a markdown document placed at the root of a website (/llms.txt) that provides curated, machine-friendly links and summaries of key documentation for Large Language Models (LLMs) and AI search engines."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is llms.txt different from robots.txt and sitemap.xml?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "While robots.txt dictates crawler permissions and sitemap.xml enumerates all raw URLs, llms.txt curates high-signal context with human-written descriptions, prioritizing the most relevant documentation for AI inference and reasoning."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between llms.txt and llms-full.txt?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "llms.txt serves as a concise index of links with short summaries, while llms-full.txt aggregates the full markdown contents of all documentation into a single contiguous file for comprehensive context injection."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where should the llms.txt file be hosted?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The file should be placed at the root directory of your public domain (e.g., https://yourdomain.com/llms.txt), served with a text/plain or text/markdown MIME type."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #090e17;
+      --card-bg: #121927;
+      --card-border: #1e293b;
+      --card-hover: #1e2942;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8; /* Modern AI Cyan */
+      --accent-hover: #0ea5e9;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --amber: #f59e0b;
+      --purple: #a855f7;
+      --input-bg: #0b1120;
+      --input-border: #334155;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 60px;
+    }
+    a { color: var(--text-main); text-decoration: none; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      border-bottom: 1px solid var(--card-border);
+      background: rgba(9, 14, 23, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    header .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .brand span em { color: var(--accent); font-style: normal; }
+    nav { display: flex; align-items: center; gap: 20px; font-size: 0.9rem; font-weight: 600; }
+    nav a:hover { color: var(--accent); }
+    .nav-badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 32px;
+      border-bottom: 1px solid var(--card-border);
+      background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 70%);
+    }
+    .crumb {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      display: flex;
+      gap: 8px;
+    }
+    .crumb a:hover { color: var(--text-main); text-decoration: underline; }
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    h1 span { color: var(--accent); }
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 820px;
+      margin-bottom: 20px;
+    }
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .pill {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 5px 12px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); }
+
+    /* Builder Grid */
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 36px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .builder-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .btn-sm {
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      color: var(--text-main);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .btn-sm:hover { border-color: var(--accent); color: var(--accent); }
+
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    input[type="text"], input[type="url"], textarea {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 10px 14px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input[type="text"]:focus, input[type="url"]:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+    textarea { resize: vertical; min-height: 70px; }
+
+    /* Section & Link Builder */
+    .section-box {
+      background: rgba(11, 17, 32, 0.6);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .section-head h4, .section-heading-text {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .link-row {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .link-row-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    @media (max-width: 600px) {
+      .link-row-grid { grid-template-columns: 1fr; }
+    }
+    .btn-remove {
+      background: transparent;
+      border: none;
+      color: var(--rose);
+      font-size: 0.8rem;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .btn-remove:hover { background: rgba(244, 63, 94, 0.15); }
+    .btn-add-link {
+      background: transparent;
+      border: 1px dashed var(--input-border);
+      color: var(--accent);
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-add-link:hover { border-color: var(--accent); background: rgba(56, 189, 248, 0.08); }
+
+    /* Preview Output */
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .val-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .val-valid {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .val-warn {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+    .editor-code {
+      width: 100%;
+      min-height: 400px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      color: #38bdf8;
+      padding: 14px;
+      line-height: 1.6;
+      outline: none;
+      white-space: pre;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .btn {
+      flex: 1;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s;
+    }
+    .btn-primary { background: var(--accent); color: #090e17; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--input-bg); border: 1px solid var(--card-border); color: var(--text-main); }
+    .btn-secondary:hover { background: var(--card-border); }
+
+    /* Validation logs */
+    .val-logs {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      background: rgba(11, 17, 32, 0.8);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 10px 14px;
+    }
+    .val-logs ul { list-style: none; }
+    .val-logs li { margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+
+    /* Guide & FAQ */
+    .guide-section {
+      margin-top: 56px;
+      border-top: 1px solid var(--card-border);
+      padding-top: 40px;
+    }
+    .guide-section h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.7rem;
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+    .guide-section h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      margin: 28px 0 12px;
+      color: #e2e8f0;
+    }
+    .guide-section p, .guide-section li {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+    .guide-section ul { padding-left: 20px; margin-bottom: 20px; }
+
+    .code-sample {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: #93c5fd;
+      overflow-x: auto;
+      margin: 16px 0;
+      white-space: pre;
+    }
+
+    .faq-list { margin-top: 24px; }
+    details {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+    }
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-main);
+    }
+    details p {
+      margin-top: 12px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .cross-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .cross-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 16px;
+      transition: all 0.15s;
+    }
+    .cross-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .cross-card h4 { font-size: 0.98rem; margin-bottom: 6px; }
+    .cross-card p { font-size: 0.82rem; color: var(--text-muted); margin: 0; }
+
+    footer {
+      border-top: 1px solid var(--card-border);
+      margin-top: 60px;
+      padding: 32px 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    footer .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a:hover { color: var(--text-main); text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Toolyfi Home">
+      <img src="logo1.png" alt="Toolyfi">
+      <span>Tooly<em>fi</em></span>
+    </a>
+    <nav aria-label="Primary Navigation">
+      <a href="#builder">Builder</a>
+      <a href="#spec">llms.txt Standard</a>
+      <a href="#faq">FAQ</a>
+      <span class="nav-badge">AI Crawler Spec</span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="crumb">
+        <a href="/">Home</a> <span>/</span>
+        <a href="/llm-api-cost-calculator.html">AI Tools</a> <span>/</span>
+        <span>llms.txt Generator</span>
+      </div>
+      <h1>Free llms.txt <span>Generator &amp; Validator</span> (2026)</h1>
+      <p class="hero-sub">Create, test, and validate machine-readable llms.txt files adhering to the llmstxt.org specification. Help Perplexity, Claude, ChatGPT Search, and Gemini index your high-signal documentation.</p>
+      <div class="pill-list">
+        <span class="pill"><span class="pill-dot"></span> llmstxt.org Standard</span>
+        <span class="pill"><span class="pill-dot"></span> Real-Time Syntax Validation</span>
+        <span class="pill"><span class="pill-dot"></span> llms-full.txt Option</span>
+        <span class="pill"><span class="pill-dot"></span> 100% Browser Local</span>
+        <span class="pill"><span class="pill-dot"></span> Instant File Download</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="builder-grid" id="builder">
+      <!-- Left: Visual Form Builder -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Document Metadata</span>
+          <button type="button" class="btn-sm" onclick="loadSampleTemplate()">Load Sample Template</button>
+        </div>
+
+        <div class="form-group">
+          <label for="projTitle">Project or Website Title (H1)</label>
+          <input type="text" id="projTitle" value="Toolyfi" placeholder="e.g. Acme Cloud API">
+        </div>
+
+        <div class="form-group">
+          <label for="projSummary">Project Summary / Blockquote</label>
+          <textarea id="projSummary" placeholder="Brief 1-2 sentence description of what your product or documentation covers...">Toolyfi is a suite of fast, client-side utility calculators for e-commerce sellers, developers, and AI engineers.</textarea>
+        </div>
+
+        <!-- Core Documentation Section -->
+        <div class="section-box">
+          <div class="section-head">
+            <span class="section-heading-text">Core Documentation (## Docs)</span>
+          </div>
+          <div id="coreLinksContainer"></div>
+          <button type="button" class="btn-add-link" onclick="addLinkRow('core')">+ Add Core Document Link</button>
+        </div>
+
+        <!-- Optional / Secondary Section -->
+        <div class="section-box">
+          <div class="section-head">
+            <span class="section-heading-text">Optional / Reference (## Optional)</span>
+          </div>
+          <div id="optionalLinksContainer"></div>
+          <button type="button" class="btn-add-link" onclick="addLinkRow('optional')">+ Add Optional Link</button>
+        </div>
+
+        <div class="form-group" style="margin-top: 14px;">
+          <label for="fullTxtUrl">Optional: Link to full concatenated text (llms-full.txt)</label>
+          <input type="url" id="fullTxtUrl" placeholder="https://yourdomain.com/llms-full.txt" value="https://toolyfi.com/llms-full.txt">
+        </div>
+      </div>
+
+      <!-- Right: Live Markdown Output & Validator -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Live Markdown Output</span>
+          <div class="val-badge val-valid" id="valBadge">Valid Spec</div>
+        </div>
+
+        <div class="preview-header">
+          <span style="font-size: 0.84rem; color: var(--text-muted);">Edit or copy the raw llms.txt output:</span>
+        </div>
+
+        <textarea id="markdownOutput" class="editor-code" spellcheck="false"></textarea>
+
+        <div class="val-logs" id="valLogs">
+          <ul>
+            <li style="color: var(--emerald);">&#10003; Title `# Toolyfi` found.</li>
+            <li style="color: var(--emerald);">&#10003; Blockquote summary present.</li>
+            <li style="color: var(--emerald);">&#10003; Valid markdown link structure.</li>
+          </ul>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-primary" onclick="copyMarkdown()">Copy llms.txt</button>
+          <button type="button" class="btn btn-secondary" onclick="downloadFile()">Download File</button>
+          <button type="button" class="btn btn-secondary" onclick="resetForm()">Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Educational Guide -->
+    <section class="guide-section" id="spec">
+      <h2>Understanding the llms.txt Standard for AI Search</h2>
+      <p>The <code>llms.txt</code> standard, originally proposed by Jeremy Howard and Answer.AI, solves a fundamental challenge in the age of AI search: modern LLM crawlers like Perplexity, ChatGPT Search, Claude, and Gemini struggle to sift through bloated HTML boilerplate, navigation headers, client-side JavaScript apps, and CSS stylesheets.</p>
+
+      <h3>1. Why Websites Need an llms.txt File</h3>
+      <p>Traditional search engines use HTML markup and XML sitemaps to index links. In contrast, AI search engines ingest raw textual context to answer queries directly. Placing an <code>llms.txt</code> file in your website root provides a lightweight, clean Markdown map that points AI models directly to your cleanest, most authoritative information.</p>
+
+      <div class="code-sample"># Project Name
+&gt; Concise summary of what this project does and who it is for.
+
+## Documentation
+- [Quickstart Guide](/docs/quickstart.md): Step-by-step setup guide for new developers.
+- [API Reference](/docs/api.md): Complete endpoints and parameter specs.
+
+## Optional
+- [Changelog](/changelog.md): Release notes and recent deprecations.</div>
+
+      <h3>2. Anatomy of the llms.txt Specification</h3>
+      <ul>
+        <li><strong>Single H1 Header (<code># Title</code>):</strong> The top line must be an H1 stating the project name or brand.</li>
+        <li><strong>Blockquote Summary (<code>&gt; Summary</code>):</strong> A blockquote directly below the H1 giving AI systems a concise overview of the domain.</li>
+        <li><strong>H2 Sections (<code>## Section</code>):</strong> Categorizes links into logical groups such as Core Docs, Guides, or Optional endpoints.</li>
+        <li><strong>Descriptive Markdown Bullets:</strong> Each item follows the pattern <code>- [Anchor Title](URL): Concise description</code>. The colon and description provide high-density semantics for LLM retrieval.</li>
+      </ul>
+
+      <h3>Related AI Developer Calculators</h3>
+      <div class="cross-grid">
+        <a href="/llm-api-cost-calculator.html" class="cross-card">
+          <strong style="display:block; font-size: 0.98rem; margin-bottom: 6px;">LLM API Cost Calculator</strong>
+          <p>Estimate tokens and compare API pricing across OpenAI, Anthropic, Gemini, and DeepSeek.</p>
+        </a>
+        <a href="/llm-vram-calculator.html" class="cross-card">
+          <strong style="display:block; font-size: 0.98rem; margin-bottom: 6px;">LLM VRAM Calculator</strong>
+          <p>Calculate GPU memory requirements for running local open-weight models.</p>
+        </a>
+        <a href="/prompt-generator.html" class="cross-card">
+          <strong style="display:block; font-size: 0.98rem; margin-bottom: 6px;">AI Prompt Generator</strong>
+          <p>Generate optimized system prompts and few-shot reasoning templates.</p>
+        </a>
+        <a href="/ai-tool-finder.html" class="cross-card">
+          <strong style="display:block; font-size: 0.98rem; margin-bottom: 6px;">AI Tool Finder</strong>
+          <p>Discover top-rated generative AI tools and developer utilities.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="guide-section" id="faq">
+      <h2>Frequently Asked Questions (FAQ)</h2>
+      <div class="faq-list">
+        <details>
+          <summary>What is an llms.txt file?</summary>
+          <p>An llms.txt file is a markdown document placed at the root of a website (/llms.txt) that provides curated, machine-friendly links and summaries of key documentation for Large Language Models (LLMs) and AI search engines.</p>
+        </details>
+        <details>
+          <summary>How is llms.txt different from robots.txt and sitemap.xml?</summary>
+          <p>While robots.txt dictates crawler permissions and sitemap.xml enumerates all raw URLs, llms.txt curates high-signal context with human-written descriptions, prioritizing the most relevant documentation for AI inference and reasoning.</p>
+        </details>
+        <details>
+          <summary>What is the difference between llms.txt and llms-full.txt?</summary>
+          <p>llms.txt serves as a concise index of links with short summaries, while llms-full.txt aggregates the full markdown contents of all documentation into a single contiguous file for comprehensive context injection.</p>
+        </details>
+        <details>
+          <summary>Where should the llms.txt file be hosted?</summary>
+          <p>The file should be placed at the root directory of your public domain (e.g., https://yourdomain.com/llms.txt), served with a text/plain or text/markdown MIME type.</p>
+        </details>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      &copy; 2026 Toolyfi. Free browser utilities for developers and creators.
+    </div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/llm-api-cost-calculator.html">LLM API Cost</a>
+      <a href="/llm-vram-calculator.html">LLM VRAM</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/privacy.html">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  let coreLinks = [
+    { title: "Calculadora de Taxas Marketplace", url: "https://toolyfi.com/Calculadora-taxas-marketplace.html", desc: "Comparative marketplace fee simulation hub for Latin American e-commerce platforms." },
+    { title: "Calculadora Magalu 2026", url: "https://toolyfi.com/pt-br/calculadora-magalu/", desc: "Magazine Luiza seller commission, Magalu Entregas, and profit calculator in Brazil." },
+    { title: "Daraz Fee & Profit Calculator", url: "https://toolyfi.com/daraz-fee-calculator.html", desc: "Daraz Pakistan marketplace fee, payment handling, and filer WHT profit calculator." },
+    { title: "LLM API Cost Calculator", url: "https://toolyfi.com/llm-api-cost-calculator.html", desc: "Interactive prompt token estimator and multi-provider AI API pricing calculator." }
+  ];
+
+  let optionalLinks = [
+    { title: "LLM VRAM Calculator", url: "https://toolyfi.com/llm-vram-calculator.html", desc: "GPU memory and quantization calculator for local model weights and context length." },
+    { title: "Scientific Calculator", url: "https://toolyfi.com/scientific-calculator.html", desc: "Browser-based engineering calculator with trigonometry, logs, and memory registers." }
+  ];
+
+  function renderFormLinks() {
+    const coreContainer = document.getElementById('coreLinksContainer');
+    coreContainer.innerHTML = '';
+    coreLinks.forEach((link, idx) => {
+      coreContainer.appendChild(createRowElement('core', idx, link));
+    });
+
+    const optContainer = document.getElementById('optionalLinksContainer');
+    optContainer.innerHTML = '';
+    optionalLinks.forEach((link, idx) => {
+      optContainer.appendChild(createRowElement('optional', idx, link));
+    });
+
+    generateMarkdown();
+  }
+
+  function createRowElement(type, idx, link) {
+    const row = document.createElement('div');
+    row.className = 'link-row';
+    row.innerHTML = `
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+        <span style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted);">Link #${idx + 1}</span>
+        <button type="button" class="btn-remove" onclick="removeLink('${type}', ${idx})">&times; Remove</button>
+      </div>
+      <div class="link-row-grid">
+        <input type="text" placeholder="Title (e.g. Quickstart Guide)" value="${escapeHtml(link.title)}" oninput="updateLink('${type}', ${idx}, 'title', this.value)">
+        <input type="text" placeholder="URL (e.g. /docs/quickstart.md)" value="${escapeHtml(link.url)}" oninput="updateLink('${type}', ${idx}, 'url', this.value)">
+      </div>
+      <input type="text" placeholder="Description / context summary..." value="${escapeHtml(link.desc)}" oninput="updateLink('${type}', ${idx}, 'desc', this.value)">
+    `;
+    return row;
+  }
+
+  function escapeHtml(str) {
+    return (str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function addLinkRow(type) {
+    if (type === 'core') {
+      coreLinks.push({ title: "", url: "", desc: "" });
+    } else {
+      optionalLinks.push({ title: "", url: "", desc: "" });
+    }
+    renderFormLinks();
+  }
+
+  function removeLink(type, idx) {
+    if (type === 'core') {
+      coreLinks.splice(idx, 1);
+    } else {
+      optionalLinks.splice(idx, 1);
+    }
+    renderFormLinks();
+  }
+
+  function updateLink(type, idx, field, val) {
+    const target = type === 'core' ? coreLinks[idx] : optionalLinks[idx];
+    if (target) {
+      target[field] = val;
+      generateMarkdown();
+    }
+  }
+
+  function generateMarkdown() {
+    const title = (document.getElementById('projTitle').value || '').trim();
+    const summary = (document.getElementById('projSummary').value || '').trim();
+    const fullTxt = (document.getElementById('fullTxtUrl').value || '').trim();
+
+    let md = '';
+    if (title) {
+      md += `# ${title}\n\n`;
+    }
+    if (summary) {
+      md += `> ${summary}\n\n`;
+    }
+
+    if (fullTxt) {
+      md += `Full documentation index: [llms-full.txt](${fullTxt})\n\n`;
+    }
+
+    if (coreLinks.length > 0) {
+      md += `## Documentation\n\n`;
+      coreLinks.forEach(link => {
+        const t = (link.title || 'Doc').trim();
+        const u = (link.url || '#').trim();
+        const d = (link.desc || '').trim();
+        if (d) {
+          md += `- [${t}](${u}): ${d}\n`;
+        } else {
+          md += `- [${t}](${u})\n`;
+        }
+      });
+      md += `\n`;
+    }
+
+    if (optionalLinks.length > 0) {
+      md += `## Optional\n\n`;
+      optionalLinks.forEach(link => {
+        const t = (link.title || 'Doc').trim();
+        const u = (link.url || '#').trim();
+        const d = (link.desc || '').trim();
+        if (d) {
+          md += `- [${t}](${u}): ${d}\n`;
+        } else {
+          md += `- [${t}](${u})\n`;
+        }
+      });
+    }
+
+    document.getElementById('markdownOutput').value = md.trim();
+    validateSpec(md);
+  }
+
+  function validateSpec(md) {
+    const logs = [];
+    let isValid = true;
+
+    if (!md.startsWith('# ')) {
+      logs.push({ valid: false, msg: "Must start with H1 `# Project Name`" });
+      isValid = false;
+    } else {
+      logs.push({ valid: true, msg: "H1 Project Title present." });
+    }
+
+    if (!md.includes('\n> ')) {
+      logs.push({ valid: false, msg: "Missing blockquote summary `> ...` under title." });
+      isValid = false;
+    } else {
+      logs.push({ valid: true, msg: "Blockquote project summary present." });
+    }
+
+    if (!md.includes('## ')) {
+      logs.push({ valid: false, msg: "Missing at least one H2 section `## Documentation`." });
+      isValid = false;
+    } else {
+      logs.push({ valid: true, msg: "H2 section headings present." });
+    }
+
+    const hasLinks = /-\s+\[.*?\]\(.*?\)/.test(md);
+    if (!hasLinks) {
+      logs.push({ valid: false, msg: "No markdown links found in `- [Title](url)` format." });
+      isValid = false;
+    } else {
+      logs.push({ valid: true, msg: "Valid markdown link format." });
+    }
+
+    const badge = document.getElementById('valBadge');
+    if (isValid) {
+      badge.className = 'val-badge val-valid';
+      badge.textContent = 'Valid Spec';
+    } else {
+      badge.className = 'val-badge val-warn';
+      badge.textContent = 'Spec Warnings';
+    }
+
+    const logsContainer = document.getElementById('valLogs');
+    logsContainer.innerHTML = '<ul>' + logs.map(l =>
+      `<li style="color: ${l.valid ? 'var(--emerald)' : 'var(--amber)'};">${l.valid ? '&#10003;' : '&#9888;'} ${l.msg}</li>`
+    ).join('') + '</ul>';
+  }
+
+  function copyMarkdown() {
+    const text = document.getElementById('markdownOutput').value;
+    navigator.clipboard.writeText(text).then(() => {
+      alert('llms.txt content copied to clipboard!');
+    }).catch(() => {
+      prompt('Copy llms.txt markdown:', text);
+    });
+  }
+
+  function downloadFile() {
+    const text = document.getElementById('markdownOutput').value;
+    const blob = new Blob([text], { type: 'text/markdown;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'llms.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function loadSampleTemplate() {
+    document.getElementById('projTitle').value = 'Acme Developer Cloud';
+    document.getElementById('projSummary').value = 'High-performance cloud database and serverless computing platform for modern enterprise backends.';
+    document.getElementById('fullTxtUrl').value = 'https://acme.example.com/llms-full.txt';
+    coreLinks = [
+      { title: "Getting Started", url: "https://acme.example.com/docs/quickstart.md", desc: "Installation and CLI authorization walkthrough." },
+      { title: "API Reference", url: "https://acme.example.com/docs/api.md", desc: "REST and gRPC endpoints specification." },
+      { title: "Authentication", url: "https://acme.example.com/docs/auth.md", desc: "JWT tokens and service account key management." }
+    ];
+    optionalLinks = [
+      { title: "SDK Guides", url: "https://acme.example.com/docs/sdks.md", desc: "Python, Node.js, and Go client libraries." },
+      { title: "Troubleshooting", url: "https://acme.example.com/docs/errors.md", desc: "Common status codes and recovery patterns." }
+    ];
+    renderFormLinks();
+  }
+
+  function resetForm() {
+    document.getElementById('projTitle').value = '';
+    document.getElementById('projSummary').value = '';
+    document.getElementById('fullTxtUrl').value = '';
+    coreLinks = [];
+    optionalLinks = [];
+    renderFormLinks();
+  }
+
+  // Inputs listeners
+  ['projTitle', 'projSummary', 'fullTxtUrl'].forEach(id => {
+    document.getElementById(id).addEventListener('input', generateMarkdown);
+  });
+
+  document.getElementById('markdownOutput').addEventListener('input', (e) => {
+    validateSpec(e.target.value);
+  });
+
+  // Initial render
+  renderFormLinks();
+</script>
+
+</body>
+</html>

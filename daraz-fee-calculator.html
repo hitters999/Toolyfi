@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daraz Fee &amp; Profit Calculator (2026) | Toolyfi</title>
+  <meta name="description" content="Calculate Daraz Pakistan seller fees: marketplace commission (2%-18%), payment fee (2.25%), FBM vs FBD, WHT filer tax, shipping and real net profit.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://toolyfi.com/daraz-fee-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Toolyfi">
+  <meta property="og:title" content="Daraz Fee &amp; Profit Calculator (2026) | Toolyfi">
+  <meta property="og:description" content="Simulate Daraz Pakistan commission, 2.25% payment fee, FBM vs FBD fulfillment, filer WHT tax, and calculate true net profit and break-even price.">
+  <meta property="og:url" content="https://toolyfi.com/daraz-fee-calculator.html">
+  <meta property="og:image" content="https://toolyfi.com/logo1.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Daraz Fee &amp; Profit Calculator (2026) | Toolyfi">
+  <meta name="twitter:description" content="Calculate Daraz seller fees, category commission, payment handling, filer withholding tax, and net margins for Pakistan ecommerce.">
+  <meta name="twitter:image" content="https://toolyfi.com/logo1.png">
+  <meta name="theme-color" content="#16213a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Daraz Pakistan Fee & Profit Calculator",
+        "url": "https://toolyfi.com/daraz-fee-calculator.html",
+        "description": "Free browser calculator for Daraz Pakistan sellers to simulate category commission, payment fee, FBM vs FBD, withholding tax (filer/non-filer), and net profit.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "inLanguage": "en",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PKR" },
+        "publisher": { "@type": "Organization", "name": "Toolyfi", "url": "https://toolyfi.com/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolyfi.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Daraz Fee Calculator", "item": "https://toolyfi.com/daraz-fee-calculator.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the standard payment fee on Daraz Pakistan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Daraz Pakistan charges a standard payment processing fee of 2.25% on the total customer paid order value across all payment methods, including Cash on Delivery (COD), digital wallets (Easypaisa/JazzCash), and credit/debit cards."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Filer vs Non-Filer status affect Daraz seller payouts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under Pakistan Federal Board of Revenue (FBR) regulations, Daraz deducts Withholding Tax (WHT) from seller payouts. Active tax filers pay 1% WHT, whereas non-filers face a higher 2% WHT deduction on gross transactions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between FBM and FBD on Daraz?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "FBM (Fulfilled by Merchant) means the seller stores, packs, and drops off orders at Daraz hubs. FBD (Fulfilled by Daraz) means items are stored in Daraz warehouses, where Daraz manages picking, packing, and faster customer dispatch for a nominal fulfillment and storage fee."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is provincial sales tax (GST) charged on Daraz fees?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, provincial revenue authorities (such as PRA in Punjab or SRB in Sindh) levy a 16% sales tax on marketplace service fees (commission, payment handling, and fulfillment services), which is deducted from seller account statements."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card-bg: #131c31;
+      --card-border: #1e293b;
+      --card-hover: #273552;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #ff6000; /* Daraz iconic orange */
+      --accent-hover: #e05500;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --indigo: #6366f1;
+      --sky: #0ea5e9;
+      --input-bg: #0b1120;
+      --input-border: #334155;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 60px;
+    }
+    a { color: var(--text-main); text-decoration: none; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Nav */
+    header {
+      border-bottom: 1px solid var(--card-border);
+      background: rgba(11, 17, 32, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    header .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .brand span em { color: var(--accent); font-style: normal; }
+    nav { display: flex; align-items: center; gap: 20px; font-size: 0.9rem; font-weight: 600; }
+    nav a:hover { color: var(--accent); }
+    .nav-badge {
+      background: rgba(255, 96, 0, 0.15);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      border: 1px solid rgba(255, 96, 0, 0.3);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 32px;
+      border-bottom: 1px solid var(--card-border);
+      background: radial-gradient(circle at 50% 0%, rgba(255, 96, 0, 0.08) 0%, transparent 70%);
+    }
+    .crumb {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      display: flex;
+      gap: 8px;
+    }
+    .crumb a:hover { color: var(--text-main); text-decoration: underline; }
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    h1 span { color: var(--accent); }
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 780px;
+      margin-bottom: 20px;
+    }
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .pill {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 5px 12px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); }
+
+    /* Main Grid */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 36px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .calc-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      margin-bottom: 22px;
+    }
+
+    /* Form Inputs */
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-prefix {
+      position: absolute;
+      left: 14px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      pointer-events: none;
+    }
+    .input-suffix {
+      position: absolute;
+      right: 14px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      pointer-events: none;
+    }
+    input[type="number"], select {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      padding: 11px 14px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input[type="number"].has-prefix { padding-left: 54px; }
+    input[type="number"].has-suffix { padding-right: 48px; }
+    input[type="number"]:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(255, 96, 0, 0.2);
+    }
+    select { cursor: pointer; }
+
+    /* Radio / Toggle Group */
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .toggle-btn {
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.15s;
+    }
+    .toggle-btn.active {
+      background: rgba(255, 96, 0, 0.15);
+      border-color: var(--accent);
+      color: var(--text-main);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--card-border);
+      cursor: pointer;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Result Panel */
+    .kpi-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(11, 17, 32, 0.6));
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 12px;
+      padding: 22px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .kpi-banner.loss {
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.12), rgba(11, 17, 32, 0.6));
+      border-color: rgba(244, 63, 94, 0.3);
+    }
+    .kpi-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .kpi-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--emerald);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .kpi-banner.loss .kpi-value { color: var(--rose); }
+    .kpi-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .kpi-sub strong { color: var(--text-main); }
+
+    /* Breakdown list */
+    .breakdown-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-bottom: 22px;
+    }
+    .breakdown-table tr {
+      border-bottom: 1px solid var(--card-border);
+    }
+    .breakdown-table td {
+      padding: 10px 0;
+    }
+    .breakdown-table td:last-child {
+      text-align: right;
+      font-weight: 700;
+    }
+    .text-rose { color: var(--rose); }
+    .text-emerald { color: var(--emerald); }
+    .text-accent { color: var(--accent); }
+
+    /* Summary Card Metrics */
+    .metric-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .metric-box {
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .metric-box small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .metric-box span {
+      font-size: 1.15rem;
+      font-weight: 700;
+      font-family: 'Space Grotesk', sans-serif;
+      margin-top: 3px;
+      display: block;
+    }
+
+    /* Actions */
+    .action-row {
+      display: flex;
+      gap: 10px;
+    }
+    .btn {
+      flex: 1;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+    }
+    .btn-secondary:hover { background: var(--card-border); }
+
+    /* Content & Guide */
+    .guide-section {
+      margin-top: 56px;
+      border-top: 1px solid var(--card-border);
+      padding-top: 40px;
+    }
+    .guide-section h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.7rem;
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+    .guide-section h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      margin: 28px 0 12px;
+      color: #e2e8f0;
+    }
+    .guide-section p, .guide-section li {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+    .guide-section ul {
+      padding-left: 20px;
+      margin-bottom: 20px;
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+      margin: 20px 0;
+    }
+    .fee-ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+    }
+    .fee-ref-table th, .fee-ref-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .fee-ref-table th {
+      background: #1a253c;
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    /* FAQ */
+    .faq-list {
+      margin-top: 24px;
+    }
+    details {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+    }
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-main);
+    }
+    details p {
+      margin-top: 12px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    /* Cross tools */
+    .cross-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .cross-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 16px;
+      transition: all 0.15s;
+    }
+    .cross-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .cross-card h4 {
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+    }
+    .cross-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--card-border);
+      margin-top: 60px;
+      padding: 32px 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    footer .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .footer-links a:hover { color: var(--text-main); text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Toolyfi Home">
+      <img src="logo1.png" alt="Toolyfi">
+      <span>Tooly<em>fi</em></span>
+    </a>
+    <nav aria-label="Primary Navigation">
+      <a href="#calculator">Calculator</a>
+      <a href="#guide">Fee Guide</a>
+      <a href="#faq">FAQ</a>
+      <span class="nav-badge">PK Marketplace</span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="crumb">
+        <a href="/">Home</a> <span>/</span>
+        <a href="/Calculadora-taxas-marketplace.html">Marketplaces</a> <span>/</span>
+        <span>Daraz Fee Calculator</span>
+      </div>
+      <h1>Daraz Seller Fee &amp; <span>Profit Calculator</span> (2026)</h1>
+      <p class="hero-sub">Simulate exact Daraz Pakistan seller deductions including category commission, 2.25% payment handling fee, FBM vs FBD fulfillment, and filer vs non-filer withholding tax.</p>
+      <div class="pill-list">
+        <span class="pill"><span class="pill-dot"></span> 2026 Commission Presets</span>
+        <span class="pill"><span class="pill-dot"></span> 2.25% Payment Fee</span>
+        <span class="pill"><span class="pill-dot"></span> Filer (1%) / Non-Filer (2%) WHT</span>
+        <span class="pill"><span class="pill-dot"></span> 16% Provincial GST</span>
+        <span class="pill"><span class="pill-dot"></span> Break-Even Pricing</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="calc-grid" id="calculator">
+      <!-- Left: Inputs -->
+      <div class="card">
+        <div class="card-title">
+          <span>Product &amp; Sales Pricing</span>
+        </div>
+        <p class="card-desc">Enter your listing price, sourcing cost, and select your product category to simulate deductions.</p>
+
+        <div class="form-group">
+          <label for="sellingPrice">Selling Price (Listing Price on Daraz)</label>
+          <div class="input-wrap">
+            <span class="input-prefix">PKR</span>
+            <input type="number" id="sellingPrice" class="has-prefix" value="1500" min="1" step="10">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="costPrice">Product Sourcing Cost (Purchase / Manufacturing)</label>
+          <div class="input-wrap">
+            <span class="input-prefix">PKR</span>
+            <input type="number" id="costPrice" class="has-prefix" value="750" min="0" step="10">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="categoryPreset">Daraz Category Commission</label>
+          <select id="categoryPreset">
+            <option value="16.0" selected>Men &amp; Women Fashion (16.0%)</option>
+            <option value="17.0">Fashion Accessories, Bags &amp; Shoes (17.0%)</option>
+            <option value="14.5">Health &amp; Beauty / Skincare (14.5%)</option>
+            <option value="16.5">Watches, Sunglasses &amp; Jewellery (16.5%)</option>
+            <option value="12.0">Home &amp; Living / Kitchenware (12.0%)</option>
+            <option value="11.0">Mobile Phone Accessories &amp; Chargers (11.0%)</option>
+            <option value="8.5">TV, Audio &amp; Gaming Consoles (8.5%)</option>
+            <option value="7.5">Groceries &amp; Pet Supplies (7.5%)</option>
+            <option value="3.5">Laptops, Computers &amp; Tablets (3.5%)</option>
+            <option value="2.5">Mobile Phones / Smartphones (2.5%)</option>
+            <option value="10.0">Motors, Automotive &amp; Tools (10.0%)</option>
+            <option value="13.0">Toys, Kids &amp; Baby Products (13.0%)</option>
+            <option value="custom">Custom Commission Percentage</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="customCommGroup" style="display: none;">
+          <label for="customCommRate">Custom Commission Rate (%)</label>
+          <div class="input-wrap">
+            <input type="number" id="customCommRate" class="has-suffix" value="15.0" min="0" max="40" step="0.5">
+            <span class="input-suffix">%</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Fulfillment Model</label>
+          <div class="toggle-grid">
+            <button type="button" class="toggle-btn active" id="btnFbm" onclick="setFulfillment('fbm')">FBM (Seller Dropship)</button>
+            <button type="button" class="toggle-btn" id="btnFbd" onclick="setFulfillment('fbd')">FBD (Daraz Warehouse)</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="packagingCost">Packaging Material &amp; Flyer Cost</label>
+          <div class="input-wrap">
+            <span class="input-prefix">PKR</span>
+            <input type="number" id="packagingCost" class="has-prefix" value="35" min="0" step="5">
+          </div>
+        </div>
+
+        <div class="form-group" id="fbdFeeGroup" style="display: none;">
+          <label for="fbdPickPack">FBD Pick, Pack &amp; Inbound Handling</label>
+          <div class="input-wrap">
+            <span class="input-prefix">PKR</span>
+            <input type="number" id="fbdPickPack" class="has-prefix" value="45" min="0" step="5">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="taxStatus">Income Tax Status (FBR Withholding Tax)</label>
+          <select id="taxStatus">
+            <option value="1.0" selected>Active Taxpayer / Filer (1.0% WHT)</option>
+            <option value="2.0">Non-Filer (2.0% WHT)</option>
+            <option value="0.0">Tax Exempt / 0% WHT</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="shippingSubsidy">Free Shipping Subsidy / Promotion (Optional)</label>
+          <div class="input-wrap">
+            <span class="input-prefix">PKR</span>
+            <input type="number" id="shippingSubsidy" class="has-prefix" value="0" min="0" step="10">
+          </div>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="applyGst" checked>
+          <span>Apply 16% Provincial GST (PRA/SRB) on Daraz service fees</span>
+        </label>
+      </div>
+
+      <!-- Right: Live Profit & Breakdown -->
+      <div class="card">
+        <div class="card-title">
+          <span>Net Profit Summary</span>
+        </div>
+        <p class="card-desc">Real-time net earnings after all platform commissions, taxes, and handling fees.</p>
+
+        <div class="kpi-banner" id="profitBanner">
+          <div class="kpi-label">Estimated Net Profit</div>
+          <div class="kpi-value" id="kpiNetProfit">PKR 415.56</div>
+          <div class="kpi-sub">Net Profit Margin: <strong id="kpiMargin">27.7%</strong> | ROI: <strong id="kpiRoi">55.4%</strong></div>
+        </div>
+
+        <div class="metric-row">
+          <div class="metric-box">
+            <small>Break-Even Listing Price</small>
+            <span id="kpiBreakEven" class="text-accent">PKR 1,024</span>
+          </div>
+          <div class="metric-box">
+            <small>Total Daraz Deductions</small>
+            <span id="kpiTotalDaraz" class="text-rose">PKR 317.44</span>
+          </div>
+        </div>
+
+        <table class="breakdown-table">
+          <tbody>
+            <tr>
+              <td>Customer Selling Price</td>
+              <td id="rowSelling">PKR 1,500.00</td>
+            </tr>
+            <tr>
+              <td>Daraz Category Commission (<span id="rowCommPct">16.0%</span>)</td>
+              <td id="rowCommission" class="text-rose">- PKR 240.00</td>
+            </tr>
+            <tr>
+              <td>Payment Processing Fee (2.25%)</td>
+              <td id="rowPaymentFee" class="text-rose">- PKR 33.75</td>
+            </tr>
+            <tr id="rowFbdTr" style="display: none;">
+              <td>FBD Warehouse Handling &amp; Storage</td>
+              <td id="rowFbdFee" class="text-rose">- PKR 45.00</td>
+            </tr>
+            <tr>
+              <td>Provincial GST on Daraz Fees (16%)</td>
+              <td id="rowGstFee" class="text-rose">- PKR 43.80</td>
+            </tr>
+            <tr>
+              <td>FBR Withholding Tax (<span id="rowWhtPct">1.0%</span>)</td>
+              <td id="rowWhtTax" class="text-rose">- PKR 15.00</td>
+            </tr>
+            <tr>
+              <td>Product Sourcing Cost</td>
+              <td id="rowProductCost" class="text-rose">- PKR 750.00</td>
+            </tr>
+            <tr>
+              <td>Packaging &amp; Flyer Cost</td>
+              <td id="rowPackaging" class="text-rose">- PKR 35.00</td>
+            </tr>
+            <tr id="rowShippingTr" style="display: none;">
+              <td>Seller Shipping Subsidy</td>
+              <td id="rowShipping" class="text-rose">- PKR 0.00</td>
+            </tr>
+            <tr style="border-top: 2px solid var(--card-border); font-size: 0.95rem;">
+              <td><strong>Final Seller Payout (from Daraz)</strong></td>
+              <td id="rowPayout" class="text-emerald">PKR 1,167.45</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-primary" onclick="copyBreakdown()">Copy Summary</button>
+          <button type="button" class="btn btn-secondary" onclick="resetCalculator()">Reset Defaults</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Educational & Reference Guide -->
+    <section class="guide-section" id="guide">
+      <h2>Complete Daraz Pakistan Seller Fee Structure (2026)</h2>
+      <p>Selling on Daraz Pakistan involves several layers of platform commissions, payment handling, warehousing, and statutory withholding taxes. Understanding these exact deductions ensures you price items profitably and avoid negative payouts.</p>
+
+      <h3>1. Daraz Category Commission Rates</h3>
+      <p>Daraz charges a percentage commission on each item sold based on its product category. High-margin lifestyle and fashion goods typically attract higher commissions (16% to 18%), whereas high-ticket low-margin electronics like smartphones and laptops have minimal commissions (2% to 4%).</p>
+
+      <div class="table-responsive">
+        <table class="fee-ref-table">
+          <thead>
+            <tr>
+              <th>Main Category</th>
+              <th>Typical Commission</th>
+              <th>Recommended Minimum Margin</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Men &amp; Women Fashion / Apparel</td>
+              <td>16.0% - 18.0%</td>
+              <td>35% - 45%</td>
+            </tr>
+            <tr>
+              <td>Watches, Sunglasses &amp; Jewellery</td>
+              <td>16.0% - 17.0%</td>
+              <td>40% - 50%</td>
+            </tr>
+            <tr>
+              <td>Health, Beauty &amp; Personal Care</td>
+              <td>14.0% - 15.0%</td>
+              <td>30% - 40%</td>
+            </tr>
+            <tr>
+              <td>Home &amp; Kitchen Appliances</td>
+              <td>8.0% - 12.0%</td>
+              <td>20% - 30%</td>
+            </tr>
+            <tr>
+              <td>Mobile Accessories &amp; Headphones</td>
+              <td>11.0% - 13.0%</td>
+              <td>35% - 50%</td>
+            </tr>
+            <tr>
+              <td>Laptops, PCs &amp; Smart Devices</td>
+              <td>3.0% - 5.0%</td>
+              <td>10% - 15%</td>
+            </tr>
+            <tr>
+              <td>Smartphones / Mobile Handsets</td>
+              <td>2.0% - 3.0%</td>
+              <td>6% - 10%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2. Payment Processing Fee (2.25%)</h3>
+      <p>A non-negotiable 2.25% fee is deducted from the gross sale price to cover digital payment gateways, credit/debit card interchange fees, Easypaisa, JazzCash, and Cash on Delivery (COD) collection risk.</p>
+
+      <h3>3. Provincial GST on Service Fees (16%)</h3>
+      <p>Under Pakistan tax regulations (such as Punjab Revenue Authority and Sindh Revenue Board), Daraz acts as a technology service provider and levies 16% sales tax on its commission, payment fees, and fulfillment charges. Note that this 16% tax is applied to Daraz's service fees, not your entire product price.</p>
+
+      <h3>4. Filer vs Non-Filer Withholding Tax (WHT)</h3>
+      <p>The Federal Board of Revenue (FBR) mandates withholding tax on e-commerce payouts under the Income Tax Ordinance. Active Taxpayers on the FBR Active Taxpayer List (ATL) face a 1% WHT deduction, while Non-Filers face a 2% deduction. This tax is creditable against your annual income tax return if you are a registered filer.</p>
+
+      <h3>5. Fulfillment Comparison: FBM vs FBD</h3>
+      <ul>
+        <li><strong>FBM (Fulfilled by Merchant):</strong> You keep inventory in your own warehouse or shop. When an order arrives, you print the shipping label, pack the item in official Daraz packaging (flyer or branded box), and drop it off at the nearest Daraz hub or courier partner.</li>
+        <li><strong>FBD (Fulfilled by Daraz):</strong> You send bulk inventory to Daraz fulfillment centers (in Karachi, Lahore, or Islamabad). Daraz handles 24/7 pick, pack, and express dispatch. FBD products get a priority "Fulfilled by Daraz" badge, resulting in higher conversion rates.</li>
+      </ul>
+
+      <h3>Related Marketplace Profit Calculators</h3>
+      <div class="cross-grid">
+        <a href="/Calculadora-taxas-marketplace.html" class="cross-card">
+          <strong style="display:block; font-size: 0.98rem; margin-bottom: 6px;">Marketplace Hub</strong>
+          <p>Compare global and regional marketplace fees across Latin America and Asia.</p>
+        </a>
+        <a href="/pt-br/calculadora-magalu/" class="cross-card">
+          <strong style="display:block; font-size: 0.98rem; margin-bottom: 6px;">Calculadora Magalu</strong>
+          <p>Simulate Magazine Luiza marketplace fees, Magalu Entregas, and antecipação in Brazil.</p>
+        </a>
+        <a href="/pt-br/calculadora-shopee/" class="cross-card">
+          <strong style="display:block; font-size: 0.98rem; margin-bottom: 6px;">Calculadora Shopee</strong>
+          <p>Calculate Shopee seller commissions, free shipping program fees, and profit margins.</p>
+        </a>
+        <a href="/llm-api-cost-calculator.html" class="cross-card">
+          <strong style="display:block; font-size: 0.98rem; margin-bottom: 6px;">LLM API Cost Calculator</strong>
+          <p>Estimate OpenAI, Claude, Gemini, and DeepSeek AI token costs.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="guide-section" id="faq">
+      <h2>Frequently Asked Questions (FAQ)</h2>
+      <div class="faq-list">
+        <details>
+          <summary>What is the standard payment fee on Daraz Pakistan?</summary>
+          <p>Daraz Pakistan charges a standard payment processing fee of 2.25% on the total customer paid order value across all payment methods, including Cash on Delivery (COD), digital wallets (Easypaisa/JazzCash), and credit/debit cards.</p>
+        </details>
+        <details>
+          <summary>How does Filer vs Non-Filer status affect Daraz seller payouts?</summary>
+          <p>Under Pakistan Federal Board of Revenue (FBR) regulations, Daraz deducts Withholding Tax (WHT) from seller payouts. Active tax filers pay 1% WHT, whereas non-filers face a higher 2% WHT deduction on gross transactions.</p>
+        </details>
+        <details>
+          <summary>What is the difference between FBM and FBD on Daraz?</summary>
+          <p>FBM (Fulfilled by Merchant) means the seller stores, packs, and drops off orders at Daraz hubs. FBD (Fulfilled by Daraz) means items are stored in Daraz warehouses, where Daraz manages picking, packing, and faster customer dispatch for a nominal fulfillment and storage fee.</p>
+        </details>
+        <details>
+          <summary>Is provincial sales tax (GST) charged on Daraz fees?</summary>
+          <p>Yes, provincial revenue authorities (such as PRA in Punjab or SRB in Sindh) levy a 16% sales tax on marketplace service fees (commission, payment handling, and fulfillment services), which is deducted from seller account statements.</p>
+        </details>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      &copy; 2026 Toolyfi. Free browser utilities for digital sellers and developers.
+    </div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/Calculadora-taxas-marketplace.html">Marketplace Hub</a>
+      <a href="/pt-br/calculadora-magalu/">Calculadora Magalu</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/privacy.html">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  let currentFulfillment = 'fbm';
+
+  function setFulfillment(mode) {
+    currentFulfillment = mode;
+    const btnFbm = document.getElementById('btnFbm');
+    const btnFbd = document.getElementById('btnFbd');
+    const fbdGroup = document.getElementById('fbdFeeGroup');
+    const fbdTr = document.getElementById('rowFbdTr');
+
+    if (mode === 'fbd') {
+      btnFbd.classList.add('active');
+      btnFbm.classList.remove('active');
+      fbdGroup.style.display = 'block';
+      fbdTr.style.display = 'table-row';
+    } else {
+      btnFbm.classList.add('active');
+      btnFbd.classList.remove('active');
+      fbdGroup.style.display = 'none';
+      fbdTr.style.display = 'none';
+    }
+    recalculate();
+  }
+
+  function recalculate() {
+    const sellingPrice = Math.max(0, parseFloat(document.getElementById('sellingPrice').value) || 0);
+    const costPrice = Math.max(0, parseFloat(document.getElementById('costPrice').value) || 0);
+    const packagingCost = Math.max(0, parseFloat(document.getElementById('packagingCost').value) || 0);
+    const shippingSubsidy = Math.max(0, parseFloat(document.getElementById('shippingSubsidy').value) || 0);
+    const fbdFee = currentFulfillment === 'fbd' ? Math.max(0, parseFloat(document.getElementById('fbdPickPack').value) || 0) : 0;
+    const whtRate = Math.max(0, parseFloat(document.getElementById('taxStatus').value) || 0) / 100;
+    const applyGst = document.getElementById('applyGst').checked;
+
+    const catSelect = document.getElementById('categoryPreset');
+    let commPct = parseFloat(catSelect.value);
+    if (catSelect.value === 'custom') {
+      commPct = Math.max(0, parseFloat(document.getElementById('customCommRate').value) || 0);
+    }
+    const commRate = commPct / 100;
+
+    // Deductions
+    const commission = sellingPrice * commRate;
+    const paymentFee = sellingPrice * 0.0225; // 2.25%
+    const serviceFeeBase = commission + paymentFee + fbdFee;
+    const gstFee = applyGst ? serviceFeeBase * 0.16 : 0; // 16% provincial GST on service fee
+    const whtTax = sellingPrice * whtRate;
+
+    const totalDarazFees = commission + paymentFee + fbdFee + gstFee;
+    const totalDeductions = totalDarazFees + whtTax + costPrice + packagingCost + shippingSubsidy;
+    const netProfit = sellingPrice - totalDeductions;
+    const netMargin = sellingPrice > 0 ? (netProfit / sellingPrice) * 100 : 0;
+    const roi = costPrice > 0 ? (netProfit / costPrice) * 100 : 0;
+    const sellerPayout = sellingPrice - totalDarazFees - whtTax;
+
+    // Break-even calculation:
+    // Profit = Price - (Price*comm + Price*0.0225 + (Price*comm + Price*0.0225 + fbdFee)*gstRate + Price*whtRate) - costPrice - packaging - shippingSubsidy = 0
+    // Price * [1 - (comm + 0.0225)*(1 + (applyGst ? 0.16 : 0)) - whtRate] = costPrice + packaging + shippingSubsidy + (fbdFee * (1 + (applyGst ? 0.16 : 0)))
+    const gstMultiplier = applyGst ? 1.16 : 1.0;
+    const varRate = (commRate + 0.0225) * gstMultiplier + whtRate;
+    const fixedCosts = costPrice + packagingCost + shippingSubsidy + (fbdFee * gstMultiplier);
+    const breakEven = varRate < 1 ? fixedCosts / (1 - varRate) : 0;
+
+    // Update DOM
+    const fmt = (n) => 'PKR ' + n.toLocaleString('en-PK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    const banner = document.getElementById('profitBanner');
+    const kpiProfit = document.getElementById('kpiNetProfit');
+    const kpiMargin = document.getElementById('kpiMargin');
+    const kpiRoi = document.getElementById('kpiRoi');
+
+    if (netProfit < 0) {
+      banner.classList.add('loss');
+      kpiProfit.textContent = '- ' + fmt(Math.abs(netProfit));
+    } else {
+      banner.classList.remove('loss');
+      kpiProfit.textContent = fmt(netProfit);
+    }
+
+    kpiMargin.textContent = netMargin.toFixed(1) + '%';
+    kpiRoi.textContent = roi.toFixed(1) + '%';
+    document.getElementById('kpiBreakEven').textContent = fmt(breakEven);
+    document.getElementById('kpiTotalDaraz').textContent = fmt(totalDarazFees);
+
+    document.getElementById('rowSelling').textContent = fmt(sellingPrice);
+    document.getElementById('rowCommPct').textContent = commPct.toFixed(1) + '%';
+    document.getElementById('rowCommission').textContent = '- ' + fmt(commission);
+    document.getElementById('rowPaymentFee').textContent = '- ' + fmt(paymentFee);
+    document.getElementById('rowFbdFee').textContent = '- ' + fmt(fbdFee);
+    document.getElementById('rowGstFee').textContent = '- ' + fmt(gstFee);
+    document.getElementById('rowWhtPct').textContent = (whtRate * 100).toFixed(1) + '%';
+    document.getElementById('rowWhtTax').textContent = '- ' + fmt(whtTax);
+    document.getElementById('rowProductCost').textContent = '- ' + fmt(costPrice);
+    document.getElementById('rowPackaging').textContent = '- ' + fmt(packagingCost);
+
+    const shipTr = document.getElementById('rowShippingTr');
+    if (shippingSubsidy > 0) {
+      shipTr.style.display = 'table-row';
+      document.getElementById('rowShipping').textContent = '- ' + fmt(shippingSubsidy);
+    } else {
+      shipTr.style.display = 'none';
+    }
+
+    document.getElementById('rowPayout').textContent = fmt(sellerPayout);
+  }
+
+  function copyBreakdown() {
+    const sellingPrice = document.getElementById('sellingPrice').value;
+    const netProfit = document.getElementById('kpiNetProfit').textContent;
+    const margin = document.getElementById('kpiMargin').textContent;
+    const breakEven = document.getElementById('kpiBreakEven').textContent;
+    const payout = document.getElementById('rowPayout').textContent;
+
+    const text = `Daraz Pakistan Fee & Profit Breakdown\n` +
+      `------------------------------------\n` +
+      `Listing Price: PKR ${sellingPrice}\n` +
+      `Est. Net Profit: ${netProfit} (${margin})\n` +
+      `Daraz Payout: ${payout}\n` +
+      `Break-Even Price: ${breakEven}\n` +
+      `Calculated via Toolyfi (https://toolyfi.com/daraz-fee-calculator.html)`;
+
+    navigator.clipboard.writeText(text).then(() => {
+      alert('Daraz profit breakdown copied to clipboard!');
+    }).catch(() => {
+      prompt('Copy your summary:', text);
+    });
+  }
+
+  function resetCalculator() {
+    document.getElementById('sellingPrice').value = '1500';
+    document.getElementById('costPrice').value = '750';
+    document.getElementById('packagingCost').value = '35';
+    document.getElementById('shippingSubsidy').value = '0';
+    document.getElementById('fbdPickPack').value = '45';
+    document.getElementById('categoryPreset').value = '16.0';
+    document.getElementById('taxStatus').value = '1.0';
+    document.getElementById('applyGst').checked = true;
+    document.getElementById('customCommGroup').style.display = 'none';
+    setFulfillment('fbm');
+  }
+
+  // Event Listeners
+  ['sellingPrice', 'costPrice', 'packagingCost', 'shippingSubsidy', 'fbdPickPack', 'customCommRate'].forEach(id => {
+    document.getElementById(id).addEventListener('input', recalculate);
+  });
+
+  document.getElementById('categoryPreset').addEventListener('change', (e) => {
+    document.getElementById('customCommGroup').style.display = e.target.value === 'custom' ? 'block' : 'none';
+    recalculate();
+  });
+
+  document.getElementById('taxStatus').addEventListener('change', recalculate);
+  document.getElementById('applyGst').addEventListener('change', recalculate);
+
+  // Initial calculation
+  recalculate();
+</script>
+
+</body>
+</html>
