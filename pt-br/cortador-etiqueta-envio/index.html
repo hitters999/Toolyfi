@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cortador de Etiqueta Shopee e ML (A4 para 10x15) | Toolyfi</title>
+<meta name="description" content="Converta etiquetas de envio Shopee e Mercado Livre de A4 (4 por folha) para térmica 10x15 cm ou vice-versa no navegador. Grátis, sem envio de arquivo.">
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://toolyfi.com/pt-br/cortador-etiqueta-envio/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Toolyfi" />
+<meta property="og:title" content="Cortador de Etiqueta Shopee e ML (A4 para 10x15) | Toolyfi" />
+<meta property="og:description" content="Recorte etiquetas 4 por folha A4 em térmica 10x15 cm ou agrupe etiquetas 10x15 em folha A4 100% no navegador." />
+<meta property="og:url" content="https://toolyfi.com/pt-br/cortador-etiqueta-envio/" />
+<meta property="og:image" content="https://toolyfi.com/logo1.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Cortador de Etiqueta Shopee e ML (A4 para 10x15) | Toolyfi" />
+<meta name="twitter:description" content="Converta PDF de etiquetas A4 (4 por folha) para impressora térmica 10x15 cm sem enviar arquivos para servidor." />
+<meta name="twitter:image" content="https://toolyfi.com/logo1.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Cortador e Organizador de Etiquetas Shopee e Mercado Livre",
+      "url": "https://toolyfi.com/pt-br/cortador-etiqueta-envio/",
+      "description": "Ferramenta gratuita no navegador para cortar etiquetas PDF da Shopee, Mercado Livre, Correios e Shein de A4 (4 por folha) para 10x15 cm térmica e vice-versa.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "pt-BR",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+      "publisher": { "@type": "Organization", "name": "Toolyfi", "url": "https://toolyfi.com/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Toolyfi", "item": "https://toolyfi.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Calculadoras Marketplace", "item": "https://toolyfi.com/Calculadora-taxas-marketplace.html" },
+        { "@type": "ListItem", "position": 3, "name": "Cortador de Etiqueta Envio", "item": "https://toolyfi.com/pt-br/cortador-etiqueta-envio/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Como transformar etiqueta Shopee 4 por folha A4 em 10x15 cm térmica?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Selecione o modo A4 (4 por folha) para Térmica 10x15 cm, carregue o PDF da Shopee ou Mercado Livre e clique em Gerar PDF. Cada quadrante da folha A4 vira uma página individual de 100x150 mm pronta para impressoras Zebra, Elgin, Argox ou Tomate." }
+        },
+        {
+          "@type": "Question",
+          "name": "Também consigo juntar 4 etiquetas 10x15 em uma única folha A4?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Sim. Use o modo Térmica 10x15 cm para A4 (4 por folha) para economizar papel sulfite ao imprimir em impressora jato de tinta ou laser comum, com linhas pontilhadas opcionais para corte." }
+        },
+        {
+          "@type": "Question",
+          "name": "Os dados e CPFs dos clientes são enviados para algum servidor?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Não. Todo o recorte e montagem do PDF acontece localmente no seu navegador usando JavaScript, garantindo total privacidade conforme a LGPD." }
+        },
+        {
+          "@type": "Question",
+          "name": "E se a última folha A4 tiver apenas 1 ou 2 etiquetas e quadrantes em branco?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Você pode marcar apenas os quadrantes ocupados ou ativar a detecção de quadrantes vazios para evitar imprimir etiquetas em branco na bobina térmica." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+:root{
+  --bg:#faf6f1;--ink:#16213a;--mut:#5b6478;--coral:#ff6347;--navy:#16213a;
+  --sage:#e1e9e1;--card:#fff;--line:#e7dfd4;--field:#faf6f1;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0e1426;--ink:#f1ece4;--mut:#a3abbd;--card:#18213a;--sage:#1b2a33;--line:#2a3350;--field:#0e1426}
+}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1020px;margin:0 auto;padding:0 18px}
+.serif{font-family:"DM Serif Display",Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em}
+em{font-style:italic;color:var(--coral)}
+header{border-bottom:1px solid var(--line)}
+header .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-size:27px}
+.brand img{height:38px;width:auto;display:block}
+nav{display:flex;align-items:center;gap:4px;overflow-x:auto}
+nav a{font-size:13px;font-weight:500;text-decoration:none;color:var(--ink);padding:8px 10px;white-space:nowrap}
+nav a.cta{background:var(--coral);color:#fff;font-weight:700}
+.hero{padding:32px 0 30px}
+.crumb{font-size:12px;color:var(--mut);margin-bottom:16px}
+.hero h1{font-size:clamp(32px,6.3vw,54px);line-height:1.05;max-width:17em;margin:0 0 16px}
+.hero p{max-width:46em;color:var(--mut);margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--card);padding:5px 11px}
+.note{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0;color:var(--mut);font-size:13px;background:var(--card)}
+.note b{color:var(--ink)}
+.tool-band{background:var(--navy);color:#f4efe8;padding:42px 0 54px}
+.tool-band h2{font-size:clamp(26px,5vw,40px);line-height:1.08;margin:0 0 8px}
+.tool-band>.wrap>p{color:#b9c0d1;max-width:46em;margin:0 0 22px}
+.card{background:var(--card);color:var(--ink);padding:22px;box-shadow:10px 10px 0 var(--coral)}
+.modes{display:grid;grid-template-columns:1fr;gap:6px;background:var(--field);padding:5px;margin-bottom:18px}
+@media(min-width:680px){.modes{grid-template-columns:repeat(3,1fr)}}
+.modes button{font:600 13px "Plus Jakarta Sans",sans-serif;border:0;background:transparent;color:var(--mut);padding:11px 10px;cursor:pointer;text-align:center}
+.modes button[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.dropzone{border:2px dashed var(--line);background:var(--field);padding:26px 18px;text-align:center;cursor:pointer;transition:border-color .15s}
+.dropzone.drag{border-color:var(--coral)}
+.dropzone input[type=file]{display:none}
+.dropzone strong{display:block;font-size:16px;margin-bottom:4px}
+.dropzone span{font-size:13px;color:var(--mut)}
+.file-pill{display:none;margin-top:12px;padding:10px 12px;background:var(--sage);font-size:13px;font-weight:600;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.file-pill.show{display:flex}
+.controls-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
+@media(min-width:680px){.controls-grid{grid-template-columns:repeat(3,1fr)}}
+label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:5px}
+input[type=number],select{width:100%;font:500 15px "Plus Jakarta Sans",sans-serif;padding:11px 12px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:0}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.quads{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px;max-width:340px}
+@media(min-width:640px){.quads{grid-template-columns:repeat(4,1fr);max-width:100%}}
+.quad-check{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--field);padding:9px 10px;cursor:pointer}
+.quad-check input{accent-color:var(--coral);width:16px;height:16px}
+.checks-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:13px;font-weight:600}
+.checks-row label{display:flex;align-items:center;gap:7px;margin:0;color:var(--ink);cursor:pointer;font-size:13px}
+.checks-row input{accent-color:var(--coral);width:16px;height:16px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{font:700 13.5px "Plus Jakarta Sans",sans-serif;padding:12px 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.result-box{background:var(--sage);color:var(--ink);margin-top:28px;padding:22px;position:relative}
+.result-box:after{content:"";position:absolute;top:0;right:0;border-style:solid;border-width:0 48px 48px 0;border-color:transparent var(--coral) transparent transparent}
+.status-line{font-size:15px;font-weight:700;margin-bottom:6px}
+.status-sub{font-size:13px;color:var(--mut)}
+.preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px;margin-top:16px}
+.preview-card{background:var(--card);border:1px solid var(--line);padding:10px;text-align:center}
+.preview-card canvas{width:100%;height:auto;display:block;background:#fff;border:1px solid #ddd}
+.preview-card small{display:block;margin-top:6px;font-size:11.5px;color:var(--mut);font-weight:600}
+.info{padding:46px 0}
+.info h2{font-size:clamp(25px,4.5vw,38px);margin:0 0 14px}
+.info h3{font-size:20px;margin:26px 0 8px}
+.info p,.info li{color:var(--mut);max-width:50em}
+.info ul{padding-left:20px}
+.related-links{display:grid;grid-template-columns:1fr;gap:12px;margin-top:18px}
+@media(min-width:680px){.related-links{grid-template-columns:repeat(3,1fr)}}
+.related-card{display:block;padding:16px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink)}
+.related-card:hover{border-color:var(--coral)}
+.related-card strong{display:block;font-size:15px;margin-bottom:4px}
+.related-card span{font-size:13px;color:var(--mut)}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0}
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.footer-nav{display:flex;flex-wrap:wrap;gap:14px}
+.footer-nav a{color:var(--ink);text-decoration:none}
+.footer-nav a:hover{text-decoration:underline}
+@media(max-width:640px){nav a.hide-sm{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="https://toolyfi.com/" aria-label="Toolyfi">
+      <img src="../../logo.png" alt="Toolyfi">
+      <span class="serif">Tooly<em>fi</em></span>
+    </a>
+    <nav>
+      <a href="#ferramenta">Cortador PDF</a>
+      <a class="hide-sm" href="../calculadora-shopee/">Shopee</a>
+      <a class="hide-sm" href="../calculadora-mercado-livre/">Mercado Livre</a>
+      <a class="hide-sm" href="../calculadora-shein/">Shein</a>
+      <a class="cta" href="#faq">Dúvidas</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="crumb">Início / Ferramentas E-commerce / Cortador de Etiqueta de Envio PDF</div>
+      <h1 class="serif">Cortador de <em>Etiquetas Shopee e Mercado Livre</em>: A4 (4 por folha) para 10×15 cm</h1>
+      <p>Transforme PDFs de etiquetas de envio da Shopee, Mercado Livre, Correios, Shein e Magalu de folha A4 (4 etiquetas por página) para páginas individuais no padrão térmico 10×15 cm — ou agrupe 4 etiquetas 10×15 em uma única folha A4.</p>
+      <div class="chips">
+        <span>100% no Navegador</span>
+        <span>Privacidade LGPD (Zero Upload)</span>
+        <span>A4 ↔ Térmica 10×15 cm</span>
+        <span>Zebra · Elgin · Tomate · Argox</span>
+        <span>Grátis · Sem Limite</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="note">
+    <div class="wrap">
+      <b>Privacidade garantida:</b> o arquivo PDF das suas etiquetas contém nomes, endereços e CPFs dos compradores. Nesta ferramenta, nenhum dado sai do seu computador ou celular.
+    </div>
+  </div>
+
+  <section class="tool-band" id="ferramenta">
+    <div class="wrap">
+      <h2 class="serif">Converta e corte suas <em>etiquetas</em> em 1 clique</h2>
+      <p>Escolha a direção da conversão, envie o PDF do marketplace ou teste agora com uma folha A4 modelo gerada na hora.</p>
+
+      <div class="card">
+        <div class="modes" role="tablist" aria-label="Modo de conversão">
+          <button type="button" role="tab" data-mode="a4_to_10x15" aria-selected="true">A4 (4 por folha) → Térmica 10×15 cm</button>
+          <button type="button" role="tab" data-mode="10x15_to_a4" aria-selected="false">Térmica 10×15 cm → A4 (4 por folha)</button>
+          <button type="button" role="tab" data-mode="a4_2_to_10x15" aria-selected="false">A4 (2 por folha) → Térmica 10×15 cm</button>
+        </div>
+
+        <label class="dropzone" id="dropzone" for="pdfInput">
+          <input id="pdfInput" type="file" accept="application/pdf,.pdf">
+          <strong>Clique para selecionar ou arraste seu arquivo PDF aqui</strong>
+          <span>Aceita PDFs da Shopee, Mercado Livre, Correios, Shein, TikTok Shop e Melhor Envio</span>
+        </label>
+
+        <div class="file-pill" id="filePill">
+          <span id="fileInfo">Arquivo carregado</span>
+          <button class="btn" type="button" id="clearFileBtn" style="padding:6px 12px;font-size:12px">Trocar arquivo</button>
+        </div>
+
+        <div class="controls-grid">
+          <div>
+            <label for="marginMm">Recorte extra de borda (mm)</label>
+            <input id="marginMm" type="number" min="0" max="20" step="0.5" value="2">
+          </div>
+          <div>
+            <label for="padMm">Margem interna na saída (mm)</label>
+            <input id="padMm" type="number" min="0" max="15" step="0.5" value="2">
+          </div>
+          <div>
+            <label for="orientationMode">Orientação dos quadrantes</label>
+            <select id="orientationMode">
+              <option value="auto">Automático (mantém proporção exata)</option>
+              <option value="rotate90">Girar cada etiqueta 90°</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="quadWrap">
+          <label style="margin-top:16px">Quais posições da folha A4 recortar?</label>
+          <div class="quads">
+            <label class="quad-check"><input type="checkbox" id="q1" checked> 1 · Superior Esq.</label>
+            <label class="quad-check"><input type="checkbox" id="q2" checked> 2 · Superior Dir.</label>
+            <label class="quad-check" id="q3Wrap"><input type="checkbox" id="q3" checked> 3 · Inferior Esq.</label>
+            <label class="quad-check" id="q4Wrap"><input type="checkbox" id="q4" checked> 4 · Inferior Dir.</label>
+          </div>
+        </div>
+
+        <div class="checks-row">
+          <label><input type="checkbox" id="skipBlank" checked> Pular etiquetas/quadrantes em branco automaticamente</label>
+          <label id="cutLinesWrap" style="display:none"><input type="checkbox" id="cutLines" checked> Desenhar linhas pontilhadas de corte na folha A4</label>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" type="button" id="processBtn" disabled>Gerar e Baixar PDF Cortado</button>
+          <button class="btn" type="button" id="sampleBtn">Testar com PDF Modelo (4 etiquetas)</button>
+        </div>
+      </div>
+
+      <div class="result-box" aria-live="polite">
+        <div class="status-line" id="statusLine">Aguardando arquivo PDF ou clique em "Testar com PDF Modelo".</div>
+        <div class="status-sub" id="statusSub">As páginas convertidas aparecerão na pré-visualização abaixo antes mesmo de imprimir.</div>
+        <div class="preview-grid" id="previewGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="info">
+    <div class="wrap">
+      <h2 class="serif">Como funciona o <em>cortador de etiquetas</em> A4 para 10×15?</h2>
+      <p>Quando você baixa etiquetas de envio no formato comum (4 etiquetas em uma folha A4 2×2), impressoras térmicas como Zebra ZD220, Elgin L42 Pro, Argox e Tomate imprimem tudo minúsculo e ilegível. Este cortador divide cada folha A4 em páginas individuais exatas de <strong>100 × 150 mm (10×15 cm)</strong> preservando 100% da nitidez vetorial dos códigos de barras e QR Codes.</p>
+
+      <h3 class="serif">Quando usar cada modo</h3>
+      <ul>
+        <li><strong>A4 (4 por folha) → Térmica 10×15 cm:</strong> ideal quando a Shopee, Mercado Livre ou Melhor Envio gerou PDF A4 em grade 2×2 e você precisa imprimir na bobina térmica 10×15.</li>
+        <li><strong>Térmica 10×15 cm → A4 (4 por folha):</strong> ideal quando sua térmica acabou a bobina ou você quer imprimir até 4 etiquetas 10×15 na mesma folha sulfite A4 sem desperdiçar papel.</li>
+        <li><strong>A4 (2 por folha) → Térmica 10×15 cm:</strong> divide folhas com 2 etiquetas verticais ou etiqueta + declaração de conteúdo lado a lado (metade esquerda e direita).</li>
+        <li><strong>Pular quadrantes em branco:</strong> detecta automaticamente quadrantes vazios na última página do lote (por exemplo, se você tinha 5 pedidos = 1 folha cheia + 1 etiqueta na segunda folha) e remove as 3 folhas em branco.</li>
+      </ul>
+
+      <h3 class="serif">Outras ferramentas para vendedores no Toolyfi</h3>
+      <div class="related-links">
+        <a class="related-card" href="../calculadora-shopee/">
+          <strong>Calculadora Shopee 2026</strong>
+          <span>Calcule comissão, taxa fixa, Frete Grátis e lucro real por pedido.</span>
+        </a>
+        <a class="related-card" href="../calculadora-mercado-livre/">
+          <strong>Calculadora Mercado Livre</strong>
+          <span>Compare Anúncio Clássico vs Premium e tarifa abaixo de R$ 79.</span>
+        </a>
+        <a class="related-card" href="../calculadora-magalu/">
+          <strong>Calculadora Magalu 2026</strong>
+          <span>Simule comissão por categoria, Magalu Entregas e antecipação.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="info" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="serif">Perguntas <em>frequentes</em></h2>
+      <details>
+        <summary>O código de barras perde qualidade ao cortar a etiqueta?</summary>
+        <p>Não. O recorte é feito de forma vetorial diretamente nas coordenadas do PDF com a biblioteca pdf-lib, mantendo a resolução original do código de barras e do QR Code.</p>
+      </details>
+      <details>
+        <summary>Funciona com etiquetas da Shopee, Mercado Livre, Correios e Shein?</summary>
+        <p>Sim. Qualquer arquivo PDF padrão em grade 2×2 (4 por folha A4), 2 por folha A4 ou etiquetas individuais 100×150 mm funciona perfeitamente.</p>
+      </details>
+      <details>
+        <summary>Como evitar que o código de barras saia cortado na impressora térmica?</summary>
+        <p>Na janela de impressão, selecione tamanho do papel <strong>100 × 150 mm</strong> (ou 10×15 cm) e deixe a escala em <strong>100% / Tamanho real</strong> sem "Ajustar à página".</p>
+      </details>
+      <details>
+        <summary>Meus PDFs ficam salvos na internet?</summary>
+        <p>Não. Todo o processamento ocorre na memória do seu navegador; nada é enviado para servidores externos.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Toolyfi · Processamento local no navegador. Confirme o alinhamento na pré-visualização antes de imprimir em lote.</span>
+    <div class="footer-nav">
+      <a href="../../index.html">Início</a>
+      <a href="../calculadora-shopee/">Shopee</a>
+      <a href="../calculadora-mercado-livre/">Mercado Livre</a>
+      <a href="../calculadora-tiktok-shop/">TikTok Shop</a>
+      <a href="../calculadora-shein/">Shein</a>
+      <a href="../calculadora-amazon/">Amazon</a>
+      <a href="../calculadora-magalu/">Magalu</a>
+      <a href="../calculadora-ifood/">iFood</a>
+      <a href="../calculadora-enjoei/">Enjoei</a>
+      <a href="../../Calculadora-taxas-marketplace.html">Comparador</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const MM_TO_PT = 72 / 25.4;
+const THERMAL_W = 100 * MM_TO_PT;
+const THERMAL_H = 150 * MM_TO_PT;
+const A4_W = 210 * MM_TO_PT;
+const A4_H = 297 * MM_TO_PT;
+
+if (window.pdfjsLib) {
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+}
+
+let activeMode = 'a4_to_10x15';
+let currentPdfBytes = null;
+let currentFileName = 'etiquetas.pdf';
+let lastOutputBytes = null;
+
+function setMode(mode) {
+  activeMode = mode;
+  document.querySelectorAll('.modes button').forEach(btn => {
+    btn.setAttribute('aria-selected', String(btn.dataset.mode === mode));
+  });
+  const is4Grid = mode === 'a4_to_10x15';
+  const is2Grid = mode === 'a4_2_to_10x15';
+  const isPackA4 = mode === '10x15_to_a4';
+
+  $('quadWrap').style.display = (is4Grid || is2Grid) ? 'block' : 'none';
+  $('q3Wrap').style.display = is4Grid ? 'flex' : 'none';
+  $('q4Wrap').style.display = is4Grid ? 'flex' : 'none';
+  $('cutLinesWrap').style.display = isPackA4 ? 'flex' : 'none';
+
+  if (currentPdfBytes) {
+    runConversion(false);
+  }
+}
+
+document.querySelectorAll('.modes button').forEach(btn => {
+  btn.addEventListener('click', () => setMode(btn.dataset.mode));
+});
+
+const dropzone = $('dropzone');
+dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('drag'); });
+dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag'));
+dropzone.addEventListener('drop', async e => {
+  e.preventDefault();
+  dropzone.classList.remove('drag');
+  const file = e.dataTransfer.files && e.dataTransfer.files[0];
+  if (file) await loadPdfFile(file);
+});
+
+$('pdfInput').addEventListener('change', async e => {
+  const file = e.target.files && e.target.files[0];
+  if (file) await loadPdfFile(file);
+});
+
+$('clearFileBtn').addEventListener('click', () => {
+  currentPdfBytes = null;
+  lastOutputBytes = null;
+  $('pdfInput').value = '';
+  $('filePill').classList.remove('show');
+  $('processBtn').disabled = true;
+  $('previewGrid').innerHTML = '';
+  $('statusLine').textContent = 'Aguardando arquivo PDF ou clique em "Testar com PDF Modelo".';
+  $('statusSub').textContent = 'As páginas convertidas aparecerão na pré-visualização abaixo antes mesmo de imprimir.';
+});
+
+async function loadPdfFile(file) {
+  if (!file.name.toLowerCase().endsWith('.pdf') && file.type !== 'application/pdf') {
+    $('statusLine').textContent = 'Por favor, selecione um arquivo PDF válido.';
+    return;
+  }
+  const buf = await file.arrayBuffer();
+  currentPdfBytes = new Uint8Array(buf);
+  currentFileName = file.name.replace(/\.pdf$/i, '') || 'etiquetas';
+  $('fileInfo').textContent = file.name + ' (' + Math.max(1, Math.round(file.size / 1024)) + ' KB)';
+  $('filePill').classList.add('show');
+  $('processBtn').disabled = false;
+  await runConversion(false);
+}
+
+async function isRegionNonBlank(pdfJsDoc, pageNum, boxRatio) {
+  try {
+    const page = await pdfJsDoc.getPage(pageNum);
+    const vp = page.getViewport({ scale: 0.45 });
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.floor(vp.width));
+    canvas.height = Math.max(1, Math.floor(vp.height));
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    await page.render({ canvasContext: ctx, viewport: vp }).promise;
+
+    const sx = Math.floor(boxRatio.x * canvas.width);
+    const sy = Math.floor(boxRatio.y * canvas.height);
+    const sw = Math.max(1, Math.floor(boxRatio.w * canvas.width));
+    const sh = Math.max(1, Math.floor(boxRatio.h * canvas.height));
+    const img = ctx.getImageData(sx, sy, sw, sh).data;
+    let darkPixels = 0;
+    const step = 16;
+    for (let i = 0; i < img.length; i += 4 * step) {
+      if (img[i] < 245 || img[i + 1] < 245 || img[i + 2] < 245) {
+        darkPixels++;
+        if (darkPixels > 4) return true;
+      }
+    }
+    return false;
+  } catch (err) {
+    return true;
+  }
+}
+
+async function buildConvertedPdf(bytes) {
+  const srcDoc = await PDFLib.PDFDocument.load(bytes);
+  const outDoc = await PDFLib.PDFDocument.create();
+  const srcPages = srcDoc.getPages();
+  const marginPt = (parseFloat($('marginMm').value) || 0) * MM_TO_PT;
+  const padPt = (parseFloat($('padMm').value) || 0) * MM_TO_PT;
+  const rotate90 = $('orientationMode').value === 'rotate90';
+  const skipBlank = $('skipBlank').checked;
+
+  let pdfJsDoc = null;
+  if (skipBlank && window.pdfjsLib) {
+    try {
+      pdfJsDoc = await pdfjsLib.getDocument({ data: bytes.slice() }).promise;
+    } catch (e) {
+      pdfJsDoc = null;
+    }
+  }
+
+  if (activeMode === 'a4_to_10x15' || activeMode === 'a4_2_to_10x15') {
+    const is4 = activeMode === 'a4_to_10x15';
+    const selectedQuads = [];
+    if ($('q1').checked) selectedQuads.push(0);
+    if ($('q2').checked) selectedQuads.push(1);
+    if (is4 && $('q3').checked) selectedQuads.push(2);
+    if (is4 && $('q4').checked) selectedQuads.push(3);
+
+    for (let pIdx = 0; pIdx < srcPages.length; pIdx++) {
+      const srcPage = srcPages[pIdx];
+      const { width, height } = srcPage.getSize();
+      const boxes = is4
+        ? [
+            { left: 0, bottom: height / 2, right: width / 2, top: height, rx: 0, ry: 0, rw: 0.5, rh: 0.5 },
+            { left: width / 2, bottom: height / 2, right: width, top: height, rx: 0.5, ry: 0, rw: 0.5, rh: 0.5 },
+            { left: 0, bottom: 0, right: width / 2, top: height / 2, rx: 0, ry: 0.5, rw: 0.5, rh: 0.5 },
+            { left: width / 2, bottom: 0, right: width, top: height / 2, rx: 0.5, ry: 0.5, rw: 0.5, rh: 0.5 }
+          ]
+        : [
+            { left: 0, bottom: 0, right: width / 2, top: height, rx: 0, ry: 0, rw: 0.5, rh: 1 },
+            { left: width / 2, bottom: 0, right: width, top: height, rx: 0.5, ry: 0, rw: 0.5, rh: 1 }
+          ];
+
+      for (const qIdx of selectedQuads) {
+        const b = boxes[qIdx];
+        if (pdfJsDoc && skipBlank) {
+          const nonBlank = await isRegionNonBlank(pdfJsDoc, pIdx + 1, { x: b.rx, y: b.ry, w: b.rw, h: b.rh });
+          if (!nonBlank) continue;
+        }
+        const safeBox = {
+          left: Math.min(b.right - 20, b.left + marginPt),
+          bottom: Math.min(b.top - 20, b.bottom + marginPt),
+          right: Math.max(b.left + 20, b.right - marginPt),
+          top: Math.max(b.bottom + 20, b.top - marginPt)
+        };
+        const embedded = await outDoc.embedPage(srcPage, safeBox);
+        const page = outDoc.addPage([THERMAL_W, THERMAL_H]);
+        const availW = THERMAL_W - padPt * 2;
+        const availH = THERMAL_H - padPt * 2;
+
+        if (rotate90) {
+          const scale = Math.min(availW / embedded.height, availH / embedded.width);
+          const drawW = embedded.width * scale;
+          const drawH = embedded.height * scale;
+          page.drawPage(embedded, {
+            x: (THERMAL_W + drawH) / 2,
+            y: (THERMAL_H - drawW) / 2,
+            width: drawW,
+            height: drawH,
+            rotate: PDFLib.degrees(90)
+          });
+        } else {
+          const scale = Math.min(availW / embedded.width, availH / embedded.height);
+          const drawW = embedded.width * scale;
+          const drawH = embedded.height * scale;
+          page.drawPage(embedded, {
+            x: (THERMAL_W - drawW) / 2,
+            y: (THERMAL_H - drawH) / 2,
+            width: drawW,
+            height: drawH
+          });
+        }
+      }
+    }
+  } else {
+    // Pack thermal 10x15 pages into 4-per-sheet A4
+    const nonBlankPages = [];
+    for (let pIdx = 0; pIdx < srcPages.length; pIdx++) {
+      if (pdfJsDoc && skipBlank) {
+        const nonBlank = await isRegionNonBlank(pdfJsDoc, pIdx + 1, { x: 0, y: 0, w: 1, h: 1 });
+        if (!nonBlank) continue;
+      }
+      nonBlankPages.push(srcPages[pIdx]);
+    }
+    const slots = [
+      { x: 0, y: A4_H / 2 },
+      { x: A4_W / 2, y: A4_H / 2 },
+      { x: 0, y: 0 },
+      { x: A4_W / 2, y: 0 }
+    ];
+    const cellW = A4_W / 2;
+    const cellH = A4_H / 2;
+    const drawCutLines = $('cutLines').checked;
+
+    for (let i = 0; i < nonBlankPages.length; i += 4) {
+      const sheet = outDoc.addPage([A4_W, A4_H]);
+      for (let j = 0; j < 4 && (i + j) < nonBlankPages.length; j++) {
+        const srcPage = nonBlankPages[i + j];
+        const { width, height } = srcPage.getSize();
+        const safeBox = {
+          left: Math.min(width - 20, marginPt),
+          bottom: Math.min(height - 20, marginPt),
+          right: Math.max(20, width - marginPt),
+          top: Math.max(20, height - marginPt)
+        };
+        const embedded = await outDoc.embedPage(srcPage, safeBox);
+        const availW = cellW - padPt * 2;
+        const availH = cellH - padPt * 2;
+        const slot = slots[j];
+        if (rotate90) {
+          const scale = Math.min(availW / embedded.height, availH / embedded.width);
+          const drawW = embedded.width * scale;
+          const drawH = embedded.height * scale;
+          sheet.drawPage(embedded, {
+            x: slot.x + (cellW + drawH) / 2,
+            y: slot.y + (cellH - drawW) / 2,
+            width: drawW,
+            height: drawH,
+            rotate: PDFLib.degrees(90)
+          });
+        } else {
+          const scale = Math.min(availW / embedded.width, availH / embedded.height);
+          const drawW = embedded.width * scale;
+          const drawH = embedded.height * scale;
+          sheet.drawPage(embedded, {
+            x: slot.x + (cellW - drawW) / 2,
+            y: slot.y + (cellH - drawH) / 2,
+            width: drawW,
+            height: drawH
+          });
+        }
+      }
+      if (drawCutLines) {
+        const dashOpts = { thickness: 0.7, color: PDFLib.rgb(0.65, 0.65, 0.65), dashArray: [4, 4] };
+        sheet.drawLine({ start: { x: A4_W / 2, y: 0 }, end: { x: A4_W / 2, y: A4_H }, ...dashOpts });
+        sheet.drawLine({ start: { x: 0, y: A4_H / 2 }, end: { x: A4_W, y: A4_H / 2 }, ...dashOpts });
+      }
+    }
+  }
+
+  return { outDoc, srcCount: srcPages.length };
+}
+
+async function renderPreviews(pdfBytes) {
+  const grid = $('previewGrid');
+  grid.innerHTML = '';
+  if (!window.pdfjsLib) return;
+
+  const doc = await pdfjsLib.getDocument({ data: pdfBytes.slice() }).promise;
+  const maxShow = Math.min(doc.numPages, 8);
+  for (let i = 1; i <= maxShow; i++) {
+    const page = await doc.getPage(i);
+    const vp = page.getViewport({ scale: 0.65 });
+    const card = document.createElement('div');
+    card.className = 'preview-card';
+    const canvas = document.createElement('canvas');
+    canvas.width = vp.width;
+    canvas.height = vp.height;
+    const ctx = canvas.getContext('2d');
+    await page.render({ canvasContext: ctx, viewport: vp }).promise;
+    const lbl = document.createElement('small');
+    lbl.textContent = (activeMode === '10x15_to_a4' ? 'Folha A4 #' : 'Etiqueta 10×15 #') + i;
+    card.appendChild(canvas);
+    card.appendChild(lbl);
+    grid.appendChild(card);
+  }
+}
+
+async function runConversion(shouldDownload) {
+  if (!currentPdfBytes) return;
+  try {
+    $('statusLine').textContent = 'Processando PDF localmente...';
+    const { outDoc, srcCount } = await buildConvertedPdf(currentPdfBytes);
+    const outCount = outDoc.getPageCount();
+    if (outCount === 0) {
+      $('statusLine').textContent = 'Nenhuma etiqueta encontrada com os filtros atuais.';
+      $('statusSub').textContent = 'Desmarque "Pular quadrantes em branco" ou revise os quadrantes selecionados.';
+      $('previewGrid').innerHTML = '';
+      lastOutputBytes = null;
+      return;
+    }
+    lastOutputBytes = await outDoc.save();
+    const labelSuffix = activeMode === '10x15_to_a4' ? 'folha(s) A4' : 'etiqueta(s) 10×15 cm';
+    $('statusLine').textContent = 'Pronto: ' + outCount + ' ' + labelSuffix + ' geradas a partir de ' + srcCount + ' página(s).';
+    $('statusSub').textContent = 'Confira a pré-visualização abaixo e baixe o arquivo final em PDF.';
+    await renderPreviews(lastOutputBytes);
+
+    if (shouldDownload) {
+      const blob = new Blob([lastOutputBytes], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = currentFileName + (activeMode === '10x15_to_a4' ? '-a4-4porfolha.pdf' : '-termica-10x15.pdf');
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+  } catch (err) {
+    $('statusLine').textContent = 'Não foi possível ler este PDF.';
+    $('statusSub').textContent = 'Verifique se o arquivo não está protegido por senha ou corrompido.';
+  }
+}
+
+$('processBtn').addEventListener('click', () => runConversion(true));
+
+['marginMm', 'padMm', 'orientationMode', 'q1', 'q2', 'q3', 'q4', 'skipBlank', 'cutLines'].forEach(id => {
+  $(id).addEventListener('change', () => {
+    if (currentPdfBytes) runConversion(false);
+  });
+});
+
+$('sampleBtn').addEventListener('click', async () => {
+  const doc = await PDFLib.PDFDocument.create();
+  const page = doc.addPage([A4_W, A4_H]);
+  const font = await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+  const reg = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+
+  const sampleBoxes = [
+    { x: 18, y: A4_H / 2 + 18, code: 'BR268940129384SP', name: 'Shopee Xpress · Pedido #1041', city: 'São Paulo - SP · CEP 01310-100' },
+    { x: A4_W / 2 + 18, y: A4_H / 2 + 18, code: 'ML449102938172RJ', name: 'Mercado Envios · Pedido #1042', city: 'Rio de Janeiro - RJ · CEP 22041-001' },
+    { x: 18, y: 18, code: 'SH991023481726MG', name: 'Shein Envios · Pedido #1043', city: 'Belo Horizonte - MG · CEP 30130-003' }
+  ];
+
+  const boxW = A4_W / 2 - 36;
+  const boxH = A4_H / 2 - 36;
+
+  sampleBoxes.forEach(item => {
+    page.drawRectangle({ x: item.x, y: item.y, width: boxW, height: boxH, borderWidth: 1.5, borderColor: PDFLib.rgb(0.1, 0.13, 0.23) });
+    page.drawRectangle({ x: item.x, y: item.y + boxH - 42, width: boxW, height: 42, color: PDFLib.rgb(0.09, 0.13, 0.23) });
+    page.drawText(item.name, { x: item.x + 12, y: item.y + boxH - 26, size: 12, font, color: PDFLib.rgb(1, 1, 1) });
+    page.drawText('Destinatário: Cliente Exemplo Toolyfi', { x: item.x + 12, y: item.y + boxH - 72, size: 10.5, font, color: PDFLib.rgb(0.1, 0.1, 0.1) });
+    page.drawText(item.city, { x: item.x + 12, y: item.y + boxH - 92, size: 10, font: reg, color: PDFLib.rgb(0.25, 0.25, 0.25) });
+    for (let b = 0; b < 38; b++) {
+      const barW = (b % 3 === 0) ? 3.2 : 1.6;
+      page.drawRectangle({ x: item.x + 18 + b * 6, y: item.y + 72, width: barW, height: 54, color: PDFLib.rgb(0, 0, 0) });
+    }
+    page.drawText(item.code, { x: item.x + 56, y: item.y + 52, size: 11, font, color: PDFLib.rgb(0, 0, 0) });
+  });
+
+  currentPdfBytes = await doc.save();
+  currentFileName = 'modelo-etiquetas-a4';
+  $('fileInfo').textContent = 'modelo-etiquetas-a4.pdf (3 etiquetas + 1 quadrante vazio)';
+  $('filePill').classList.add('show');
+  $('processBtn').disabled = false;
+  await runConversion(false);
+});
+</script>
+</body>
+</html>

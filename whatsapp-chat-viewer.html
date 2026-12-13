@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WhatsApp Chat Viewer &amp; TXT to PDF Exporter (Local) | Toolyfi</title>
+<meta name="description" content="View exported WhatsApp chat .txt and .zip files as clean message bubbles, search history, analyze stats, and save to PDF 100% locally in your browser.">
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://toolyfi.com/whatsapp-chat-viewer.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Toolyfi" />
+<meta property="og:title" content="WhatsApp Chat Viewer &amp; TXT to PDF Exporter (Local) | Toolyfi" />
+<meta property="og:description" content="Read WhatsApp .txt and .zip chat exports in clean message bubbles, filter by sender or date, and export to PDF privately offline." />
+<meta property="og:url" content="https://toolyfi.com/whatsapp-chat-viewer.html" />
+<meta property="og:image" content="https://toolyfi.com/logo1.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="WhatsApp Chat Viewer &amp; TXT to PDF Exporter (Local) | Toolyfi" />
+<meta name="twitter:description" content="Private browser-only WhatsApp chat parser for Android &amp; iOS .txt/.zip exports with search and PDF printing." />
+<meta name="twitter:image" content="https://toolyfi.com/logo1.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "WhatsApp Chat Export Viewer & PDF Exporter",
+      "url": "https://toolyfi.com/whatsapp-chat-viewer.html",
+      "description": "Free client-side WhatsApp chat viewer that parses Android and iOS .txt and .zip exports into searchable chat bubbles and printable PDFs without uploading data.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@type": "Organization", "name": "Toolyfi", "url": "https://toolyfi.com/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Toolyfi", "item": "https://toolyfi.com/" },
+        { "@type": "ListItem", "position": 2, "name": "WhatsApp Chat Viewer", "item": "https://toolyfi.com/whatsapp-chat-viewer.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are my WhatsApp chat files uploaded to any server?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Your .txt or .zip chat export is parsed completely inside your browser memory using JavaScript. Nothing is uploaded, stored, or logged externally." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I save an exported WhatsApp .txt chat as a clean PDF?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Drop your exported .txt or .zip file into the viewer, select your name under 'Who is Me' to align right-hand bubbles, filter any date range if needed, and click Print / Save as PDF." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it support both Android and iPhone (iOS) WhatsApp formats?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The parser automatically handles Android formats (DD/MM/YY, HH:MM - Sender: Message), iOS bracketed timestamps ([DD/MM/YYYY, HH:MM:SS] Sender: Message), 12-hour AM/PM clocks, and multi-line messages." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I upload a WhatsApp .zip export directly without extracting it?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Drop the .zip file directly and the tool automatically locates and reads the _chat.txt or chat log inside the archive locally." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<style>
+:root{
+  --bg:#faf6f1;--ink:#16213a;--mut:#5b6478;--coral:#ff6347;--navy:#16213a;
+  --sage:#e1e9e1;--card:#fff;--line:#e7dfd4;--field:#faf6f1;
+  --wa-bg:#efeae2;--wa-in:#ffffff;--wa-out:#d9fdd3;--wa-ink:#111b21;--wa-sub:#667781;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0e1426;--ink:#f1ece4;--mut:#a3abbd;--card:#18213a;--sage:#1b2a33;--line:#2a3350;--field:#0e1426}
+}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.serif{font-family:"DM Serif Display",Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em}
+em{font-style:italic;color:var(--coral)}
+header{border-bottom:1px solid var(--line)}
+header .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-size:27px}
+.brand img{height:38px;width:auto;display:block}
+nav{display:flex;align-items:center;gap:6px}
+nav a{font-size:13px;font-weight:500;text-decoration:none;color:var(--ink);padding:8px 10px;white-space:nowrap}
+nav a.cta{background:var(--coral);color:#fff;font-weight:700}
+.hero{padding:32px 0 28px}
+.crumb{font-size:12px;color:var(--mut);margin-bottom:14px}
+.hero h1{font-size:clamp(32px,6.3vw,54px);line-height:1.05;max-width:17em;margin:0 0 14px}
+.hero p{max-width:46em;color:var(--mut);margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--card);padding:5px 11px}
+.note{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0;color:var(--mut);font-size:13px;background:var(--card)}
+.note b{color:var(--ink)}
+.tool-band{background:var(--navy);color:#f4efe8;padding:40px 0 54px}
+.tool-band h2{font-size:clamp(26px,5vw,40px);line-height:1.08;margin:0 0 8px}
+.tool-band>.wrap>p{color:#b9c0d1;max-width:46em;margin:0 0 22px}
+.card{background:var(--card);color:var(--ink);padding:22px;box-shadow:10px 10px 0 var(--coral)}
+.dropzone{border:2px dashed var(--line);background:var(--field);padding:26px 18px;text-align:center;cursor:pointer;display:block;transition:border-color .15s}
+.dropzone.drag{border-color:var(--coral)}
+.dropzone input[type=file]{display:none}
+.dropzone strong{display:block;font-size:16px;margin-bottom:4px}
+.dropzone span{font-size:13px;color:var(--mut)}
+.controls-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:18px}
+@media(min-width:700px){.controls-grid{grid-template-columns:repeat(4,1fr)}}
+label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:5px}
+input[type=text],input[type=date],select{width:100%;font:500 14.5px "Plus Jakarta Sans",sans-serif;padding:10px 12px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:0}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{font:700 13px "Plus Jakarta Sans",sans-serif;padding:11px 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.stats-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
+@media(min-width:680px){.stats-strip{grid-template-columns:repeat(4,1fr)}}
+.stats-strip div{background:var(--card);color:var(--ink);padding:12px 14px}
+.stats-strip small{display:block;font-size:11.5px;color:var(--mut)}
+.stats-strip b{font-size:19px}
+.chat-shell{margin-top:18px;border:1px solid var(--line);background:var(--wa-bg);color:var(--wa-ink);height:540px;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:8px}
+.chat-shell.theme-dark{--wa-bg:#0b141a;--wa-in:#202c33;--wa-out:#005c4b;--wa-ink:#e9edef;--wa-sub:#8696a0}
+.chat-shell.theme-doc{--wa-bg:#ffffff;--wa-in:#f5f6f8;--wa-out:#eef4ff;--wa-ink:#16213a;--wa-sub:#5b6478}
+.date-sep{align-self:center;background:rgba(22,33,58,.08);color:var(--wa-ink);font-size:11.5px;font-weight:700;padding:4px 12px;border-radius:6px;margin:8px 0 4px}
+.chat-shell.theme-dark .date-sep{background:#182229;color:#d1d7db}
+.sys-msg{align-self:center;background:rgba(255,243,205,.88);color:#544012;font-size:12px;padding:5px 12px;border-radius:6px;max-width:85%;text-align:center}
+.msg-row{display:flex;flex-direction:column;max-width:78%}
+.msg-row.in{align-self:flex-start}
+.msg-row.out{align-self:flex-end}
+.bubble{padding:8px 12px 6px;border-radius:8px;box-shadow:0 1px 1px rgba(0,0,0,.09);background:var(--wa-in);position:relative;word-break:break-word}
+.msg-row.out .bubble{background:var(--wa-out)}
+.sender-tag{font-size:12px;font-weight:700;margin-bottom:2px;display:block}
+.msg-text{font-size:14px;line-height:1.45;white-space:pre-wrap;margin:0}
+.msg-text mark{background:#ffe58f;color:#111;padding:0 2px}
+.msg-time{display:block;text-align:right;font-size:10.5px;color:var(--wa-sub);margin-top:3px}
+.empty-chat{margin:auto;text-align:center;color:var(--wa-sub);max-width:34ch;font-size:14px}
+.load-more{align-self:center;margin-top:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:8px 16px;font:700 12.5px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.info{padding:46px 0}
+.info h2{font-size:clamp(25px,4.5vw,38px);margin:0 0 14px}
+.info h3{font-size:20px;margin:26px 0 8px}
+.info p,.info li{color:var(--mut);max-width:50em}
+.info ul{padding-left:20px}
+.related-links{display:grid;grid-template-columns:1fr;gap:12px;margin-top:18px}
+@media(min-width:680px){.related-links{grid-template-columns:repeat(3,1fr)}}
+.related-card{display:block;padding:16px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink)}
+.related-card:hover{border-color:var(--coral)}
+.related-card strong{display:block;font-size:15px;margin-bottom:4px}
+.related-card span{font-size:13px;color:var(--mut)}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0}
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.footer-nav{display:flex;flex-wrap:wrap;gap:14px}
+.footer-nav a{color:var(--ink);text-decoration:none}
+.footer-nav a:hover{text-decoration:underline}
+@media(max-width:640px){nav a.hide-sm{display:none}}
+@media print{
+  header,.hero,.note,.card,.stats-strip,.info,footer,.tool-band>.wrap>h2,.tool-band>.wrap>p,.load-more{display:none!important}
+  body,.tool-band,.wrap{background:#fff!important;color:#000!important;padding:0!important;margin:0!important;max-width:100%!important}
+  .chat-shell{height:auto!important;overflow:visible!important;border:0!important;background:#fff!important;padding:8mm!important}
+  .bubble{box-shadow:none!important;border:1px solid #d7dce3!important;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="https://toolyfi.com/" aria-label="Toolyfi">
+      <img src="logo.png" alt="Toolyfi">
+      <span class="serif">Tooly<em>fi</em></span>
+    </a>
+    <nav>
+      <a href="#viewer">Chat Viewer</a>
+      <a class="hide-sm" href="json-formatter.html">JSON Formatter</a>
+      <a class="hide-sm" href="word-counter.html">Word Counter</a>
+      <a class="cta" href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="crumb">Home / Utilities / WhatsApp Chat Viewer &amp; PDF Exporter</div>
+      <h1 class="serif">WhatsApp <em>Chat Export Viewer</em> &amp; TXT to PDF Exporter</h1>
+      <p>Turn messy exported WhatsApp <code>.txt</code> or <code>.zip</code> chat logs into clean, searchable message bubbles. Filter by sender or date, inspect message stats, and print or save directly as a structured PDF — 100% offline inside your browser.</p>
+      <div class="chips">
+        <span>Supports .TXT &amp; .ZIP</span>
+        <span>Android &amp; iOS Formats</span>
+        <span>Zero Server Uploads</span>
+        <span>Print / Save as PDF</span>
+        <span>Search &amp; Date Filter</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="note">
+    <div class="wrap">
+      <b>Complete Privacy:</b> Personal messages, legal records, and business chats never leave your device. Parsing runs locally in browser RAM with zero tracking.
+    </div>
+  </div>
+
+  <section class="tool-band" id="viewer">
+    <div class="wrap">
+      <h2 class="serif">Drop your WhatsApp export. <em>Read cleanly.</em></h2>
+      <p>Select your exported <code>_chat.txt</code> or <code>WhatsApp Chat.zip</code> file, or click "Load Sample Chat" to preview how it works.</p>
+
+      <div class="card">
+        <label class="dropzone" id="dropzone" for="chatFile">
+          <input id="chatFile" type="file" accept=".txt,.zip,text/plain,application/zip">
+          <strong>Drop WhatsApp <code>.txt</code> or <code>.zip</code> export here, or click to browse</strong>
+          <span>Works with Android and iPhone (iOS) exports in English, Portuguese, Spanish &amp; international date formats</span>
+        </label>
+
+        <div class="controls-grid">
+          <div>
+            <label for="meSelect">Who is "Me" (Right side)</label>
+            <select id="meSelect"><option value="">All left-aligned</option></select>
+          </div>
+          <div>
+            <label for="senderFilter">Filter by Sender</label>
+            <select id="senderFilter"><option value="">All participants</option></select>
+          </div>
+          <div>
+            <label for="searchInput">Search Messages</label>
+            <input id="searchInput" type="text" placeholder="Keyword or phrase...">
+          </div>
+          <div>
+            <label for="themeSelect">Bubble Theme</label>
+            <select id="themeSelect">
+              <option value="classic">WhatsApp Classic</option>
+              <option value="dark">WhatsApp Dark</option>
+              <option value="doc">Clean Print Document</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="controls-grid" style="margin-top:12px">
+          <div>
+            <label for="dateFrom">From Date</label>
+            <input id="dateFrom" type="date">
+          </div>
+          <div>
+            <label for="dateTo">To Date</label>
+            <input id="dateTo" type="date">
+          </div>
+          <div>
+            <label for="dateOrder">Ambiguous Date Order</label>
+            <select id="dateOrder">
+              <option value="DMY">DD/MM/YYYY (International / UK / BR)</option>
+              <option value="MDY">MM/DD/YYYY (US)</option>
+            </select>
+          </div>
+          <div>
+            <label for="renderLimit">Display Window</label>
+            <select id="renderLimit">
+              <option value="300">Up to 300 messages (fast)</option>
+              <option value="1000">Up to 1,000 messages</option>
+              <option value="all">All messages (for PDF print)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" type="button" id="printBtn" disabled>Print / Save as PDF</button>
+          <button class="btn" type="button" id="jsonBtn" disabled>Export Filtered JSON</button>
+          <button class="btn" type="button" id="txtBtn" disabled>Export Clean TXT</button>
+          <button class="btn" type="button" id="sampleBtn">Load Sample Chat</button>
+        </div>
+      </div>
+
+      <div class="stats-strip" aria-live="polite">
+        <div><small>Messages Shown</small><b id="statTotal">0</b></div>
+        <div><small>Participants</small><b id="statUsers">0</b></div>
+        <div><small>Media / Attachments</small><b id="statMedia">0</b></div>
+        <div><small>Date Span</small><b id="statSpan" style="font-size:15px">—</b></div>
+      </div>
+
+      <div class="chat-shell" id="chatShell" aria-live="polite">
+        <div class="empty-chat">Upload a WhatsApp <code>.txt</code> or <code>.zip</code> chat export above, or click <strong>Load Sample Chat</strong> to view formatted message bubbles.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="info">
+    <div class="wrap">
+      <h2 class="serif">How to export and view your <em>WhatsApp history</em></h2>
+      <p>When you export a conversation in WhatsApp, the app generates a plain <code>.txt</code> file (or a <code>.zip</code> archive containing <code>_chat.txt</code>). Reading thousands of raw timestamped lines in Notepad is frustrating—especially when preparing business documentation, legal exhibits, or personal backups.</p>
+
+      <h3 class="serif">3 quick steps</h3>
+      <ul>
+        <li><strong>Step 1 — Export from WhatsApp:</strong> Open the chat on iOS or Android, tap the contact/group header (or 3-dot menu &gt; More), choose <strong>Export Chat</strong>, and select <em>Without Media</em> for instant text/PDF archiving.</li>
+        <li><strong>Step 2 — Drop &amp; Filter Locally:</strong> Drag the <code>.txt</code> or <code>.zip</code> file into Toolyfi. Select your name under <strong>Who is "Me"</strong> so your messages align cleanly on the right, and filter by keyword or date range.</li>
+        <li><strong>Step 3 — Save as Clean PDF:</strong> Switch Display Window to <em>All messages</em> if exporting a full conversation, choose <em>Clean Print Document</em> or <em>WhatsApp Classic</em>, and click <strong>Print / Save as PDF</strong> (choose "Save as PDF" and enable Background Graphics in your browser dialog).</li>
+      </ul>
+
+      <h3 class="serif">Related privacy-first browser tools</h3>
+      <div class="related-links">
+        <a class="related-card" href="word-counter.html">
+          <strong>Word &amp; Character Counter</strong>
+          <span>Count words, lines, and reading time in pasted chat logs or essays.</span>
+        </a>
+        <a class="related-card" href="text-trimmer.html">
+          <strong>Text Trimmer &amp; Cleaner</strong>
+          <span>Strip extra whitespace, line breaks, and formatting artifacts locally.</span>
+        </a>
+        <a class="related-card" href="json-formatter.html">
+          <strong>JSON Formatter &amp; Validator</strong>
+          <span>Inspect or prettify your exported chat JSON data right in the browser.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="info" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="serif">Frequently asked <em>questions</em></h2>
+      <details>
+        <summary>Is any part of my WhatsApp chat uploaded or saved?</summary>
+        <p>Never. Everything runs 100% locally in JavaScript inside your browser tab. When you close or refresh the page, the chat disappears completely.</p>
+      </details>
+      <details>
+        <summary>Why are some message bubbles colored differently for multiple senders in a group chat?</summary>
+        <p>Group chats automatically assign distinct readable sender colors so you can follow multi-person threads at a glance, just like in the WhatsApp desktop app.</p>
+      </details>
+      <details>
+        <summary>How do I make background bubble colors appear in the PDF?</summary>
+        <p>In Chrome, Edge, or Safari's Print dialog, select Destination: <strong>Save as PDF</strong> and check <strong>Background graphics</strong> under More Settings.</p>
+      </details>
+      <details>
+        <summary>My dates look swapped (month/day). How can I fix it?</summary>
+        <p>Switch the <strong>Ambiguous Date Order</strong> dropdown between <code>DD/MM/YYYY</code> (most regions) and <code>MM/DD/YYYY</code> (US devices) to re-parse date separators accurately.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Toolyfi · 100% client-side WhatsApp export reader. Not affiliated with WhatsApp or Meta.</span>
+    <div class="footer-nav">
+      <a href="index.html">All Tools</a>
+      <a href="json-formatter.html">JSON Formatter</a>
+      <a href="word-counter.html">Word Counter</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const SENDER_COLORS = ['#1f7aec', '#d9480f', '#0ca678', '#7950f2', '#c2255c', '#0b7285', '#ae3ec9', '#5c940d'];
+
+let rawChatText = '';
+let parsedMessages = [];
+let participantList = [];
+
+function cleanLineMarks(str) {
+  return str.replace(/[\u200e\u200f\u202a-\u202e\ufeff]/g, '').replace(/\u202f/g, ' ');
+}
+
+function normalizeIsoDate(dateStr, order) {
+  const clean = dateStr.trim().replace(/[.\-]/g, '/');
+  const parts = clean.split('/');
+  if (parts.length !== 3) return null;
+  let a = parseInt(parts[0], 10), b = parseInt(parts[1], 10), c = parseInt(parts[2], 10);
+  if (!Number.isFinite(a) || !Number.isFinite(b) || !Number.isFinite(c)) return null;
+
+  let year, month, day;
+  if (parts[0].length === 4) {
+    year = a; month = b; day = c;
+  } else {
+    year = c < 100 ? 2000 + c : c;
+    if (a > 12) { day = a; month = b; }
+    else if (b > 12) { month = a; day = b; }
+    else if (order === 'MDY') { month = a; day = b; }
+    else { day = a; month = b; }
+  }
+  if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+  return String(year).padStart(4, '0') + '-' + String(month).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+}
+
+function parseWhatsAppText(text) {
+  const order = $('dateOrder').value;
+  const lines = text.split(/\r?\n/);
+  const messages = [];
+
+  // Matches iOS: [DD/MM/YYYY, HH:MM:SS AM] Sender: Msg
+  const iosRegex = /^\[(\d{1,4}[\/\.\-]\d{1,2}[\/\.\-]\d{2,4}),?\s+(\d{1,2}:\d{2}(?::\d{2})?(?:\s*[APap][Mm])?)\]\s+(.*)$/;
+  // Matches Android: DD/MM/YY, HH:MM - Sender: Msg
+  const androidRegex = /^(\d{1,4}[\/\.\-]\d{1,2}[\/\.\-]\d{2,4}),?\s+(\d{1,2}:\d{2}(?::\d{2})?(?:\s*[APap][Mm])?)\s+[-\u2013]\s+(.*)$/;
+
+  let current = null;
+
+  for (let i = 0; i < lines.length; i++) {
+    const rawLine = cleanLineMarks(lines[i]);
+    const m = rawLine.match(iosRegex) || rawLine.match(androidRegex);
+    if (m) {
+      if (current) messages.push(current);
+      const dateLabel = m[1];
+      const timeLabel = m[2];
+      const body = m[3];
+      const colonIdx = body.indexOf(': ');
+      const isoDate = normalizeIsoDate(dateLabel, order);
+
+      if (colonIdx > 0 && !body.startsWith('Messages and calls are end-to-end encrypted') && !body.startsWith('As mensagens e ligações são protegidas')) {
+        const sender = body.slice(0, colonIdx).trim();
+        const msgText = body.slice(colonIdx + 2);
+        current = { dateLabel, isoDate, timeLabel, sender, text: msgText, system: false };
+      } else {
+        current = { dateLabel, isoDate, timeLabel, sender: '', text: body, system: true };
+      }
+    } else if (current) {
+      current.text += '\n' + rawLine;
+    }
+  }
+  if (current) messages.push(current);
+  return messages;
+}
+
+function populateParticipantSelectors() {
+  const counts = {};
+  parsedMessages.forEach(m => {
+    if (!m.system && m.sender) counts[m.sender] = (counts[m.sender] || 0) + 1;
+  });
+  participantList = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+
+  const prevMe = $('meSelect').value;
+  $('meSelect').innerHTML = '<option value="">All left-aligned</option>' +
+    participantList.map(p => '<option value="' + escapeHtml(p) + '">' + escapeHtml(p) + ' (' + counts[p] + ')</option>').join('');
+  if (prevMe && participantList.includes(prevMe)) {
+    $('meSelect').value = prevMe;
+  } else if (participantList.length > 0) {
+    $('meSelect').value = participantList[0];
+  }
+
+  $('senderFilter').innerHTML = '<option value="">All participants</option>' +
+    participantList.map(p => '<option value="' + escapeHtml(p) + '">' + escapeHtml(p) + '</option>').join('');
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function highlightText(text, query) {
+  const safe = escapeHtml(text);
+  if (!query) return safe;
+  const escapedQ = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return safe.replace(new RegExp('(' + escapedQ + ')', 'gi'), '<mark>$1</mark>');
+}
+
+function getFilteredMessages() {
+  const senderF = $('senderFilter').value;
+  const q = $('searchInput').value.trim().toLowerCase();
+  const fromD = $('dateFrom').value;
+  const toD = $('dateTo').value;
+
+  return parsedMessages.filter(m => {
+    if (senderF && m.sender !== senderF) return false;
+    if (q && !m.text.toLowerCase().includes(q) && !m.sender.toLowerCase().includes(q)) return false;
+    if (fromD && m.isoDate && m.isoDate < fromD) return false;
+    if (toD && m.isoDate && m.isoDate > toD) return false;
+    return true;
+  });
+}
+
+function renderChat() {
+  const shell = $('chatShell');
+  const theme = $('themeSelect').value;
+  shell.className = 'chat-shell' + (theme === 'dark' ? ' theme-dark' : theme === 'doc' ? ' theme-doc' : '');
+
+  if (parsedMessages.length === 0) {
+    shell.innerHTML = '<div class="empty-chat">No WhatsApp messages recognized yet. Make sure the file is a standard WhatsApp <code>.txt</code> or <code>.zip</code> chat export.</div>';
+    $('statTotal').textContent = '0';
+    $('statUsers').textContent = '0';
+    $('statMedia').textContent = '0';
+    $('statSpan').textContent = '—';
+    return;
+  }
+
+  const filtered = getFilteredMessages();
+  const meName = $('meSelect').value;
+  const q = $('searchInput').value.trim();
+  const limitVal = $('renderLimit').value;
+  const maxShow = limitVal === 'all' ? filtered.length : Math.min(filtered.length, parseInt(limitVal, 10) || 300);
+
+  let mediaCount = 0;
+  const activeUsers = new Set();
+  const isoDates = [];
+  filtered.forEach(m => {
+    if (!m.system && m.sender) activeUsers.add(m.sender);
+    if (m.isoDate) isoDates.push(m.isoDate);
+    if (/(<Media omitted>|\(arquivo anexado\)|image omitted|video omitted|sticker omitted|audio omitted)/i.test(m.text)) {
+      mediaCount++;
+    }
+  });
+  isoDates.sort();
+
+  $('statTotal').textContent = filtered.length.toLocaleString();
+  $('statUsers').textContent = activeUsers.size;
+  $('statMedia').textContent = mediaCount.toLocaleString();
+  $('statSpan').textContent = isoDates.length ? (isoDates[0] + ' → ' + isoDates[isoDates.length - 1]) : '—';
+
+  if (filtered.length === 0) {
+    shell.innerHTML = '<div class="empty-chat">No messages match your current search or date filters.</div>';
+    return;
+  }
+
+  const colorMap = {};
+  participantList.forEach((p, idx) => { colorMap[p] = SENDER_COLORS[idx % SENDER_COLORS.length]; });
+
+  let html = '';
+  let lastDate = '';
+  for (let i = 0; i < maxShow; i++) {
+    const m = filtered[i];
+    if (m.dateLabel !== lastDate) {
+      html += '<div class="date-sep">' + escapeHtml(m.dateLabel) + '</div>';
+      lastDate = m.dateLabel;
+    }
+    if (m.system) {
+      html += '<div class="sys-msg">' + highlightText(m.text, q) + '</div>';
+      continue;
+    }
+    const isMe = meName && m.sender === meName;
+    html += '<div class="msg-row ' + (isMe ? 'out' : 'in') + '">';
+    html += '<div class="bubble">';
+    if (!isMe) {
+      html += '<span class="sender-tag" style="color:' + (colorMap[m.sender] || '#1f7aec') + '">' + escapeHtml(m.sender) + '</span>';
+    }
+    html += '<p class="msg-text">' + highlightText(m.text, q) + '</p>';
+    html += '<span class="msg-time">' + escapeHtml(m.timeLabel) + '</span>';
+    html += '</div></div>';
+  }
+
+  if (filtered.length > maxShow) {
+    html += '<button class="load-more" type="button" id="showAllBtn">Showing first ' + maxShow + ' of ' + filtered.length + ' messages — Click to show all</button>';
+  }
+
+  shell.innerHTML = html;
+  const showAllBtn = document.getElementById('showAllBtn');
+  if (showAllBtn) {
+    showAllBtn.addEventListener('click', () => {
+      $('renderLimit').value = 'all';
+      renderChat();
+    });
+  }
+}
+
+function loadRawChat(text) {
+  rawChatText = text;
+  parsedMessages = parseWhatsAppText(rawChatText);
+  populateParticipantSelectors();
+  const hasMsgs = parsedMessages.length > 0;
+  $('printBtn').disabled = !hasMsgs;
+  $('jsonBtn').disabled = !hasMsgs;
+  $('txtBtn').disabled = !hasMsgs;
+  renderChat();
+}
+
+async function handleFile(file) {
+  const lower = file.name.toLowerCase();
+  if (lower.endsWith('.zip')) {
+    if (!window.JSZip) return;
+    const zip = await JSZip.loadAsync(file);
+    let txtEntry = null;
+    zip.forEach((relPath, entry) => {
+      if (!entry.dir && relPath.toLowerCase().endsWith('.txt')) {
+        if (!txtEntry || relPath.toLowerCase().includes('_chat')) txtEntry = entry;
+      }
+    });
+    if (!txtEntry) {
+      $('chatShell').innerHTML = '<div class="empty-chat">No <code>.txt</code> chat file found inside this ZIP archive.</div>';
+      return;
+    }
+    const content = await txtEntry.async('string');
+    loadRawChat(content);
+  } else {
+    const content = await file.text();
+    loadRawChat(content);
+  }
+}
+
+const dropzone = $('dropzone');
+dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('drag'); });
+dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag'));
+dropzone.addEventListener('drop', async e => {
+  e.preventDefault();
+  dropzone.classList.remove('drag');
+  const file = e.dataTransfer.files && e.dataTransfer.files[0];
+  if (file) await handleFile(file);
+});
+
+$('chatFile').addEventListener('change', async e => {
+  const file = e.target.files && e.target.files[0];
+  if (file) await handleFile(file);
+});
+
+['meSelect', 'senderFilter', 'searchInput', 'themeSelect', 'dateFrom', 'dateTo', 'renderLimit'].forEach(id => {
+  $(id).addEventListener('input', renderChat);
+  $(id).addEventListener('change', renderChat);
+});
+
+$('dateOrder').addEventListener('change', () => {
+  if (rawChatText) loadRawChat(rawChatText);
+});
+
+$('printBtn').addEventListener('click', () => {
+  if ($('renderLimit').value !== 'all' && getFilteredMessages().length > 300) {
+    $('renderLimit').value = 'all';
+    renderChat();
+  }
+  window.print();
+});
+
+function downloadTextFile(filename, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+$('jsonBtn').addEventListener('click', () => {
+  const data = getFilteredMessages();
+  downloadTextFile('whatsapp-chat-export.json', JSON.stringify(data, null, 2), 'application/json');
+});
+
+$('txtBtn').addEventListener('click', () => {
+  const lines = getFilteredMessages().map(m =>
+    m.system ? `[${m.dateLabel} ${m.timeLabel}] ${m.text}` : `[${m.dateLabel} ${m.timeLabel}] ${m.sender}: ${m.text}`
+  );
+  downloadTextFile('whatsapp-chat-clean.txt', lines.join('\n'), 'text/plain;charset=utf-8');
+});
+
+$('sampleBtn').addEventListener('click', () => {
+  const sample = [
+    '11/12/2026, 09:14 - Messages and calls are end-to-end encrypted. No one outside of this chat, not even WhatsApp, can read or listen to them.',
+    '11/12/2026, 09:15 - Lucas Almeida: Bom dia! Conseguiu gerar as etiquetas da remessa de hoje?',
+    '11/12/2026, 09:17 - Mariana Costa: Bom dia! Sim, baixei o PDF da Shopee em A4 com 4 por folha e já cortei para 10x15 térmica.',
+    '11/12/2026, 09:18 - Lucas Almeida: Perfeito. Foram quantos pedidos ao todo?',
+    '11/12/2026, 09:20 - Mariana Costa: 27 pacotes.\nTodos conferidos com SKU e nota fiscal!',
+    '12/12/2026, 14:05 - Mariana Costa: <Media omitted>',
+    '12/12/2026, 14:08 - Lucas Almeida: Excelente! Pode despachar no ponto de coleta antes das 16h.'
+  ].join('\n');
+  loadRawChat(sample);
+});
+</script>
+</body>
+</html>

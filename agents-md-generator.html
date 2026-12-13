@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AGENTS.md, CLAUDE.md &amp; Cursor .mdc Generator | Toolyfi</title>
+<meta name="description" content="Generate lean AGENTS.md, CLAUDE.md, and Cursor .mdc rule files for AI coding agents. Import package.json scripts and validate token budget locally.">
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://toolyfi.com/agents-md-generator.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Toolyfi" />
+<meta property="og:title" content="AGENTS.md, CLAUDE.md &amp; Cursor .mdc Generator | Toolyfi" />
+<meta property="og:description" content="Build clean AGENTS.md, CLAUDE.md, and Cursor .mdc project rules for Codex, Claude Code, Cursor, and Copilot locally." />
+<meta property="og:url" content="https://toolyfi.com/agents-md-generator.html" />
+<meta property="og:image" content="https://toolyfi.com/logo1.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="AGENTS.md, CLAUDE.md &amp; Cursor .mdc Generator | Toolyfi" />
+<meta name="twitter:description" content="Import package.json scripts and generate spec-compliant AGENTS.md, CLAUDE.md, and Cursor .mdc rule files." />
+<meta name="twitter:image" content="https://toolyfi.com/logo1.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "AGENTS.md, CLAUDE.md & Cursor .mdc Generator",
+      "url": "https://toolyfi.com/agents-md-generator.html",
+      "description": "Browser-based generator for AGENTS.md, CLAUDE.md, and Cursor .cursor/rules/*.mdc files with package.json script import and live token budget tracking.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@type": "Organization", "name": "Toolyfi", "url": "https://toolyfi.com/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Toolyfi", "item": "https://toolyfi.com/" },
+        { "@type": "ListItem", "position": 2, "name": "AGENTS.md & CLAUDE.md Generator", "item": "https://toolyfi.com/agents-md-generator.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between AGENTS.md, CLAUDE.md, and Cursor .mdc files?",
+          "acceptedAnswer": { "@type": "Answer", "text": "AGENTS.md is the open cross-tool repository instruction file supported by OpenAI Codex, GitHub Copilot, Windsurf, and Cline. CLAUDE.md is Anthropic Claude Code's native project memory file, while .cursor/rules/*.mdc adds YAML frontmatter (alwaysApply and globs) for scoped Cursor rules." }
+        },
+        {
+          "@type": "Question",
+          "name": "How long should an AGENTS.md or CLAUDE.md file be?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Keep root agent files lean—ideally under 150 lines or ~1,500 tokens. Focus on non-inferable rules such as exact build/lint/test commands, architecture invariants, and security boundaries instead of repeating obvious directory trees." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I import my existing package.json automatically?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Drop or paste your package.json file into the importer and the generator extracts your framework stack and dev, build, lint, and test commands locally inside your browser." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this tool send my repository configuration or code to any server?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Everything runs 100% locally in your browser with zero external API calls." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf6f1;--ink:#16213a;--mut:#5b6478;--coral:#ff6347;--navy:#16213a;
+  --sage:#e1e9e1;--card:#fff;--line:#e7dfd4;--field:#faf6f1;--code-bg:#0d1323;--code-ink:#f2ede4;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0e1426;--ink:#f1ece4;--mut:#a3abbd;--card:#18213a;--sage:#1b2a33;--line:#2a3350;--field:#0e1426}
+}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.serif{font-family:"DM Serif Display",Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em}
+em{font-style:italic;color:var(--coral)}
+code,pre,textarea.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace}
+header{border-bottom:1px solid var(--line)}
+header .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-size:27px}
+.brand img{height:38px;width:auto;display:block}
+nav{display:flex;align-items:center;gap:6px}
+nav a{font-size:13px;font-weight:500;text-decoration:none;color:var(--ink);padding:8px 10px;white-space:nowrap}
+nav a.cta{background:var(--coral);color:#fff;font-weight:700}
+.hero{padding:32px 0 28px}
+.crumb{font-size:12px;color:var(--mut);margin-bottom:14px}
+.hero h1{font-size:clamp(32px,6.3vw,54px);line-height:1.05;max-width:17em;margin:0 0 14px}
+.hero p{max-width:46em;color:var(--mut);margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--card);padding:5px 11px}
+.tool-band{background:var(--navy);color:#f4efe8;padding:40px 0 54px}
+.tool-band h2{font-size:clamp(26px,5vw,40px);line-height:1.08;margin:0 0 8px}
+.tool-band>.wrap>p{color:#b9c0d1;max-width:46em;margin:0 0 22px}
+.workspace{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:900px){.workspace{grid-template-columns:1.05fr .95fr;align-items:start}}
+.card{background:var(--card);color:var(--ink);padding:22px;box-shadow:10px 10px 0 var(--coral)}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.presets button{font:600 12px "Plus Jakarta Sans",sans-serif;border:1px solid var(--line);background:var(--field);color:var(--ink);padding:6px 10px;cursor:pointer}
+.presets button:hover{border-color:var(--coral)}
+.grid2{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:600px){.grid2{grid-template-columns:1fr 1fr}}
+label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin:10px 0 4px}
+input[type=text],select,textarea{width:100%;font:500 14px "Plus Jakarta Sans",sans-serif;padding:10px 11px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:0}
+textarea{min-height:76px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.checks{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+@media(min-width:600px){.checks{grid-template-columns:1fr 1fr}}
+.checks label{display:flex;align-items:flex-start;gap:8px;margin:0;padding:8px 10px;border:1px solid var(--line);background:var(--field);color:var(--ink);font-size:12.5px;font-weight:600;cursor:pointer}
+.checks input{accent-color:var(--coral);width:15px;height:15px;margin-top:2px;flex:none}
+.pkg-box{border:1px dashed var(--line);background:var(--field);padding:12px;margin-top:14px}
+.pkg-box-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.pkg-box-head span{font-size:12px;font-weight:700;color:var(--mut)}
+.output-panel{background:var(--code-bg);color:var(--code-ink);border:1px solid #2b3554;padding:18px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#18213a;padding:4px;margin-bottom:14px}
+.tabs button{font:700 12.5px "JetBrains Mono",monospace;border:0;background:transparent;color:#a5b0ca;padding:9px 6px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--coral);color:#fff}
+.budget-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:#b8c2dc;margin-bottom:10px;padding:8px 10px;background:#141d34;border:1px solid #283354}
+.badge{padding:2px 8px;font-weight:700;font-size:11px;border-radius:3px}
+.badge.ok{background:#123828;color:#6ee7b7}
+.badge.warn{background:#432810;color:#fcd34d}
+pre.code-out{margin:0;white-space:pre-wrap;word-break:break-word;font-size:12.5px;line-height:1.55;max-height:470px;overflow-y:auto;padding:12px;background:#080d1a;border:1px solid #222d4a}
+.out-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{font:700 13px "Plus Jakarta Sans",sans-serif;padding:11px 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn.light{border-color:#536186;color:#f2ede4}
+.info{padding:46px 0}
+.info h2{font-size:clamp(25px,4.5vw,38px);margin:0 0 14px}
+.info h3{font-size:20px;margin:26px 0 8px}
+.info p,.info li{color:var(--mut);max-width:50em}
+.info ul{padding-left:20px}
+.related-links{display:grid;grid-template-columns:1fr;gap:12px;margin-top:18px}
+@media(min-width:680px){.related-links{grid-template-columns:repeat(3,1fr)}}
+.related-card{display:block;padding:16px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink)}
+.related-card:hover{border-color:var(--coral)}
+.related-card strong{display:block;font-size:15px;margin-bottom:4px}
+.related-card span{font-size:13px;color:var(--mut)}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0}
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.footer-nav{display:flex;flex-wrap:wrap;gap:14px}
+.footer-nav a{color:var(--ink);text-decoration:none}
+.footer-nav a:hover{text-decoration:underline}
+@media(max-width:640px){nav a.hide-sm{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="https://toolyfi.com/" aria-label="Toolyfi">
+      <img src="logo.png" alt="Toolyfi">
+      <span class="serif">Tooly<em>fi</em></span>
+    </a>
+    <nav>
+      <a href="#builder">Generator</a>
+      <a class="hide-sm" href="llms-txt-generator.html">llms.txt</a>
+      <a class="hide-sm" href="mcp-config-generator.html">MCP Config</a>
+      <a class="cta" href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="crumb">Home / AI Developer Tools / AGENTS.md &amp; CLAUDE.md Generator</div>
+      <h1 class="serif"><em>AGENTS.md</em>, CLAUDE.md &amp; Cursor <em>.mdc</em> Rules Generator</h1>
+      <p>Create clean, token-efficient instruction files for AI coding agents including OpenAI Codex, Claude Code, Cursor, Windsurf, and GitHub Copilot. Auto-import scripts from your <code>package.json</code>, enforce engineering guardrails, and keep context under the 150-line budget.</p>
+      <div class="chips">
+        <span>AGENTS.md Standard</span>
+        <span>CLAUDE.md Memory</span>
+        <span>Cursor .mdc Frontmatter</span>
+        <span>package.json Importer</span>
+        <span>100% Browser Local</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool-band" id="builder">
+    <div class="wrap">
+      <h2 class="serif">Configure once. <em>Export all three specs.</em></h2>
+      <p>Pick a stack preset or load your <code>package.json</code> to generate lean agent rules without bloated boilerplate.</p>
+
+      <div class="workspace">
+        <div class="card">
+          <div class="presets">
+            <button type="button" data-preset="nextjs">Next.js + Tailwind + TS</button>
+            <button type="button" data-preset="vite">React + Vite + TS</button>
+            <button type="button" data-preset="node">Node.js + Express API</button>
+            <button type="button" data-preset="python">Python + FastAPI</button>
+          </div>
+
+          <div class="grid2">
+            <div>
+              <label for="projName">Project Name</label>
+              <input id="projName" type="text" value="acme-web-app">
+            </div>
+            <div>
+              <label for="pkgMgr">Package Manager / Runtime</label>
+              <select id="pkgMgr">
+                <option value="pnpm">pnpm</option>
+                <option value="npm" selected>npm</option>
+                <option value="bun">bun</option>
+                <option value="yarn">yarn</option>
+                <option value="uv">uv (Python)</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="stackSummary">Tech Stack &amp; Architecture Summary</label>
+          <input id="stackSummary" type="text" value="Next.js App Router, TypeScript (strict), Tailwind CSS, PostgreSQL + Drizzle ORM">
+
+          <div class="grid2">
+            <div>
+              <label for="cmdDev">Dev Command</label>
+              <input id="cmdDev" type="text" value="npm run dev">
+            </div>
+            <div>
+              <label for="cmdBuild">Build Command</label>
+              <input id="cmdBuild" type="text" value="npm run build">
+            </div>
+            <div>
+              <label for="cmdTest">Test Command</label>
+              <input id="cmdTest" type="text" value="npm test">
+            </div>
+            <div>
+              <label for="cmdLint">Lint / Typecheck Command</label>
+              <input id="cmdLint" type="text" value="npm run lint && npx tsc --noEmit">
+            </div>
+          </div>
+
+          <div class="grid2">
+            <div>
+              <label for="mdcGlobs">Cursor .mdc Globs (optional)</label>
+              <input id="mdcGlobs" type="text" value="src/**/*.{ts,tsx}">
+            </div>
+            <div>
+              <label for="mdcApply">Cursor alwaysApply</label>
+              <select id="mdcApply">
+                <option value="true" selected>true (always active)</option>
+                <option value="false">false (attach by globs/description)</option>
+              </select>
+            </div>
+          </div>
+
+          <label>Core Engineering Guardrails</label>
+          <div class="checks">
+            <label><input type="checkbox" class="rule-chk" value="Never hardcode API keys, tokens, or credentials; read all secrets from environment variables." checked> No hardcoded secrets / .env only</label>
+            <label><input type="checkbox" class="rule-chk" value="Run lint, typecheck, and relevant tests before claiming a task is complete." checked> Verify lint/typecheck/tests</label>
+            <label><input type="checkbox" class="rule-chk" value="Validate all external inputs and use parameterized queries for database operations." checked> Input validation &amp; SQL safety</label>
+            <label><input type="checkbox" class="rule-chk" value="Keep changes scoped to the requested files; avoid unsolicited refactoring of unrelated modules." checked> Scoped edits, no unrelated refactors</label>
+            <label><input type="checkbox" class="rule-chk" value="Use TypeScript strict types and explicit interfaces; avoid 'any' unless strictly unavoidable." checked> Strict TypeScript (avoid any)</label>
+            <label><input type="checkbox" class="rule-chk" value="Never edit auto-generated migrations, lockfiles, or dist build artifacts manually."> Protect generated/lock files</label>
+          </div>
+
+          <label for="customRules">Project-Specific Boundaries &amp; Gotchas (one per line)</label>
+          <textarea id="customRules">Keep database queries inside src/db/queries.ts instead of UI components.
+Restart dev server only when package.json or server entrypoints change.</textarea>
+
+          <div class="pkg-box">
+            <div class="pkg-box-head">
+              <span>Optional: Auto-fill from <code>package.json</code></span>
+              <input id="pkgFile" type="file" accept=".json,application/json" style="font-size:12px">
+            </div>
+            <textarea id="pkgPaste" class="mono" style="min-height:56px;font-size:12px" placeholder='Paste package.json here to auto-detect scripts & dependencies...'></textarea>
+          </div>
+        </div>
+
+        <div class="output-panel">
+          <div class="tabs" role="tablist" aria-label="Target file format">
+            <button type="button" role="tab" data-fmt="agents" aria-selected="true">AGENTS.md</button>
+            <button type="button" role="tab" data-fmt="claude" aria-selected="false">CLAUDE.md</button>
+            <button type="button" role="tab" data-fmt="cursor" aria-selected="false">.cursor/rules/*.mdc</button>
+          </div>
+
+          <div class="budget-bar">
+            <span id="budgetMetrics">0 lines · ~0 tokens</span>
+            <span class="badge ok" id="budgetBadge">Lean &amp; Optimal</span>
+          </div>
+
+          <pre class="code-out" id="codeOut"></pre>
+
+          <div class="out-actions">
+            <button class="btn primary" type="button" id="copyBtn">Copy Active File</button>
+            <button class="btn light" type="button" id="downloadBtn">Download File</button>
+            <button class="btn light" type="button" id="downloadAllBtn">Download All 3 Files</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="info">
+    <div class="wrap">
+      <h2 class="serif">Best practices for <em>AGENTS.md &amp; CLAUDE.md</em></h2>
+      <p>AI coding assistants read your instruction file on every session turn. Writing a 600-line essay wastes context window tokens and dilutes attention on the rules that actually matter. Focus exclusively on <strong>non-inferable project knowledge</strong>.</p>
+
+      <h3 class="serif">What to include (and what to skip)</h3>
+      <ul>
+        <li><strong>Exact verification commands:</strong> Spell out the exact flags for <code>lint</code>, <code>typecheck</code>, and single-file test runs so the agent doesn't run slow full E2E suites needlessly.</li>
+        <li><strong>Architectural invariants:</strong> Document data-layer boundaries, auth wrappers, and files the agent should never edit directly.</li>
+        <li><strong>Cursor <code>.mdc</code> scoping:</strong> Set <code>alwaysApply: false</code> and a tight <code>globs</code> pattern (e.g., <code>app/api/**/*.ts</code>) for backend-only rules so frontend edits stay fast.</li>
+      </ul>
+
+      <h3 class="serif">Complete AI developer toolkit on Toolyfi</h3>
+      <div class="related-links">
+        <a class="related-card" href="mcp-config-generator.html">
+          <strong>MCP Config Generator</strong>
+          <span>Build valid JSON configs for Claude Desktop, Cursor, VS Code &amp; Windsurf.</span>
+        </a>
+        <a class="related-card" href="llms-txt-generator.html">
+          <strong>llms.txt Generator &amp; Validator</strong>
+          <span>Publish machine-friendly documentation maps at /llms.txt for AI agents.</span>
+        </a>
+        <a class="related-card" href="llm-api-cost-calculator.html">
+          <strong>LLM API Cost Calculator</strong>
+          <span>Estimate input, output, and cached token spend across OpenAI, Claude &amp; Gemini.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="info" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="serif">Frequently asked <em>questions</em></h2>
+      <details>
+        <summary>Which coding tools read AGENTS.md automatically?</summary>
+        <p>OpenAI Codex, GitHub Copilot Coding Agent, Cursor, Windsurf, Cline, Zed, and Aider support root <code>AGENTS.md</code> files out of the box.</p>
+      </details>
+      <details>
+        <summary>Should I keep both AGENTS.md and CLAUDE.md in the same repo?</summary>
+        <p>Yes, many teams keep a canonical <code>AGENTS.md</code> at the repo root and a concise <code>CLAUDE.md</code> that references it via <code>@AGENTS.md</code> plus Claude-specific slash workflow notes.</p>
+      </details>
+      <details>
+        <summary>Where do Cursor .mdc files go?</summary>
+        <p>Save downloaded <code>.mdc</code> files inside <code>.cursor/rules/project-rules.mdc</code> at your repository root so Cursor picks up the YAML frontmatter automatically.</p>
+      </details>
+      <details>
+        <summary>Is my package.json sent anywhere when imported?</summary>
+        <p>No. Parsing happens strictly in local browser memory with zero network calls.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Toolyfi · Free developer utilities running 100% locally in your browser.</span>
+    <div class="footer-nav">
+      <a href="index.html">All Tools</a>
+      <a href="mcp-config-generator.html">MCP Config</a>
+      <a href="llms-txt-generator.html">llms.txt Generator</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+let activeFmt = 'agents';
+
+const PRESETS = {
+  nextjs: {
+    projName: 'nextjs-saas-app',
+    pkgMgr: 'pnpm',
+    stackSummary: 'Next.js App Router, TypeScript (strict), Tailwind CSS, PostgreSQL + Drizzle ORM',
+    cmdDev: 'pnpm dev',
+    cmdBuild: 'pnpm build',
+    cmdTest: 'pnpm test',
+    cmdLint: 'pnpm lint && pnpm exec tsc --noEmit',
+    mdcGlobs: 'src/**/*.{ts,tsx}',
+    customRules: 'Keep database queries inside src/db/queries.ts instead of UI components.\nPrefer Server Components for reads; add "use client" only for interactive leaves.'
+  },
+  vite: {
+    projName: 'react-vite-spa',
+    pkgMgr: 'npm',
+    stackSummary: 'React 19, Vite, TypeScript, Tailwind CSS',
+    cmdDev: 'npm run dev',
+    cmdBuild: 'npm run build',
+    cmdTest: 'npm run test',
+    cmdLint: 'npm run lint && npx tsc --noEmit',
+    mdcGlobs: 'src/**/*.{ts,tsx}',
+    customRules: 'Keep components modular under src/components/.\nDo not commit .env or expose private API keys via VITE_ variables.'
+  },
+  node: {
+    projName: 'express-api-service',
+    pkgMgr: 'npm',
+    stackSummary: 'Node.js, TypeScript, Express, Zod validation, PostgreSQL',
+    cmdDev: 'npm run dev',
+    cmdBuild: 'npm run build',
+    cmdTest: 'npm test',
+    cmdLint: 'npm run lint && npx tsc --noEmit',
+    mdcGlobs: 'src/**/*.ts',
+    customRules: 'Validate every request body and params object with Zod before hitting services.\nUse centralized error middleware; never leak raw stack traces in production responses.'
+  },
+  python: {
+    projName: 'fastapi-backend',
+    pkgMgr: 'uv',
+    stackSummary: 'Python 3.12, FastAPI, Pydantic v2, SQLAlchemy, pytest',
+    cmdDev: 'uv run fastapi dev app/main.py',
+    cmdBuild: 'uv sync --frozen',
+    cmdTest: 'uv run pytest -q',
+    cmdLint: 'uv run ruff check . && uv run mypy app',
+    mdcGlobs: 'app/**/*.py',
+    customRules: 'Type-annotate all endpoints and service functions.\nKeep Pydantic request/response schemas separate from ORM models.'
+  }
+};
+
+function getCheckedRules() {
+  return Array.from(document.querySelectorAll('.rule-chk:checked')).map(el => el.value);
+}
+
+function getCustomLines() {
+  return $('customRules').value
+    .split(/\r?\n/)
+    .map(l => l.trim())
+    .filter(Boolean);
+}
+
+function generateContent(fmt) {
+  const name = $('projName').value.trim() || 'project';
+  const stack = $('stackSummary').value.trim();
+  const dev = $('cmdDev').value.trim();
+  const build = $('cmdBuild').value.trim();
+  const test = $('cmdTest').value.trim();
+  const lint = $('cmdLint').value.trim();
+  const globs = $('mdcGlobs').value.trim() || '**/*';
+  const alwaysApply = $('mdcApply').value === 'true';
+  const rules = [...getCheckedRules(), ...getCustomLines()];
+
+  if (fmt === 'agents') {
+    const out = [
+      `# AGENTS.md — ${name}`,
+      '',
+      `> Instructions for AI coding agents working in \`${name}\`.`,
+      '',
+      '## Stack & Architecture',
+      `- **Tech Stack:** ${stack || 'Specify primary language and frameworks'}`,
+      `- **Package Manager:** \`${$('pkgMgr').value}\``,
+      '',
+      '## Commands (Run Before Final Response)',
+      dev ? `- **Dev server:** \`${dev}\`` : '',
+      build ? `- **Build:** \`${build}\`` : '',
+      lint ? `- **Lint & Typecheck:** \`${lint}\`` : '',
+      test ? `- **Tests:** \`${test}\`` : '',
+      '',
+      '## Engineering Guardrails & Invariants',
+      ...rules.map(r => `- ${r}`),
+      '',
+      '## Workflow Expectations',
+      '- Read existing files before modifying interfaces or shared types.',
+      '- State exact verification results observed; never invent passing test output.'
+    ].filter(x => x !== '');
+    return out.join('\n') + '\n';
+  }
+
+  if (fmt === 'claude') {
+    const out = [
+      `# CLAUDE.md — ${name}`,
+      '',
+      '## Project Overview',
+      `- **Stack:** ${stack}`,
+      `- **Runtime / Manager:** \`${$('pkgMgr').value}\``,
+      '',
+      '## Key Commands',
+      '```bash',
+      dev ? `# Development\n${dev}` : '',
+      lint ? `# Lint & Typecheck\n${lint}` : '',
+      test ? `# Test Suite\n${test}` : '',
+      build ? `# Production Build\n${build}` : '',
+      '```',
+      '',
+      '## Non-Negotiable Rules',
+      ...rules.map(r => `- ${r}`),
+      '',
+      '## Session & Edit Discipline',
+      '- Prefer targeted edits over broad rewrites across working code.',
+      '- Keep root context concise; move deep domain docs into `@docs/` references if needed.'
+    ].filter(x => x !== '');
+    return out.join('\n') + '\n';
+  }
+
+  // Cursor .mdc format
+  const out = [
+    '---',
+    `description: Core architecture, verification commands, and safety guardrails for ${name}`,
+    `globs: ${globs}`,
+    `alwaysApply: ${alwaysApply}`,
+    '---',
+    '',
+    `# Project Rules — ${name}`,
+    '',
+    `- **Stack:** ${stack}`,
+    lint ? `- **Verify changes with:** \`${lint}\`` : '',
+    test ? `- **Run tests with:** \`${test}\`` : '',
+    '',
+    '## Guardrails',
+    ...rules.map(r => `- ${r}`)
+  ].filter(x => x !== '');
+  return out.join('\n') + '\n';
+}
+
+function renderOutput() {
+  const content = generateContent(activeFmt);
+  $('codeOut').textContent = content;
+
+  const lines = content.trim().split(/\r?\n/).length;
+  const estTokens = Math.ceil(content.length / 4);
+  $('budgetMetrics').textContent = `${lines} lines · ~${estTokens} tokens`;
+
+  const badge = $('budgetBadge');
+  if (lines <= 150 && estTokens <= 1800) {
+    badge.className = 'badge ok';
+    badge.textContent = 'Lean & Optimal (<150 lines)';
+  } else {
+    badge.className = 'badge warn';
+    badge.textContent = 'Getting Long — Trim Noise';
+  }
+}
+
+document.querySelectorAll('.tabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeFmt = btn.dataset.fmt;
+    document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+    renderOutput();
+  });
+});
+
+document.querySelectorAll('.presets button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const p = PRESETS[btn.dataset.preset];
+    if (!p) return;
+    $('projName').value = p.projName;
+    $('pkgMgr').value = p.pkgMgr;
+    $('stackSummary').value = p.stackSummary;
+    $('cmdDev').value = p.cmdDev;
+    $('cmdBuild').value = p.cmdBuild;
+    $('cmdTest').value = p.cmdTest;
+    $('cmdLint').value = p.cmdLint;
+    $('mdcGlobs').value = p.mdcGlobs;
+    $('customRules').value = p.customRules;
+    renderOutput();
+  });
+});
+
+['projName', 'pkgMgr', 'stackSummary', 'cmdDev', 'cmdBuild', 'cmdTest', 'cmdLint', 'mdcGlobs', 'mdcApply', 'customRules'].forEach(id => {
+  $(id).addEventListener('input', renderOutput);
+  $(id).addEventListener('change', renderOutput);
+});
+document.querySelectorAll('.rule-chk').forEach(chk => chk.addEventListener('change', renderOutput));
+
+function applyPackageJson(raw) {
+  try {
+    const pkg = JSON.parse(raw);
+    if (pkg.name) $('projName').value = pkg.name;
+    const scripts = pkg.scripts || {};
+    const mgr = $('pkgMgr').value === 'uv' ? 'npm' : $('pkgMgr').value;
+    const run = s => (mgr === 'npm' ? `npm run ${s}` : `${mgr} ${s}`);
+
+    if (scripts.dev) $('cmdDev').value = run('dev');
+    if (scripts.build) $('cmdBuild').value = run('build');
+    if (scripts.test) $('cmdTest').value = mgr === 'npm' ? 'npm test' : `${mgr} test`;
+    if (scripts.lint) $('cmdLint').value = run('lint');
+
+    const deps = Object.assign({}, pkg.dependencies || {}, pkg.devDependencies || {});
+    const stackBits = [];
+    if (deps.next) stackBits.push('Next.js');
+    if (deps.react && !deps.next) stackBits.push('React');
+    if (deps.vite) stackBits.push('Vite');
+    if (deps.express) stackBits.push('Express');
+    if (deps.typescript) stackBits.push('TypeScript');
+    if (deps.tailwindcss) stackBits.push('Tailwind CSS');
+    if (deps['drizzle-orm']) stackBits.push('Drizzle ORM');
+    if (deps.prisma) stackBits.push('Prisma');
+    if (deps['@supabase/supabase-js']) stackBits.push('Supabase');
+    if (stackBits.length > 0) $('stackSummary').value = stackBits.join(', ');
+
+    renderOutput();
+  } catch (e) {
+    // Wait until valid JSON is pasted
+  }
+}
+
+$('pkgPaste').addEventListener('input', e => applyPackageJson(e.target.value));
+$('pkgFile').addEventListener('change', async e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const txt = await f.text();
+  $('pkgPaste').value = txt;
+  applyPackageJson(txt);
+});
+
+$('copyBtn').addEventListener('click', async () => {
+  const txt = generateContent(activeFmt);
+  try {
+    await navigator.clipboard.writeText(txt);
+    $('copyBtn').textContent = 'Copied!';
+  } catch (e) {
+    $('copyBtn').textContent = 'Copy manually';
+  }
+  setTimeout(() => { $('copyBtn').textContent = 'Copy Active File'; }, 1800);
+});
+
+function triggerDownload(filename, text) {
+  const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+$('downloadBtn').addEventListener('click', () => {
+  const names = { agents: 'AGENTS.md', claude: 'CLAUDE.md', cursor: 'project-rules.mdc' };
+  triggerDownload(names[activeFmt], generateContent(activeFmt));
+});
+
+$('downloadAllBtn').addEventListener('click', () => {
+  triggerDownload('AGENTS.md', generateContent('agents'));
+  setTimeout(() => triggerDownload('CLAUDE.md', generateContent('claude')), 250);
+  setTimeout(() => triggerDownload('project-rules.mdc', generateContent('cursor')), 500);
+});
+
+renderOutput();
+</script>
+</body>
+</html>
