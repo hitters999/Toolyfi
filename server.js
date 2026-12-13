@@ -35,7 +35,9 @@ const INDEX_ALIASES = new Map([
   ['/pt-br/calculadora-tiktok-shop/index.html', '/pt-br/calculadora-tiktok-shop/'],
   ['/pt-br/calculadora-shein/index.html', '/pt-br/calculadora-shein/'],
   ['/pt-br/calculadora-amazon/index.html', '/pt-br/calculadora-amazon/'],
-  ['/pt-br/calculadora-magalu/index.html', '/pt-br/calculadora-magalu/']
+  ['/pt-br/calculadora-magalu/index.html', '/pt-br/calculadora-magalu/'],
+  ['/pt-br/calculadora-ifood/index.html', '/pt-br/calculadora-ifood/'],
+  ['/pt-br/calculadora-enjoei/index.html', '/pt-br/calculadora-enjoei/']
 ]);
 
 app.set('trust proxy', true);
