@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Foto 1200x1200 Mercado Livre e Shopee em Lote | Toolyfi</title>
+<meta name="description" content="Redimensione fotos para 1200x1200 px (Mercado Livre e Shopee) em lote no navegador. Fundo branco #FFFFFF sem distorcer, WebP/JPG e ZIP grátis.">
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://toolyfi.com/pt-br/foto-mercado-livre-1200x1200/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Toolyfi" />
+<meta property="og:title" content="Foto 1200x1200 Mercado Livre e Shopee em Lote | Toolyfi" />
+<meta property="og:description" content="Redimensione fotos de produto em lote para 1200x1200 px com fundo branco #FFFFFF sem distorcer nem cortar. 100% local no navegador." />
+<meta property="og:url" content="https://toolyfi.com/pt-br/foto-mercado-livre-1200x1200/" />
+<meta property="og:image" content="https://toolyfi.com/logo1.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Foto 1200x1200 Mercado Livre e Shopee em Lote | Toolyfi" />
+<meta name="twitter:description" content="Ajuste fotos em lote para 1200x1200 (Mercado Livre), 1000x1000 (Shopee) ou 800x800 com fundo branco e download em ZIP." />
+<meta name="twitter:image" content="https://toolyfi.com/logo1.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Redimensionador de Foto 1200x1200 Mercado Livre e Shopee em Lote",
+      "url": "https://toolyfi.com/pt-br/foto-mercado-livre-1200x1200/",
+      "description": "Ferramenta online gratuita para redimensionar fotos de produtos em lote para 1200x1200 px (Mercado Livre) e 1000x1000 px (Shopee) com fundo branco puro #FFFFFF e download em ZIP.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "pt-BR",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+      "publisher": { "@type": "Organization", "name": "Toolyfi", "url": "https://toolyfi.com/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Toolyfi", "item": "https://toolyfi.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Calculadoras Marketplace", "item": "https://toolyfi.com/Calculadora-taxas-marketplace.html" },
+        { "@type": "ListItem", "position": 3, "name": "Foto 1200x1200 Mercado Livre", "item": "https://toolyfi.com/pt-br/foto-mercado-livre-1200x1200/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Qual o tamanho ideal da foto para Mercado Livre com zoom ativo?",
+          "acceptedAnswer": { "@type": "Answer", "text": "O Mercado Livre exige no mínimo 500x500 px e recomenda 1200x1200 px quadrada para habilitar o recurso de zoom de alta definição nas fotos do anúncio, preferencialmente em JPG ou WebP com fundo branco puro (#FFFFFF) na primeira imagem." }
+        },
+        {
+          "@type": "Question",
+          "name": "Como transformar foto retangular em 1200x1200 sem esticar o produto?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Use o modo Conter sem cortar. A ferramenta centraliza sua foto original proporcionalmente dentro de um quadrado 1200x1200 px e preenche as laterais ou bordas extras com branco puro (#FFFFFF) ou margem configurável." }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual a diferença entre o tamanho recomendado na Shopee e no Mercado Livre?",
+          "acceptedAnswer": { "@type": "Answer", "text": "O Mercado Livre recomenda 1200x1200 px para zoom máximo, enquanto a Shopee recomenda 1000x1000 px ou 800x800 px em proporção 1:1. Você pode alternar entre os dois perfis com um clique." }
+        },
+        {
+          "@type": "Question",
+          "name": "Minhas fotos de catálogo são enviadas para algum servidor?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Não. Todo o redimensionamento, compressão e empacotamento em ZIP acontecem localmente no seu navegador via HTML5 Canvas, sem upload." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<style>
+:root{
+  --bg:#faf6f1;--ink:#16213a;--mut:#5b6478;--coral:#ff6347;--navy:#16213a;
+  --sage:#e1e9e1;--card:#fff;--line:#e7dfd4;--field:#faf6f1;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0e1426;--ink:#f1ece4;--mut:#a3abbd;--card:#18213a;--sage:#1b2a33;--line:#2a3350;--field:#0e1426}
+}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.serif{font-family:"DM Serif Display",Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em}
+em{font-style:italic;color:var(--coral)}
+header{border-bottom:1px solid var(--line)}
+header .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-size:27px}
+.brand img{height:38px;width:auto;display:block}
+nav{display:flex;align-items:center;gap:4px;overflow-x:auto}
+nav a{font-size:13px;font-weight:500;text-decoration:none;color:var(--ink);padding:8px 10px;white-space:nowrap}
+nav a.cta{background:var(--coral);color:#fff;font-weight:700}
+.hero{padding:32px 0 30px}
+.crumb{font-size:12px;color:var(--mut);margin-bottom:16px}
+.hero h1{font-size:clamp(32px,6.3vw,54px);line-height:1.05;max-width:17em;margin:0 0 16px}
+.hero p{max-width:46em;color:var(--mut);margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--card);padding:5px 11px}
+.note{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0;color:var(--mut);font-size:13px;background:var(--card)}
+.note b{color:var(--ink)}
+.tool-band{background:var(--navy);color:#f4efe8;padding:42px 0 54px}
+.tool-band h2{font-size:clamp(26px,5vw,40px);line-height:1.08;margin:0 0 8px}
+.tool-band>.wrap>p{color:#b9c0d1;max-width:46em;margin:0 0 22px}
+.card{background:var(--card);color:var(--ink);padding:22px;box-shadow:10px 10px 0 var(--coral)}
+.presets{display:grid;grid-template-columns:1fr;gap:6px;background:var(--field);padding:5px;margin-bottom:18px}
+@media(min-width:680px){.presets{grid-template-columns:repeat(4,1fr)}}
+.presets button{font:600 12.5px "Plus Jakarta Sans",sans-serif;border:0;background:transparent;color:var(--mut);padding:10px 8px;cursor:pointer;text-align:center}
+.presets button[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.dropzone{border:2px dashed var(--line);background:var(--field);padding:26px 18px;text-align:center;cursor:pointer;transition:border-color .15s;display:block}
+.dropzone.drag{border-color:var(--coral)}
+.dropzone input[type=file]{display:none}
+.dropzone strong{display:block;font-size:16px;margin-bottom:4px}
+.dropzone span{font-size:13px;color:var(--mut)}
+.controls-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
+@media(min-width:680px){.controls-grid{grid-template-columns:repeat(3,1fr)}}
+label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:5px}
+input[type=number],input[type=color],select{width:100%;font:500 14.5px "Plus Jakarta Sans",sans-serif;padding:10px 12px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:0;height:44px}
+input[type=range]{width:100%;accent-color:var(--coral);margin-top:8px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.inline-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.color-row{display:flex;gap:8px;align-items:center}
+.color-row input[type=color]{width:54px;padding:3px;flex:none;cursor:pointer}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{font:700 13.5px "Plus Jakarta Sans",sans-serif;padding:12px 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.result-box{background:var(--sage);color:var(--ink);margin-top:28px;padding:22px;position:relative}
+.result-box:after{content:"";position:absolute;top:0;right:0;border-style:solid;border-width:0 48px 48px 0;border-color:transparent var(--coral) transparent transparent}
+.status-line{font-size:15px;font-weight:700;margin-bottom:6px;padding-right:40px}
+.status-sub{font-size:13px;color:var(--mut)}
+.preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px;margin-top:18px}
+.preview-card{background:var(--card);border:1px solid var(--line);padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.preview-thumb{aspect-ratio:1/1;background:repeating-conic-gradient(#ece7df 0% 25%,#faf7f2 0% 50%) 50%/16px 16px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.preview-thumb img{max-width:100%;max-height:100%;display:block;object-fit:contain}
+.preview-meta{font-size:12px;color:var(--mut);line-height:1.4;font-variant-numeric:tabular-nums}
+.preview-meta strong{display:block;color:var(--ink);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:2px}
+.preview-actions{display:flex;gap:6px}
+.preview-actions button{flex:1;font:700 12px "Plus Jakarta Sans",sans-serif;padding:8px 10px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.preview-actions button.dl{background:var(--coral);border-color:var(--coral);color:#fff}
+.info{padding:46px 0}
+.info h2{font-size:clamp(25px,4.5vw,38px);margin:0 0 14px}
+.info h3{font-size:20px;margin:26px 0 8px}
+.info p,.info li{color:var(--mut);max-width:50em}
+.info ul{padding-left:20px}
+.spec-table{width:100%;border-collapse:collapse;margin:16px 0;background:var(--card);border:1px solid var(--line);font-size:14px}
+.spec-table th,.spec-table td{padding:11px 13px;border-bottom:1px solid var(--line);text-align:left;font-variant-numeric:tabular-nums}
+.spec-table th{background:var(--field);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.related-links{display:grid;grid-template-columns:1fr;gap:12px;margin-top:18px}
+@media(min-width:680px){.related-links{grid-template-columns:repeat(3,1fr)}}
+.related-card{display:block;padding:16px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink)}
+.related-card:hover{border-color:var(--coral)}
+.related-card strong{display:block;font-size:15px;margin-bottom:4px}
+.related-card span{font-size:13px;color:var(--mut)}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0}
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.footer-nav{display:flex;flex-wrap:wrap;gap:14px}
+.footer-nav a{color:var(--ink);text-decoration:none}
+.footer-nav a:hover{text-decoration:underline}
+@media(max-width:640px){nav a.hide-sm{display:none}}
+</style>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y3ETYH2QF0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-Y3ETYH2QF0");
+    </script>
+    <!-- Google AdSense -->
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7111939247154689"
+      crossorigin="anonymous"
+    ></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="https://toolyfi.com/" aria-label="Toolyfi">
+      <img src="../../logo.png" alt="Toolyfi">
+      <span class="serif">Tooly<em>fi</em></span>
+    </a>
+    <nav>
+      <a href="#ferramenta">Redimensionar</a>
+      <a class="hide-sm" href="../cortador-etiqueta-envio/">Cortador Etiqueta</a>
+      <a class="hide-sm" href="../gerador-declaracao-conteudo/">Declaração Correios</a>
+      <a class="hide-sm" href="../calculadora-mercado-livre/">Mercado Livre</a>
+      <a class="cta" href="#faq">Dúvidas</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="crumb">Início / Ferramentas E-commerce / Foto 1200×1200 Mercado Livre &amp; Shopee</div>
+      <h1 class="serif">Redimensionar Foto <em>1200×1200</em> para Mercado Livre e Shopee em Lote</h1>
+      <p>Converta dezenas de fotos de produtos para o padrão oficial <strong>1200×1200 px (Mercado Livre com zoom)</strong> ou <strong>1000×1000 px (Shopee)</strong> sem esticar, sem cortar o produto e com fundo branco puro <code>#FFFFFF</code> — 100% no seu navegador com download em ZIP.</p>
+      <div class="chips">
+        <span>1200×1200 px Zoom ML</span>
+        <span>1000×1000 px Shopee</span>
+        <span>Fundo Branco #FFFFFF</span>
+        <span>Sem Distorcer Produto</span>
+        <span>Lote em .ZIP · Zero Upload</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="note">
+    <div class="wrap">
+      <b>Padrão de anúncio aprovado:</b> fotos quadradas de 1200×1200 px ativam o zoom automático no Mercado Livre e evitam rejeição por baixa resolução ou bordas cortadas na Shopee e Magalu.
+    </div>
+  </div>
+
+  <section class="tool-band" id="ferramenta">
+    <div class="wrap">
+      <h2 class="serif">Ajuste suas fotos de <em>catálogo</em> em lote</h2>
+      <p>Escolha o marketplace desejado, selecione várias imagens de uma vez ou clique em "Testar com Fotos Modelo" para ver o resultado.</p>
+
+      <div class="card">
+        <div class="presets" role="tablist" aria-label="Perfis de marketplace">
+          <button type="button" role="tab" data-w="1200" data-h="1200" data-fmt="image/jpeg" data-pad="4" aria-selected="true">Mercado Livre (1200×1200)</button>
+          <button type="button" role="tab" data-w="1000" data-h="1000" data-fmt="image/jpeg" data-pad="3" aria-selected="false">Shopee / Shein (1000×1000)</button>
+          <button type="button" role="tab" data-w="800" data-h="800" data-fmt="image/webp" data-pad="2" aria-selected="false">WebP Rápido (800×800)</button>
+          <button type="button" role="tab" data-w="1080" data-h="1350" data-fmt="image/jpeg" data-pad="0" aria-selected="false">Catálogo 4:5 (1080×1350)</button>
+        </div>
+
+        <label class="dropzone" id="dropzone" for="imgInput">
+          <input id="imgInput" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" multiple>
+          <strong>Clique para selecionar ou arraste várias fotos aqui</strong>
+          <span>Suporta JPG, PNG, WebP e fotos direto do celular (sem limite de quantidade)</span>
+        </label>
+
+        <div class="controls-grid">
+          <div>
+            <label>Dimensão de saída (Largura × Altura px)</label>
+            <div class="inline-pair">
+              <input id="outW" type="number" min="100" max="4000" step="10" value="1200" aria-label="Largura em pixels">
+              <input id="outH" type="number" min="100" max="4000" step="10" value="1200" aria-label="Altura em pixels">
+            </div>
+          </div>
+
+          <div>
+            <label for="fitMode">Enquadramento da foto</label>
+            <select id="fitMode">
+              <option value="contain">Conter inteiro (adiciona fundo, não corta)</option>
+              <option value="cover">Preencher quadrado (corte central 1:1)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="bgSelect">Cor de fundo / preenchimento</label>
+            <div class="color-row">
+              <select id="bgSelect">
+                <option value="#ffffff">Branco Puro (#FFFFFF)</option>
+                <option value="transparent">Transparente (PNG/WebP)</option>
+                <option value="custom">Cor personalizada</option>
+              </select>
+              <input id="bgCustom" type="color" value="#ffffff" title="Cor de fundo personalizada" aria-label="Cor de fundo personalizada">
+            </div>
+          </div>
+
+          <div>
+            <label for="outFormat">Formato do arquivo final</label>
+            <select id="outFormat">
+              <option value="image/jpeg">JPEG (.jpg) — Padrão Mercado Livre</option>
+              <option value="image/webp">WebP (.webp) — Ultra leve</option>
+              <option value="image/png">PNG (.png) — Sem perda / transparente</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="padPct">Margem interna do produto: <strong id="padLabel">4%</strong></label>
+            <input id="padPct" type="range" min="0" max="15" step="1" value="4">
+          </div>
+
+          <div>
+            <label for="qualityPct">Qualidade JPG/WebP: <strong id="qualityLabel">90%</strong></label>
+            <input id="qualityPct" type="range" min="50" max="100" step="2" value="90">
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" type="button" id="downloadZipBtn" disabled>Baixar Todas em ZIP</button>
+          <button class="btn" type="button" id="sampleBtn">Testar com Fotos Modelo (2)</button>
+          <button class="btn" type="button" id="clearBtn" disabled>Limpar Lote</button>
+        </div>
+      </div>
+
+      <div class="result-box" aria-live="polite">
+        <div class="status-line" id="statusLine">Nenhuma imagem carregada ainda.</div>
+        <div class="status-sub" id="statusSub">Envie fotos do seu catálogo ou teste com os modelos para conferir o tamanho final em pixels e KB.</div>
+        <div class="preview-grid" id="previewGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="info">
+    <div class="wrap">
+      <h2 class="serif">Regras de <em>imagem</em> por marketplace no Brasil</h2>
+      <p>Fotos pequenas, retangulares ou pesadas demais derrubam o ranqueamento dos anúncios. Confira os tamanhos mais aceitos e configure em 1 clique acima:</p>
+
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>Marketplace</th>
+            <th>Tamanho Ideal</th>
+            <th>Proporção</th>
+            <th>Fundo na 1ª Foto</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Mercado Livre (Zoom ativo)</strong></td>
+            <td>1200 × 1200 px</td>
+            <td>1:1 Quadrada</td>
+            <td>Branco puro (#FFFFFF) obrigatório na capa</td>
+          </tr>
+          <tr>
+            <td><strong>Shopee Brasil</strong></td>
+            <td>1000 × 1000 px (mín. 800×800)</td>
+            <td>1:1 Quadrada</td>
+            <td>Limpo ou branco, sem selos excessivos</td>
+          </tr>
+          <tr>
+            <td><strong>Amazon Brasil</strong></td>
+            <td>1200 × 1200 px (mín. 1000 px)</td>
+            <td>1:1 Quadrada</td>
+            <td>Branco puro (#FFFFFF), produto ocupando 85%</td>
+          </tr>
+          <tr>
+            <td><strong>Magalu / Americanas</strong></td>
+            <td>1000 × 1000 px</td>
+            <td>1:1 Quadrada</td>
+            <td>Branco puro (#FFFFFF)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="serif">Por que usar margem interna de 3% a 5%?</h3>
+      <p>Quando você fotografa um produto muito próximo das bordas e converte para 1:1, ele pode encostar no limite do quadrado. Aplicando 4% de margem interna no controle acima, o produto ganha respiro visual idêntico ao de estúdio profissional sem precisar abrir Photoshop.</p>
+
+      <h3 class="serif">Complete seu fluxo de envio e anúncios</h3>
+      <div class="related-links">
+        <a class="related-card" href="../cortador-etiqueta-envio/">
+          <strong>Cortador de Etiqueta 10×15</strong>
+          <span>Corte etiquetas Shopee e Mercado Livre de A4 (4 por folha) para térmica.</span>
+        </a>
+        <a class="related-card" href="../gerador-declaracao-conteudo/">
+          <strong>Declaração de Conteúdo PDF</strong>
+          <span>Gere e imprima a Declaração de Conteúdo oficial dos Correios em A4 ou 10×15.</span>
+        </a>
+        <a class="related-card" href="../calculadora-mercado-livre/">
+          <strong>Calculadora Mercado Livre</strong>
+          <span>Compare Anúncio Clássico vs Premium e tarifa abaixo de R$ 79.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="info" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="serif">Perguntas <em>frequentes</em></h2>
+      <details>
+        <summary>Qual a diferença entre 500×500 e 1200×1200 no Mercado Livre?</summary>
+        <p>O mínimo técnico é 500×500 px, mas o zoom de alta definição (lupa quando o comprador passa o mouse ou pinça no celular) só é liberado em imagens a partir de 1200×1200 px.</p>
+      </details>
+      <details>
+        <summary>Se minha foto for menor que 1200 px, posso redimensionar aqui?</summary>
+        <p>Sim. A ferramenta ajusta o arquivo para 1200×1200 px com suavização bicúbica de alta qualidade para passar na validação automática de dimensões dos marketplaces.</p>
+      </details>
+      <details>
+        <summary>Como funciona o fundo transparente?</summary>
+        <p>Se você enviar um PNG sem fundo (já recortado) e escolher "Transparente (PNG/WebP)" com formato PNG ou WebP, o fundo transparente é preservado. Se salvar como JPEG, o navegador aplica branco automaticamente porque JPEG não suporta transparência.</p>
+      </details>
+      <details>
+        <summary>Há limite de quantas fotos posso converter de uma vez?</summary>
+        <p>Não há limite artificial. Como o processamento usa apenas a memória do seu dispositivo, lotes de 10 a 60 fotos costumam levar poucos segundos para gerar e baixar no ZIP.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Toolyfi · Processamento de imagens 100% local no navegador.</span>
+    <div class="footer-nav">
+      <a href="/">Início</a>
+      <a href="../cortador-etiqueta-envio/">Cortador Etiqueta</a>
+      <a href="../gerador-declaracao-conteudo/">Declaração Correios</a>
+      <a href="../calculadora-shopee/">Shopee</a>
+      <a href="../calculadora-mercado-livre/">Mercado Livre</a>
+      <a href="../calculadora-amazon/">Amazon</a>
+      <a href="../calculadora-magalu/">Magalu</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+let sourceItems = [];
+let processedItems = [];
+
+function formatKB(bytes) {
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1).replace('.', ',') + ' KB';
+  return (bytes / (1024 * 1024)).toFixed(2).replace('.', ',') + ' MB';
+}
+
+function getExt(mime) {
+  if (mime === 'image/webp') return 'webp';
+  if (mime === 'image/png') return 'png';
+  return 'jpg';
+}
+
+function resolveBg() {
+  const sel = $('bgSelect').value;
+  if (sel === 'transparent') return 'transparent';
+  if (sel === 'custom') return $('bgCustom').value || '#ffffff';
+  return '#ffffff';
+}
+
+function renderItemCanvas(item) {
+  return new Promise(resolve => {
+    const targetW = Math.max(100, Math.min(4000, parseInt($('outW').value, 10) || 1200));
+    const targetH = Math.max(100, Math.min(4000, parseInt($('outH').value, 10) || 1200));
+    const fit = $('fitMode').value;
+    let fmt = $('outFormat').value;
+    let bg = resolveBg();
+    const padPct = (parseInt($('padPct').value, 10) || 0) / 100;
+    const quality = (parseInt($('qualityPct').value, 10) || 90) / 100;
+
+    if (fmt === 'image/jpeg' && bg === 'transparent') {
+      bg = '#ffffff';
+    }
+
+    const canvas = document.createElement('canvas');
+    canvas.width = targetW;
+    canvas.height = targetH;
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+
+    if (bg !== 'transparent') {
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, targetW, targetH);
+    } else {
+      ctx.clearRect(0, 0, targetW, targetH);
+    }
+
+    const img = item.img;
+    const padX = targetW * padPct;
+    const padY = targetH * padPct;
+    const availW = Math.max(10, targetW - padX * 2);
+    const availH = Math.max(10, targetH - padY * 2);
+
+    if (fit === 'cover') {
+      const scale = Math.max(availW / img.naturalWidth, availH / img.naturalHeight);
+      const drawW = img.naturalWidth * scale;
+      const drawH = img.naturalHeight * scale;
+      const dx = (targetW - drawW) / 2;
+      const dy = (targetH - drawH) / 2;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(padX, padY, availW, availH);
+      ctx.clip();
+      ctx.drawImage(img, dx, dy, drawW, drawH);
+      ctx.restore();
+    } else {
+      const scale = Math.min(availW / img.naturalWidth, availH / img.naturalHeight);
+      const drawW = img.naturalWidth * scale;
+      const drawH = img.naturalHeight * scale;
+      const dx = (targetW - drawW) / 2;
+      const dy = (targetH - drawH) / 2;
+      ctx.drawImage(img, dx, dy, drawW, drawH);
+    }
+
+    canvas.toBlob(blob => {
+      const base = item.name.replace(/\.[^.]+$/, '');
+      const ext = getExt(fmt);
+      const outName = base + '-' + targetW + 'x' + targetH + '.' + ext;
+      resolve({
+        name: outName,
+        origName: item.name,
+        origW: img.naturalWidth,
+        origH: img.naturalHeight,
+        origSize: item.size,
+        outW: targetW,
+        outH: targetH,
+        blob,
+        url: URL.createObjectURL(blob)
+      });
+    }, fmt, quality);
+  });
+}
+
+async function processAll() {
+  processedItems.forEach(p => URL.revokeObjectURL(p.url));
+  processedItems = [];
+  const grid = $('previewGrid');
+  grid.innerHTML = '';
+
+  if (!sourceItems.length) {
+    $('downloadZipBtn').disabled = true;
+    $('clearBtn').disabled = true;
+    $('statusLine').textContent = 'Nenhuma imagem carregada ainda.';
+    $('statusSub').textContent = 'Envie fotos do seu catálogo ou teste com os modelos para conferir o tamanho final em pixels e KB.';
+    return;
+  }
+
+  $('statusLine').textContent = 'Processando ' + sourceItems.length + ' foto(s) localmente...';
+  const results = await Promise.all(sourceItems.map(renderItemCanvas));
+  processedItems = results;
+
+  let totalOutBytes = 0;
+  results.forEach(res => {
+    totalOutBytes += res.blob.size;
+    const card = document.createElement('div');
+    card.className = 'preview-card';
+
+    const thumb = document.createElement('div');
+    thumb.className = 'preview-thumb';
+    const previewImg = document.createElement('img');
+    previewImg.src = res.url;
+    previewImg.alt = res.name;
+    thumb.appendChild(previewImg);
+
+    const meta = document.createElement('div');
+    meta.className = 'preview-meta';
+    const title = document.createElement('strong');
+    title.textContent = res.name;
+    const line1 = document.createElement('div');
+    line1.textContent = 'Antes: ' + res.origW + '×' + res.origH + ' (' + formatKB(res.origSize) + ')';
+    const line2 = document.createElement('div');
+    line2.textContent = 'Saída: ' + res.outW + '×' + res.outH + ' (' + formatKB(res.blob.size) + ')';
+    meta.appendChild(title);
+    meta.appendChild(line1);
+    meta.appendChild(line2);
+
+    const actions = document.createElement('div');
+    actions.className = 'preview-actions';
+    const dlBtn = document.createElement('button');
+    dlBtn.type = 'button';
+    dlBtn.className = 'dl';
+    dlBtn.textContent = 'Baixar Foto';
+    dlBtn.addEventListener('click', () => triggerDownload(res.url, res.name));
+    actions.appendChild(dlBtn);
+
+    card.appendChild(thumb);
+    card.appendChild(meta);
+    card.appendChild(actions);
+    grid.appendChild(card);
+  });
+
+  $('downloadZipBtn').disabled = false;
+  $('clearBtn').disabled = false;
+  $('statusLine').textContent = results.length + ' foto(s) prontas em ' + results[0].outW + '×' + results[0].outH + ' px (' + formatKB(totalOutBytes) + ' no total).';
+  $('statusSub').textContent = 'Confira o enquadramento abaixo e clique em "Baixar Todas em ZIP" ou baixe individualmente.';
+}
+
+function triggerDownload(url, filename) {
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+function loadFileList(files) {
+  const valid = Array.from(files).filter(f => f.type.startsWith('image/'));
+  if (!valid.length) return;
+  let loaded = 0;
+  valid.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        sourceItems.push({ name: file.name, size: file.size, img });
+        loaded++;
+        if (loaded === valid.length) processAll();
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+document.querySelectorAll('.presets button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.presets button').forEach(b => b.setAttribute('aria-selected', 'false'));
+    btn.setAttribute('aria-selected', 'true');
+    $('outW').value = btn.dataset.w;
+    $('outH').value = btn.dataset.h;
+    $('outFormat').value = btn.dataset.fmt;
+    $('padPct').value = btn.dataset.pad;
+    $('padLabel').textContent = btn.dataset.pad + '%';
+    if (btn.dataset.fmt === 'image/jpeg' && $('bgSelect').value === 'transparent') {
+      $('bgSelect').value = '#ffffff';
+    }
+    if (sourceItems.length) processAll();
+  });
+});
+
+$('padPct').addEventListener('input', () => {
+  $('padLabel').textContent = $('padPct').value + '%';
+  if (sourceItems.length) processAll();
+});
+
+$('qualityPct').addEventListener('input', () => {
+  $('qualityLabel').textContent = $('qualityPct').value + '%';
+  if (sourceItems.length) processAll();
+});
+
+$('bgCustom').addEventListener('input', () => {
+  $('bgSelect').value = 'custom';
+  if (sourceItems.length) processAll();
+});
+
+['outW', 'outH', 'fitMode', 'bgSelect', 'outFormat'].forEach(id => {
+  $(id).addEventListener('change', () => {
+    if (sourceItems.length) processAll();
+  });
+});
+
+const dropzone = $('dropzone');
+dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('drag'); });
+dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag'));
+dropzone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropzone.classList.remove('drag');
+  if (e.dataTransfer.files) loadFileList(e.dataTransfer.files);
+});
+
+$('imgInput').addEventListener('change', e => {
+  if (e.target.files) loadFileList(e.target.files);
+  e.target.value = '';
+});
+
+$('clearBtn').addEventListener('click', () => {
+  sourceItems = [];
+  processAll();
+});
+
+$('downloadZipBtn').addEventListener('click', async () => {
+  if (!processedItems.length) return;
+  if (window.JSZip) {
+    const zip = new JSZip();
+    processedItems.forEach(item => zip.file(item.name, item.blob));
+    const blob = await zip.generateAsync({ type: 'blob' });
+    const url = URL.createObjectURL(blob);
+    triggerDownload(url, 'fotos-marketplace-' + $('outW').value + 'x' + $('outH').value + '.zip');
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  } else {
+    processedItems.forEach((item, idx) => {
+      setTimeout(() => triggerDownload(item.url, item.name), idx * 250);
+    });
+  }
+});
+
+$('sampleBtn').addEventListener('click', () => {
+  const samples = [
+    { name: 'tenis-corrida-modelo.jpg', w: 1280, h: 720, bg: '#eef1f6', accent: '#ff6347', label: 'PRODUTO 16:9' },
+    { name: 'mochila-urbana-modelo.jpg', w: 720, h: 1200, bg: '#f4efe8', accent: '#16213a', label: 'PRODUTO 9:16' }
+  ];
+  let created = 0;
+  samples.forEach(s => {
+    const c = document.createElement('canvas');
+    c.width = s.w;
+    c.height = s.h;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = s.bg;
+    ctx.fillRect(0, 0, s.w, s.h);
+    ctx.fillStyle = s.accent;
+    const bw = s.w * 0.52;
+    const bh = s.h * 0.56;
+    ctx.fillRect((s.w - bw) / 2, (s.h - bh) / 2, bw, bh);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold ' + Math.round(Math.min(s.w, s.h) * 0.08) + 'px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(s.label, s.w / 2, s.h / 2);
+    c.toBlob(blob => {
+      const img = new Image();
+      const url = URL.createObjectURL(blob);
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        sourceItems.push({ name: s.name, size: blob.size, img });
+        created++;
+        if (created === samples.length) processAll();
+      };
+      img.src = url;
+    }, 'image/jpeg', 0.92);
+  });
+});
+</script>
+</body>
+</html>

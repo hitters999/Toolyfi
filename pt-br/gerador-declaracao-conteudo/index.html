@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gerador de Declaração de Conteúdo Correios PDF | Toolyfi</title>
+<meta name="description" content="Gere Declaração de Conteúdo dos Correios em PDF grátis (A4 ou etiqueta térmica 10x15 cm). Salve dados do remetente no navegador e imprima na hora.">
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://toolyfi.com/pt-br/gerador-declaracao-conteudo/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Toolyfi" />
+<meta property="og:title" content="Gerador de Declaração de Conteúdo Correios PDF | Toolyfi" />
+<meta property="og:description" content="Preencha e gere sua Declaração de Conteúdo Correios em PDF A4 ou Térmica 10x15 cm. Salve seu remetente no navegador com privacidade LGPD." />
+<meta property="og:url" content="https://toolyfi.com/pt-br/gerador-declaracao-conteudo/" />
+<meta property="og:image" content="https://toolyfi.com/logo1.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Gerador de Declaração de Conteúdo Correios PDF | Toolyfi" />
+<meta name="twitter:description" content="Gerador grátis de Declaração de Conteúdo para Correios, Shopee, Enjoei e Melhor Envio em PDF A4 ou 10x15 cm." />
+<meta name="twitter:image" content="https://toolyfi.com/logo1.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Gerador de Declaração de Conteúdo Correios PDF",
+      "url": "https://toolyfi.com/pt-br/gerador-declaracao-conteudo/",
+      "description": "Ferramenta gratuita no navegador para preencher e baixar Declaração de Conteúdo dos Correios em PDF A4 ou térmica 10x15 cm para envios Shopee, Mercado Livre, Enjoei e OLX.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "pt-BR",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+      "publisher": { "@type": "Organization", "name": "Toolyfi", "url": "https://toolyfi.com/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Toolyfi", "item": "https://toolyfi.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Calculadoras Marketplace", "item": "https://toolyfi.com/Calculadora-taxas-marketplace.html" },
+        { "@type": "ListItem", "position": 3, "name": "Declaração de Conteúdo Correios", "item": "https://toolyfi.com/pt-br/gerador-declaracao-conteudo/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quem pode usar a Declaração de Conteúdo nos Correios no lugar da Nota Fiscal?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Pessoas físicas e vendedores não contribuintes de ICMS (sem obrigatoriedade de emissão de NF-e) que enviam encomendas nacionais pelos Correios, Enjoei, OLX Pay, Shopee ou Melhor Envio." }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso imprimir a Declaração de Conteúdo na impressora térmica 10x15 cm?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Sim. Selecione o formato Térmica 10x15 cm acima para gerar o PDF ajustado para bobinas Zebra, Elgin, Argox ou Tomate, ou use o formato Folha A4 tradicional." }
+        },
+        {
+          "@type": "Question",
+          "name": "Onde a Declaração de Conteúdo deve ser colada na embalagem?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Ela deve ir do lado externo da caixa ou pacote, dobrada dentro de um envelope plástico transparente (canguru) ou presa com fita larga, de preferência separada da etiqueta de código de barras." }
+        },
+        {
+          "@type": "Question",
+          "name": "Meus dados e CPFs ficam salvos em algum servidor?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Não. O PDF é gerado inteiramente no seu navegador. Se você clicar em Salvar Remetente, os campos ficam gravados apenas no localStorage do seu próprio dispositivo." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<style>
+:root{
+  --bg:#faf6f1;--ink:#16213a;--mut:#5b6478;--coral:#ff6347;--navy:#16213a;
+  --sage:#e1e9e1;--card:#fff;--line:#e7dfd4;--field:#faf6f1;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0e1426;--ink:#f1ece4;--mut:#a3abbd;--card:#18213a;--sage:#1b2a33;--line:#2a3350;--field:#0e1426}
+}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.serif{font-family:"DM Serif Display",Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em}
+em{font-style:italic;color:var(--coral)}
+header{border-bottom:1px solid var(--line)}
+header .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-size:27px}
+.brand img{height:38px;width:auto;display:block}
+nav{display:flex;align-items:center;gap:4px;overflow-x:auto}
+nav a{font-size:13px;font-weight:500;text-decoration:none;color:var(--ink);padding:8px 10px;white-space:nowrap}
+nav a.cta{background:var(--coral);color:#fff;font-weight:700}
+.hero{padding:32px 0 30px}
+.crumb{font-size:12px;color:var(--mut);margin-bottom:16px}
+.hero h1{font-size:clamp(32px,6.3vw,54px);line-height:1.05;max-width:17em;margin:0 0 16px}
+.hero p{max-width:46em;color:var(--mut);margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--card);padding:5px 11px}
+.note{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0;color:var(--mut);font-size:13px;background:var(--card)}
+.note b{color:var(--ink)}
+.tool-band{background:var(--navy);color:#f4efe8;padding:42px 0 54px}
+.tool-band h2{font-size:clamp(26px,5vw,40px);line-height:1.08;margin:0 0 8px}
+.tool-band>.wrap>p{color:#b9c0d1;max-width:46em;margin:0 0 22px}
+.card{background:var(--card);color:var(--ink);padding:22px;box-shadow:10px 10px 0 var(--coral)}
+.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.modes{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--field);padding:4px}
+.modes button{font:600 13px "Plus Jakarta Sans",sans-serif;border:0;background:transparent;color:var(--mut);padding:9px 12px;cursor:pointer}
+.modes button[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.quick-btns{display:flex;flex-wrap:wrap;gap:8px}
+.party-grid{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:760px){.party-grid{grid-template-columns:1fr 1fr}}
+.party-box{border:1px solid var(--line);background:var(--field);padding:16px}
+.party-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.party-head h3{margin:0;font-size:16px;color:var(--ink)}
+.field-row{display:grid;grid-template-columns:1fr;gap:10px;margin-top:8px}
+@media(min-width:500px){.field-row.two{grid-template-columns:1fr 1fr}.field-row.city{grid-template-columns:2fr .8fr 1.1fr}}
+label{display:block;font-size:11.5px;font-weight:700;color:var(--mut);margin-bottom:4px}
+input[type=text],input[type=number],select{width:100%;font:500 14px "Plus Jakarta Sans",sans-serif;padding:9px 11px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:0}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.items-wrap{margin-top:20px;border:1px solid var(--line);padding:16px;background:var(--field)}
+.items-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.items-head h3{margin:0;font-size:16px}
+.item-table{width:100%;border-collapse:collapse}
+.item-table th{text-align:left;font-size:11.5px;color:var(--mut);padding:6px 4px;border-bottom:1px solid var(--line)}
+.item-table td{padding:6px 4px;vertical-align:middle}
+.item-table td.num{width:86px}
+.item-table td.act{width:44px;text-align:center}
+.rm-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;width:32px;height:36px;cursor:pointer}
+.totals-bar{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{font:700 13.5px "Plus Jakarta Sans",sans-serif;padding:11px 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn.sm{padding:6px 10px;font-size:12px}
+.btn.primary{background:var(--coral);border-color:var(--coral);color:#fff}
+.result-box{background:var(--sage);color:var(--ink);margin-top:28px;padding:22px;position:relative}
+.result-box:after{content:"";position:absolute;top:0;right:0;border-style:solid;border-width:0 48px 48px 0;border-color:transparent var(--coral) transparent transparent}
+.sheet-preview{background:#fff;color:#111;border:1px solid #bbb;padding:20px;margin-top:14px;font-size:12.5px;line-height:1.45;font-family:Arial,Helvetica,sans-serif;overflow-x:auto}
+.sheet-title{text-align:center;font-weight:700;font-size:15px;border:1.5px solid #111;padding:6px;letter-spacing:.03em;margin-bottom:10px}
+.sheet-cols{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:10px}
+@media(min-width:680px){.sheet-cols{grid-template-columns:1fr 1fr}}
+.sheet-box{border:1px solid #222;padding:8px}
+.sheet-box h4{margin:0 0 4px;font-size:11px;text-transform:uppercase;border-bottom:1px solid #999;padding-bottom:3px}
+.sheet-table{width:100%;border-collapse:collapse;margin-bottom:10px;font-size:12px}
+.sheet-table th,.sheet-table td{border:1px solid #222;padding:5px 7px;text-align:left;font-variant-numeric:tabular-nums}
+.sheet-table th{background:#f1f1f1;font-size:11px}
+.sheet-legal{border:1px solid #222;padding:8px;font-size:11px;line-height:1.4}
+.sheet-sign{margin-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11.5px}
+.info{padding:46px 0}
+.info h2{font-size:clamp(25px,4.5vw,38px);margin:0 0 14px}
+.info h3{font-size:20px;margin:26px 0 8px}
+.info p,.info li{color:var(--mut);max-width:50em}
+.info ul{padding-left:20px}
+.related-links{display:grid;grid-template-columns:1fr;gap:12px;margin-top:18px}
+@media(min-width:680px){.related-links{grid-template-columns:repeat(3,1fr)}}
+.related-card{display:block;padding:16px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink)}
+.related-card:hover{border-color:var(--coral)}
+.related-card strong{display:block;font-size:15px;margin-bottom:4px}
+.related-card span{font-size:13px;color:var(--mut)}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0}
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.footer-nav{display:flex;flex-wrap:wrap;gap:14px}
+.footer-nav a{color:var(--ink);text-decoration:none}
+.footer-nav a:hover{text-decoration:underline}
+@media(max-width:640px){nav a.hide-sm{display:none}}
+@media print{
+  header,.hero,.note,.tool-band .card,.tool-band h2,.tool-band>.wrap>p,.result-box h3,.info,footer{display:none!important}
+  .tool-band,.result-box,.sheet-preview{background:#fff!important;padding:0!important;margin:0!important;border:0!important}
+}
+</style>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y3ETYH2QF0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-Y3ETYH2QF0");
+    </script>
+    <!-- Google AdSense -->
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7111939247154689"
+      crossorigin="anonymous"
+    ></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="https://toolyfi.com/" aria-label="Toolyfi">
+      <img src="../../logo.png" alt="Toolyfi">
+      <span class="serif">Tooly<em>fi</em></span>
+    </a>
+    <nav>
+      <a href="#gerador">Gerador PDF</a>
+      <a class="hide-sm" href="../cortador-etiqueta-envio/">Cortador Etiqueta</a>
+      <a class="hide-sm" href="../foto-mercado-livre-1200x1200/">Foto 1200×1200</a>
+      <a class="hide-sm" href="../calculadora-shopee/">Shopee</a>
+      <a class="cta" href="#faq">Dúvidas</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="crumb">Início / Ferramentas E-commerce / Declaração de Conteúdo Correios PDF</div>
+      <h1 class="serif">Gerador de <em>Declaração de Conteúdo</em> Correios em PDF Grátis</h1>
+      <p>Preencha sua Declaração de Conteúdo oficial dos Correios para envios sem Nota Fiscal (Shopee, Enjoei, OLX, Melhor Envio e balcão). Baixe em <strong>PDF A4</strong> ou <strong>Térmica 10×15 cm</strong>, salve seu remetente no navegador e imprima na hora.</p>
+      <div class="chips">
+        <span>Modelo Oficial Correios</span>
+        <span>PDF A4 &amp; Térmica 10×15 cm</span>
+        <span>Salva Remetente Localmente</span>
+        <span>Cálculo Automático R$ &amp; kg</span>
+        <span>LGPD · Sem Cadastro</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="note">
+    <div class="wrap">
+      <b>Zero envio para servidores:</b> CPFs, CNPJs e endereços são processados somente na memória do seu navegador. Ao salvar o remetente, os dados ficam apenas no seu próprio dispositivo.
+    </div>
+  </div>
+
+  <section class="tool-band" id="gerador">
+    <div class="wrap">
+      <h2 class="serif">Monte sua <em>Declaração</em> e baixe em PDF</h2>
+      <p>Escolha o formato de folha, adicione os itens da encomenda e clique em "Gerar e Baixar PDF".</p>
+
+      <div class="card">
+        <div class="toolbar">
+          <div class="modes" role="tablist" aria-label="Formato do PDF">
+            <button type="button" role="tab" data-fmt="a4" aria-selected="true">Folha A4 Padrão Correios</button>
+            <button type="button" role="tab" data-fmt="10x15" aria-selected="false">Térmica 10×15 cm</button>
+          </div>
+          <div class="quick-btns">
+            <button type="button" class="btn sm" id="fillDemoBtn">Preencher Exemplo</button>
+            <button type="button" class="btn sm" id="resetAllBtn">Limpar Tudo</button>
+          </div>
+        </div>
+
+        <div class="party-grid">
+          <div class="party-box">
+            <div class="party-head">
+              <h3>Remetente (Quem envia)</h3>
+              <div style="display:flex;gap:6px">
+                <button type="button" class="btn sm" id="saveSenderBtn">Salvar Remetente</button>
+                <button type="button" class="btn sm" id="clearSenderBtn" title="Apagar remetente salvo">Esquecer</button>
+              </div>
+            </div>
+            <div>
+              <label for="rNome">Nome completo ou Razão Social</label>
+              <input id="rNome" type="text" placeholder="Ex.: Maria Clara Silva">
+            </div>
+            <div class="field-row two">
+              <div>
+                <label for="rDoc">CPF ou CNPJ</label>
+                <input id="rDoc" type="text" placeholder="000.000.000-00">
+              </div>
+              <div>
+                <label for="rCep">CEP</label>
+                <input id="rCep" type="text" placeholder="01310-100">
+              </div>
+            </div>
+            <div class="field-row">
+              <div>
+                <label for="rEnd">Endereço completo (Rua, nº, complemento, bairro)</label>
+                <input id="rEnd" type="text" placeholder="Av. Paulista, 1000 - Bela Vista">
+              </div>
+            </div>
+            <div class="field-row city">
+              <div>
+                <label for="rCidade">Cidade</label>
+                <input id="rCidade" type="text" placeholder="São Paulo">
+              </div>
+              <div>
+                <label for="rUf">UF</label>
+                <input id="rUf" type="text" maxlength="2" placeholder="SP">
+              </div>
+              <div>
+                <label for="docData">Data do envio</label>
+                <input id="docData" type="text" placeholder="14/12/2026">
+              </div>
+            </div>
+          </div>
+
+          <div class="party-box">
+            <div class="party-head">
+              <h3>Destinatário (Quem recebe)</h3>
+            </div>
+            <div>
+              <label for="dNome">Nome completo ou Razão Social</label>
+              <input id="dNome" type="text" placeholder="Ex.: João Pedro Oliveira">
+            </div>
+            <div class="field-row two">
+              <div>
+                <label for="dDoc">CPF ou CNPJ</label>
+                <input id="dDoc" type="text" placeholder="000.000.000-00">
+              </div>
+              <div>
+                <label for="dCep">CEP</label>
+                <input id="dCep" type="text" placeholder="22041-001">
+              </div>
+            </div>
+            <div class="field-row">
+              <div>
+                <label for="dEnd">Endereço completo (Rua, nº, complemento, bairro)</label>
+                <input id="dEnd" type="text" placeholder="Rua Barata Ribeiro, 420 - Copacabana">
+              </div>
+            </div>
+            <div class="field-row city">
+              <div>
+                <label for="dCidade">Cidade</label>
+                <input id="dCidade" type="text" placeholder="Rio de Janeiro">
+              </div>
+              <div>
+                <label for="dUf">UF</label>
+                <input id="dUf" type="text" maxlength="2" placeholder="RJ">
+              </div>
+              <div>
+                <label for="dPedido">Nº Pedido (opcional)</label>
+                <input id="dPedido" type="text" placeholder="#SP-9041">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="items-wrap">
+          <div class="items-head">
+            <h3>Identificação dos Bens / Conteúdo</h3>
+            <button type="button" class="btn sm" id="addItemBtn">+ Adicionar Item</button>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="item-table">
+              <thead>
+                <tr>
+                  <th>Descrição do Conteúdo</th>
+                  <th>Qtd</th>
+                  <th>Peso Total (kg)</th>
+                  <th>Valor Total (R$)</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="itemsBody"></tbody>
+            </table>
+          </div>
+          <div class="totals-bar">
+            <span>Itens: <strong id="totQtd">0</strong></span>
+            <span>Peso Total: <strong id="totPeso">0,000 kg</strong></span>
+            <span>Valor Total Declarado: <strong id="totValor">R$ 0,00</strong></span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn primary" id="pdfBtn">Gerar e Baixar PDF</button>
+          <button type="button" class="btn" id="printBtn">Imprimir Direto</button>
+          <span id="saveMsg" style="font-size:13px;color:var(--mut);align-self:center"></span>
+        </div>
+      </div>
+
+      <div class="result-box" aria-live="polite">
+        <h3 style="margin:0 0 6px;font-size:17px">Pré-visualização do documento (<span id="fmtLabel">Folha A4</span>)</h3>
+        <div class="sheet-preview" id="sheetPreview"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="info">
+    <div class="wrap">
+      <h2 class="serif">Quando usar a <em>Declaração de Conteúdo</em> nos Correios?</h2>
+      <p>Nos termos da legislação brasileira (Lei Complementar nº 87/1996 e exigência dos Correios/transportadoras), toda encomenda postada sem Nota Fiscal eletrônica precisa de uma <strong>Declaração de Conteúdo assinada</strong> no lado externo da embalagem.</p>
+
+      <h3 class="serif">Como preencher sem erro no balcão dos Correios</h3>
+      <ul>
+        <li><strong>Dados completos com CPF/CNPJ:</strong> informe nome, CPF ou CNPJ, endereço e CEP válidos tanto do remetente quanto do destinatário.</li>
+        <li><strong>Descrição clara dos itens:</strong> evite termos vagos como "presente" ou "diversos". Escreva o item real (ex.: "1 Camiseta algodão M", "1 Capinha celular silicone").</li>
+        <li><strong>Valor e peso coerentes:</strong> informe o valor real dos produtos e o peso estimado em quilogramas (ex.: 0,350 kg).</li>
+        <li><strong>Assinatura e embalagem externa:</strong> após imprimir (em A4 ou etiqueta térmica 10×15 cm), assine o documento e fixe do lado de fora da caixa dentro de um plástico canguru.</li>
+      </ul>
+
+      <h3 class="serif">Mais ferramentas para envios e vendas no Brasil</h3>
+      <div class="related-links">
+        <a class="related-card" href="../cortador-etiqueta-envio/">
+          <strong>Cortador de Etiqueta 10×15</strong>
+          <span>Transforme etiquetas A4 da Shopee e ML para impressora térmica Elgin/Zebra.</span>
+        </a>
+        <a class="related-card" href="../foto-mercado-livre-1200x1200/">
+          <strong>Foto 1200×1200 em Lote</strong>
+          <span>Padronize fotos de produtos com fundo branco para Mercado Livre e Shopee.</span>
+        </a>
+        <a class="related-card" href="../calculadora-enjoei/">
+          <strong>Calculadora Enjoei 2026</strong>
+          <span>Simule Clássico vs Turbinado, tarifa fixa e Envio Protegido no repasse.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="info" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="serif">Perguntas <em>frequentes</em></h2>
+      <details>
+        <summary>Posso usar a Declaração de Conteúdo vendendo como MEI?</summary>
+        <p>MEI é dispensado de emitir Nota Fiscal para consumidor final pessoa física na maioria dos estados, podendo usar a Declaração de Conteúdo. Para vendas para CNPJ (empresas), a emissão de NF-e ou NFA-e geralmente é obrigatória.</p>
+      </details>
+      <details>
+        <summary>Qual a diferença entre o formato A4 e Térmica 10×15 cm?</summary>
+        <p>O formato A4 gera a folha tradicional de 210×297 mm para dobrar no plástico canguru. O formato 10×15 cm gera uma página de 100×150 mm para imprimir direto em impressoras térmicas (Zebra, Elgin, Argox) e colar ao lado da etiqueta.</p>
+      </details>
+      <details>
+        <summary>Como funciona o botão "Salvar Remetente"?</summary>
+        <p>Ele armazena apenas os seus dados de remetente no <code>localStorage</code> do seu navegador. Na próxima vez que você abrir esta página para despachar outro pedido, seu nome, CPF e endereço já estarão preenchidos.</p>
+      </details>
+      <details>
+        <summary>O valor do frete entra na soma da Declaração de Conteúdo?</summary>
+        <p>Não. Informe apenas o valor dos bens contidos dentro do pacote, sem somar o frete pago à parte.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Toolyfi · Geração de PDF 100% local no navegador.</span>
+    <div class="footer-nav">
+      <a href="/">Início</a>
+      <a href="../cortador-etiqueta-envio/">Cortador Etiqueta</a>
+      <a href="../foto-mercado-livre-1200x1200/">Foto 1200×1200</a>
+      <a href="../calculadora-shopee/">Shopee</a>
+      <a href="../calculadora-mercado-livre/">Mercado Livre</a>
+      <a href="../calculadora-enjoei/">Enjoei</a>
+      <a href="../../Calculadora-taxas-marketplace.html">Comparador</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const SENDER_KEY = 'toolyfi_decl_remetente_v1';
+let pdfFormat = 'a4';
+
+let items = [
+  { desc: 'Produto de vestuário / acessório', qtd: 1, peso: 0.30, valor: 59.90 }
+];
+
+function todayBR() {
+  const d = new Date();
+  const dd = String(d.getDate()).padStart(2, '0');
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  return dd + '/' + mm + '/' + d.getFullYear();
+}
+
+function fmtBRL(n) {
+  return 'R$ ' + (Number(n) || 0).toFixed(2).replace('.', ',');
+}
+
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+
+function winAnsiSafe(str) {
+  return String(str || '')
+    .replace(/[–—]/g, '-')
+    .replace(/[“”]/g, '"')
+    .replace(/[‘’]/g, "'")
+    .replace(/×/g, 'x')
+    .replace(/[^\x20-\x7E\xA0-\xFF]/g, '');
+}
+
+function readParty(prefix) {
+  return {
+    nome: $(prefix + 'Nome').value.trim(),
+    doc: $(prefix + 'Doc').value.trim(),
+    cep: $(prefix + 'Cep').value.trim(),
+    end: $(prefix + 'End').value.trim(),
+    cidade: $(prefix + 'Cidade').value.trim(),
+    uf: $(prefix + 'Uf').value.trim().toUpperCase()
+  };
+}
+
+function getTotals() {
+  let qtd = 0, peso = 0, valor = 0;
+  items.forEach(it => {
+    qtd += Math.max(0, Number(it.qtd) || 0);
+    peso += Math.max(0, Number(it.peso) || 0);
+    valor += Math.max(0, Number(it.valor) || 0);
+  });
+  return { qtd, peso, valor };
+}
+
+function renderItemsTable() {
+  const tbody = $('itemsBody');
+  tbody.innerHTML = '';
+  items.forEach((it, idx) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td><input type="text" data-k="desc" data-i="' + idx + '" value="' + esc(it.desc) + '" placeholder="Descrição do item"></td>' +
+      '<td class="num"><input type="number" min="1" step="1" data-k="qtd" data-i="' + idx + '" value="' + it.qtd + '"></td>' +
+      '<td class="num"><input type="number" min="0" step="0.01" data-k="peso" data-i="' + idx + '" value="' + it.peso + '"></td>' +
+      '<td class="num"><input type="number" min="0" step="0.01" data-k="valor" data-i="' + idx + '" value="' + it.valor + '"></td>' +
+      '<td class="act"><button type="button" class="rm-btn" data-rm="' + idx + '" aria-label="Remover item">×</button></td>';
+    tbody.appendChild(tr);
+  });
+  updatePreview();
+}
+
+function updatePreview() {
+  const r = readParty('r');
+  const d = readParty('d');
+  const pedido = $('dPedido').value.trim();
+  const data = $('docData').value.trim() || todayBR();
+  const tot = getTotals();
+
+  $('totQtd').textContent = String(tot.qtd);
+  $('totPeso').textContent = tot.peso.toFixed(3).replace('.', ',') + ' kg';
+  $('totValor').textContent = fmtBRL(tot.valor);
+
+  const rowsHtml = items.map((it, i) =>
+    '<tr>' +
+      '<td>' + (i + 1) + '</td>' +
+      '<td>' + esc(it.desc || '-') + '</td>' +
+      '<td>' + (Number(it.qtd) || 0) + '</td>' +
+      '<td>' + (Number(it.peso) || 0).toFixed(3).replace('.', ',') + ' kg</td>' +
+      '<td>' + fmtBRL(it.valor) + '</td>' +
+    '</tr>'
+  ).join('');
+
+  $('sheetPreview').innerHTML =
+    '<div class="sheet-title">DECLARAÇÃO DE CONTEÚDO</div>' +
+    '<div class="sheet-cols">' +
+      '<div class="sheet-box"><h4>Remetente</h4>' +
+        '<div><strong>Nome:</strong> ' + esc(r.nome || '___________________________') + '</div>' +
+        '<div><strong>CPF/CNPJ:</strong> ' + esc(r.doc || '_______________') + ' · <strong>CEP:</strong> ' + esc(r.cep || '_________-___') + '</div>' +
+        '<div><strong>Endereço:</strong> ' + esc(r.end || '___________________________') + '</div>' +
+        '<div><strong>Cidade/UF:</strong> ' + esc(r.cidade || '____________') + ' / ' + esc(r.uf || '__') + '</div>' +
+      '</div>' +
+      '<div class="sheet-box"><h4>Destinatário' + (pedido ? ' · Pedido ' + esc(pedido) : '') + '</h4>' +
+        '<div><strong>Nome:</strong> ' + esc(d.nome || '___________________________') + '</div>' +
+        '<div><strong>CPF/CNPJ:</strong> ' + esc(d.doc || '_______________') + ' · <strong>CEP:</strong> ' + esc(d.cep || '_________-___') + '</div>' +
+        '<div><strong>Endereço:</strong> ' + esc(d.end || '___________________________') + '</div>' +
+        '<div><strong>Cidade/UF:</strong> ' + esc(d.cidade || '____________') + ' / ' + esc(d.uf || '__') + '</div>' +
+      '</div>' +
+    '</div>' +
+    '<table class="sheet-table">' +
+      '<thead><tr><th>Item</th><th>Conteúdo</th><th>Qtd</th><th>Peso</th><th>Valor</th></tr></thead>' +
+      '<tbody>' + rowsHtml +
+        '<tr><th colspan="2">TOTAIS</th><th>' + tot.qtd + '</th><th>' + tot.peso.toFixed(3).replace('.', ',') + ' kg</th><th>' + fmtBRL(tot.valor) + '</th></tr>' +
+      '</tbody>' +
+    '</table>' +
+    '<div class="sheet-legal"><strong>DECLARAÇÃO:</strong> Declaro que não me enquadro no conceito de contribuinte previsto no art. 4º da Lei Complementar nº 87/1996, pois não realizo, com habitualidade ou em volume que caracterize intuito comercial, operações de circulação de mercadoria, ainda que se iniciem no exterior, ou estou dispensado da emissão da nota fiscal por força da legislação tributária vigente, responsabilizando-me nos termos da lei e a quem de direito pela veracidade das informações prestadas.</div>' +
+    '<div class="sheet-sign">' +
+      '<div>' + esc(r.cidade || 'Local') + (r.uf ? ' - ' + esc(r.uf) : '') + ', ' + esc(data) + '</div>' +
+      '<div style="border-top:1px solid #111;padding-top:3px;min-width:230px;text-align:center">Assinatura do Declarante / Remetente</div>' +
+    '</div>';
+}
+
+function wrapText(text, font, size, maxWidth) {
+  const words = winAnsiSafe(text).split(/\s+/).filter(Boolean);
+  const lines = [];
+  let line = '';
+  for (const w of words) {
+    const test = line ? line + ' ' + w : w;
+    if (font.widthOfTextAtSize(test, size) <= maxWidth) {
+      line = test;
+    } else {
+      if (line) lines.push(line);
+      line = w;
+    }
+  }
+  if (line) lines.push(line);
+  return lines.length ? lines : [''];
+}
+
+async function generatePdf() {
+  if (!window.PDFLib) {
+    window.print();
+    return;
+  }
+  const r = readParty('r');
+  const d = readParty('d');
+  const pedido = $('dPedido').value.trim();
+  const data = $('docData').value.trim() || todayBR();
+  const tot = getTotals();
+
+  const MM_TO_PT = 72 / 25.4;
+  const isThermal = pdfFormat === '10x15';
+  const pageW = isThermal ? 100 * MM_TO_PT : 210 * MM_TO_PT;
+  const pageH = isThermal ? 150 * MM_TO_PT : 297 * MM_TO_PT;
+  const margin = isThermal ? 14 : 28;
+  const contentW = pageW - margin * 2;
+
+  const doc = await PDFLib.PDFDocument.create();
+  const page = doc.addPage([pageW, pageH]);
+  const fontBold = await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+  const fontReg = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+
+  const black = PDFLib.rgb(0.08, 0.1, 0.16);
+  const muted = PDFLib.rgb(0.32, 0.36, 0.44);
+  const fillLight = PDFLib.rgb(0.95, 0.95, 0.96);
+
+  let y = pageH - margin;
+  const titleH = isThermal ? 22 : 28;
+  page.drawRectangle({ x: margin, y: y - titleH, width: contentW, height: titleH, borderWidth: 1.2, borderColor: black, color: fillLight });
+  const titleText = 'DECLARACAO DE CONTEUDO';
+  const titleSize = isThermal ? 10 : 13;
+  const tw = fontBold.widthOfTextAtSize(titleText, titleSize);
+  page.drawText(titleText, { x: margin + (contentW - tw) / 2, y: y - titleH + (isThermal ? 7 : 9), size: titleSize, font: fontBold, color: black });
+  y -= titleH + (isThermal ? 8 : 12);
+
+  function drawPartyBox(title, p, extra, x, topY, boxW) {
+    const lineH = isThermal ? 9.5 : 12.5;
+    const fSize = isThermal ? 7 : 9;
+    const endLines = wrapText('End: ' + (p.end || '-'), fontReg, fSize, boxW - 12).slice(0, 2);
+    const lines = [
+      'Nome: ' + winAnsiSafe(p.nome || '-'),
+      'CPF/CNPJ: ' + winAnsiSafe(p.doc || '-') + '  CEP: ' + winAnsiSafe(p.cep || '-'),
+      ...endLines,
+      'Cidade/UF: ' + winAnsiSafe(p.cidade || '-') + ' / ' + winAnsiSafe(p.uf || '-')
+    ];
+    if (extra) lines.push(winAnsiSafe(extra));
+    const headH = isThermal ? 13 : 16;
+    const boxH = headH + lines.length * lineH + 8;
+
+    page.drawRectangle({ x, y: topY - boxH, width: boxW, height: boxH, borderWidth: 0.9, borderColor: black });
+    page.drawRectangle({ x, y: topY - headH, width: boxW, height: headH, color: fillLight, borderWidth: 0.9, borderColor: black });
+    page.drawText(winAnsiSafe(title), { x: x + 6, y: topY - headH + (isThermal ? 3.5 : 4.5), size: isThermal ? 7.5 : 9.5, font: fontBold, color: black });
+
+    let ly = topY - headH - lineH;
+    lines.forEach(ln => {
+      page.drawText(ln.slice(0, isThermal ? 56 : 52), { x: x + 6, y: ly, size: fSize, font: fontReg, color: black });
+      ly -= lineH;
+    });
+    return boxH;
+  }
+
+  if (isThermal) {
+    const h1 = drawPartyBox('REMETENTE', r, '', margin, y, contentW);
+    y -= h1 + 6;
+    const h2 = drawPartyBox('DESTINATARIO', d, pedido ? 'Pedido: ' + pedido : '', margin, y, contentW);
+    y -= h2 + 8;
+  } else {
+    const colW = (contentW - 10) / 2;
+    const h1 = drawPartyBox('REMETENTE', r, '', margin, y, colW);
+    const h2 = drawPartyBox('DESTINATARIO', d, pedido ? 'Pedido: ' + pedido : '', margin + colW + 10, y, colW);
+    y -= Math.max(h1, h2) + 12;
+  }
+
+  // Table header
+  const rowH = isThermal ? 14 : 18;
+  const fTbl = isThermal ? 6.8 : 8.5;
+  const colWidths = isThermal
+    ? [contentW * 0.09, contentW * 0.45, contentW * 0.11, contentW * 0.16, contentW * 0.19]
+    : [contentW * 0.08, contentW * 0.48, contentW * 0.10, contentW * 0.16, contentW * 0.18];
+
+  const headers = ['ID', 'Conteudo', 'Qtd', 'Peso', 'Valor'];
+  page.drawRectangle({ x: margin, y: y - rowH, width: contentW, height: rowH, color: fillLight, borderWidth: 0.9, borderColor: black });
+  let cx = margin;
+  headers.forEach((h, idx) => {
+    page.drawText(h, { x: cx + 4, y: y - rowH + (isThermal ? 4 : 5.5), size: fTbl, font: fontBold, color: black });
+    cx += colWidths[idx];
+  });
+  y -= rowH;
+
+  const maxRows = isThermal ? Math.min(items.length, 6) : Math.min(items.length, 14);
+  for (let i = 0; i < maxRows; i++) {
+    const it = items[i];
+    page.drawRectangle({ x: margin, y: y - rowH, width: contentW, height: rowH, borderWidth: 0.6, borderColor: black });
+    const vals = [
+      String(i + 1),
+      winAnsiSafe(it.desc || '-').slice(0, isThermal ? 24 : 42),
+      String(Number(it.qtd) || 0),
+      (Number(it.peso) || 0).toFixed(3).replace('.', ',') + 'kg',
+      fmtBRL(it.valor)
+    ];
+    let rx = margin;
+    vals.forEach((v, idx) => {
+      page.drawText(v, { x: rx + 4, y: y - rowH + (isThermal ? 4 : 5.5), size: fTbl, font: fontReg, color: black });
+      rx += colWidths[idx];
+    });
+    y -= rowH;
+  }
+
+  // Totals row
+  page.drawRectangle({ x: margin, y: y - rowH, width: contentW, height: rowH, color: fillLight, borderWidth: 0.9, borderColor: black });
+  page.drawText('TOTAIS', { x: margin + 4, y: y - rowH + (isThermal ? 4 : 5.5), size: fTbl, font: fontBold, color: black });
+  page.drawText(String(tot.qtd), { x: margin + colWidths[0] + colWidths[1] + 4, y: y - rowH + (isThermal ? 4 : 5.5), size: fTbl, font: fontBold, color: black });
+  page.drawText(tot.peso.toFixed(3).replace('.', ',') + 'kg', { x: margin + colWidths[0] + colWidths[1] + colWidths[2] + 4, y: y - rowH + (isThermal ? 4 : 5.5), size: fTbl, font: fontBold, color: black });
+  page.drawText(fmtBRL(tot.valor), { x: margin + colWidths[0] + colWidths[1] + colWidths[2] + colWidths[3] + 4, y: y - rowH + (isThermal ? 4 : 5.5), size: fTbl, font: fontBold, color: black });
+  y -= rowH + (isThermal ? 8 : 14);
+
+  // Legal declaration box
+  const legalSize = isThermal ? 6.2 : 8.2;
+  const legalLineH = isThermal ? 8 : 11;
+  const legalText = 'DECLARACAO: Declaro que nao me enquadro no conceito de contribuinte previsto no art. 4o da Lei Complementar no 87/1996, pois nao realizo, com habitualidade ou em volume que caracterize intuito comercial, operacoes de circulacao de mercadoria, responsabilizando-me nos termos da lei pela veracidade das informacoes prestadas.';
+  const legalLines = wrapText(legalText, fontReg, legalSize, contentW - 12);
+  const legalBoxH = legalLines.length * legalLineH + 12;
+
+  page.drawRectangle({ x: margin, y: y - legalBoxH, width: contentW, height: legalBoxH, borderWidth: 0.8, borderColor: black });
+  let legalY = y - 10;
+  legalLines.forEach(ln => {
+    page.drawText(ln, { x: margin + 6, y: legalY, size: legalSize, font: fontReg, color: muted });
+    legalY -= legalLineH;
+  });
+  y -= legalBoxH + (isThermal ? 24 : 42);
+
+  // City/Date + Signature
+  const signSize = isThermal ? 7 : 9;
+  const localStr = winAnsiSafe((r.cidade || 'Local') + (r.uf ? ' - ' + r.uf : '') + ', ' + data);
+  page.drawText(localStr, { x: margin, y, size: signSize, font: fontReg, color: black });
+  const signW = isThermal ? 120 : 210;
+  const signX = pageW - margin - signW;
+  page.drawLine({ start: { x: signX, y: y + 10 }, end: { x: signX + signW, y: y + 10 }, thickness: 0.8, color: black });
+  page.drawText('Assinatura do Declarante', { x: signX + (signW - fontReg.widthOfTextAtSize('Assinatura do Declarante', signSize)) / 2, y: y - 1, size: signSize, font: fontReg, color: black });
+
+  const bytes = await doc.save();
+  const blob = new Blob([bytes], { type: 'application/pdf' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'declaracao-conteudo-correios-' + (isThermal ? '10x15' : 'a4') + '.pdf';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+$('itemsBody').addEventListener('input', e => {
+  const el = e.target;
+  const idx = parseInt(el.dataset.i, 10);
+  const k = el.dataset.k;
+  if (isNaN(idx) || !k) return;
+  items[idx][k] = k === 'desc' ? el.value : parseFloat(el.value) || 0;
+  updatePreview();
+});
+
+$('itemsBody').addEventListener('click', e => {
+  const rm = e.target.dataset.rm;
+  if (rm === undefined) return;
+  const idx = parseInt(rm, 10);
+  if (items.length > 1) {
+    items.splice(idx, 1);
+    renderItemsTable();
+  }
+});
+
+$('addItemBtn').addEventListener('click', () => {
+  items.push({ desc: '', qtd: 1, peso: 0.20, valor: 0 });
+  renderItemsTable();
+});
+
+document.querySelectorAll('.modes button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.modes button').forEach(b => b.setAttribute('aria-selected', 'false'));
+    btn.setAttribute('aria-selected', 'true');
+    pdfFormat = btn.dataset.fmt;
+    $('fmtLabel').textContent = pdfFormat === '10x15' ? 'Térmica 10×15 cm' : 'Folha A4';
+  });
+});
+
+['rNome', 'rDoc', 'rCep', 'rEnd', 'rCidade', 'rUf', 'docData', 'dNome', 'dDoc', 'dCep', 'dEnd', 'dCidade', 'dUf', 'dPedido'].forEach(id => {
+  $(id).addEventListener('input', updatePreview);
+});
+
+$('saveSenderBtn').addEventListener('click', () => {
+  const sender = readParty('r');
+  localStorage.setItem(SENDER_KEY, JSON.stringify(sender));
+  $('saveMsg').textContent = 'Remetente salvo neste navegador.';
+  setTimeout(() => { $('saveMsg').textContent = ''; }, 3000);
+});
+
+$('clearSenderBtn').addEventListener('click', () => {
+  localStorage.removeItem(SENDER_KEY);
+  ['rNome', 'rDoc', 'rCep', 'rEnd', 'rCidade', 'rUf'].forEach(id => { $(id).value = ''; });
+  updatePreview();
+  $('saveMsg').textContent = 'Remetente apagado do navegador.';
+  setTimeout(() => { $('saveMsg').textContent = ''; }, 3000);
+});
+
+$('fillDemoBtn').addEventListener('click', () => {
+  $('rNome').value = 'Ana Paula Ferreira';
+  $('rDoc').value = '123.456.789-00';
+  $('rCep').value = '01310-100';
+  $('rEnd').value = 'Av. Paulista, 1000, Apto 42 - Bela Vista';
+  $('rCidade').value = 'São Paulo';
+  $('rUf').value = 'SP';
+  $('dNome').value = 'Lucas Henrique Martins';
+  $('dDoc').value = '987.654.321-11';
+  $('dCep').value = '22041-001';
+  $('dEnd').value = 'Rua Barata Ribeiro, 420 - Copacabana';
+  $('dCidade').value = 'Rio de Janeiro';
+  $('dUf').value = 'RJ';
+  $('dPedido').value = '#SHP-4082';
+  items = [
+    { desc: 'Tênis Casual Unissex Tam 40', qtd: 1, peso: 0.75, valor: 129.90 },
+    { desc: 'Par de Meias Esportivas Algodão', qtd: 2, peso: 0.12, valor: 24.00 }
+  ];
+  renderItemsTable();
+});
+
+$('resetAllBtn').addEventListener('click', () => {
+  ['rNome', 'rDoc', 'rCep', 'rEnd', 'rCidade', 'rUf', 'dNome', 'dDoc', 'dCep', 'dEnd', 'dCidade', 'dUf', 'dPedido'].forEach(id => { $(id).value = ''; });
+  $('docData').value = todayBR();
+  items = [{ desc: '', qtd: 1, peso: 0, valor: 0 }];
+  renderItemsTable();
+});
+
+$('pdfBtn').addEventListener('click', generatePdf);
+$('printBtn').addEventListener('click', () => window.print());
+
+(function init() {
+  $('docData').value = todayBR();
+  try {
+    const saved = JSON.parse(localStorage.getItem(SENDER_KEY) || 'null');
+    if (saved) {
+      $('rNome').value = saved.nome || '';
+      $('rDoc').value = saved.doc || '';
+      $('rCep').value = saved.cep || '';
+      $('rEnd').value = saved.end || '';
+      $('rCidade').value = saved.cidade || '';
+      $('rUf').value = saved.uf || '';
+    }
+  } catch (e) {}
+  renderItemsTable();
+})();
+</script>
+</body>
+</html>

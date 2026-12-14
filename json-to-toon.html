@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JSON to TOON Converter &amp; LLM Token Saver | Toolyfi</title>
+<meta name="description" content="Convert JSON to TOON (Token-Oriented Object Notation) or TOON back to JSON locally. Measure LLM token reduction and API savings for Claude, GPT &amp; Gemini.">
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://toolyfi.com/json-to-toon.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Toolyfi" />
+<meta property="og:title" content="JSON to TOON Converter &amp; LLM Token Saver | Toolyfi" />
+<meta property="og:description" content="Bidirectional JSON ↔ TOON converter with tabular array encoding, delimiter options, and live LLM prompt token savings analysis." />
+<meta property="og:url" content="https://toolyfi.com/json-to-toon.html" />
+<meta property="og:image" content="https://toolyfi.com/logo1.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="JSON to TOON Converter &amp; LLM Token Saver | Toolyfi" />
+<meta name="twitter:description" content="Compress structured JSON payloads into TOON to cut LLM prompt tokens by 30%–60% locally in your browser." />
+<meta name="twitter:image" content="https://toolyfi.com/logo1.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "JSON to TOON Converter & LLM Token Analyzer",
+      "url": "https://toolyfi.com/json-to-toon.html",
+      "description": "Client-side bidirectional converter between JSON and TOON (Token-Oriented Object Notation) with tabular array serialization and live LLM token reduction metrics.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@type": "Organization", "name": "Toolyfi", "url": "https://toolyfi.com/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Toolyfi", "item": "https://toolyfi.com/" },
+        { "@type": "ListItem", "position": 2, "name": "JSON to TOON Converter", "item": "https://toolyfi.com/json-to-toon.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is TOON (Token-Oriented Object Notation)?",
+          "acceptedAnswer": { "@type": "Answer", "text": "TOON is a compact, human-readable data serialization format designed for LLM prompts. It combines YAML-like indentation for nested objects with CSV-style tabular headers for uniform arrays of objects, eliminating repeated JSON keys, quotes, and braces." }
+        },
+        {
+          "@type": "Question",
+          "name": "How many tokens does JSON to TOON save in LLM prompts?",
+          "acceptedAnswer": { "@type": "Answer", "text": "For flat or semi-uniform arrays such as user records, e-commerce orders, RAG chunks, or tool responses, TOON typically reduces token usage by 30% to 60% compared to formatted JSON while preserving lossless structure." }
+        },
+        {
+          "@type": "Question",
+          "name": "When should I use Tab or Pipe delimiters instead of Comma?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Comma is the cleanest default. Tab (\\t) often tokenizes even fewer tokens in BPE tokenizers when values are short strings, while Pipe (|) avoids unnecessary quoting when text fields contain many commas, such as addresses or product titles." }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my JSON payloads sent to any server?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. All JSON parsing, TOON serialization, decoding, and token estimation run 100% locally inside your browser." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf6f1;--ink:#16213a;--mut:#5b6478;--coral:#ff6347;--navy:#16213a;
+  --sage:#e1e9e1;--card:#fff;--line:#e7dfd4;--field:#faf6f1;--code-bg:#0d1323;--code-ink:#f2ede4;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0e1426;--ink:#f1ece4;--mut:#a3abbd;--card:#18213a;--sage:#1b2a33;--line:#2a3350;--field:#0e1426}
+}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.serif{font-family:"DM Serif Display",Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em}
+em{font-style:italic;color:var(--coral)}
+code,pre,textarea.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace}
+header{border-bottom:1px solid var(--line)}
+header .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-size:27px}
+.brand img{height:38px;width:auto;display:block}
+nav{display:flex;align-items:center;gap:6px;overflow-x:auto}
+nav a{font-size:13px;font-weight:500;text-decoration:none;color:var(--ink);padding:8px 10px;white-space:nowrap}
+nav a.cta{background:var(--coral);color:#fff;font-weight:700}
+.hero{padding:32px 0 28px}
+.crumb{font-size:12px;color:var(--mut);margin-bottom:14px}
+.hero h1{font-size:clamp(32px,6.3vw,54px);line-height:1.05;max-width:17em;margin:0 0 14px}
+.hero p{max-width:48em;color:var(--mut);margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--card);padding:5px 11px}
+.tool-band{background:var(--navy);color:#f4efe8;padding:40px 0 54px}
+.tool-band h2{font-size:clamp(26px,5vw,40px);line-height:1.08;margin:0 0 8px}
+.tool-band>.wrap>p{color:#b9c0d1;max-width:48em;margin:0 0 20px}
+.card{background:var(--card);color:var(--ink);padding:20px;box-shadow:10px 10px 0 var(--coral)}
+.top-controls{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.modes{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--field);padding:4px}
+.modes button{font:700 13px "Plus Jakarta Sans",sans-serif;border:0;background:transparent;color:var(--mut);padding:9px 14px;cursor:pointer}
+.modes button[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.opts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.opts label{font-size:12px;font-weight:700;color:var(--mut);display:inline-flex;align-items:center;gap:6px;margin:0}
+.opts select{font:600 12.5px "Plus Jakarta Sans",sans-serif;padding:7px 10px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:0}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;align-items:center}
+.presets span{font-size:12px;font-weight:700;color:var(--mut);margin-right:4px}
+.presets button{font:600 12px "Plus Jakarta Sans",sans-serif;border:1px solid var(--line);background:var(--field);color:var(--ink);padding:6px 10px;cursor:pointer}
+.presets button:hover{border-color:var(--coral)}
+.panes{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:880px){.panes{grid-template-columns:1fr 1fr}}
+.pane-box{display:flex;flex-direction:column}
+.pane-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.pane-head strong{font-size:13px;letter-spacing:.02em;text-transform:uppercase;color:var(--mut)}
+.pane-head small{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+textarea.mono{width:100%;min-height:360px;padding:14px;font-size:13px;line-height:1.5;border:1px solid var(--line);background:var(--code-bg);color:var(--code-ink);resize:vertical;border-radius:0}
+textarea.mono:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.err-bar{display:none;margin-top:10px;padding:10px 12px;background:#3a1418;color:#fecaca;border:1px solid #991b1b;font-size:13px;font-family:"JetBrains Mono",monospace}
+.err-bar.show{display:block}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{font:700 13px "Plus Jakarta Sans",sans-serif;padding:11px 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.primary{background:var(--coral);border-color:var(--coral);color:#fff}
+.stats-band{margin-top:22px;background:var(--sage);color:var(--ink);padding:18px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;font-variant-numeric:tabular-nums}
+@media(min-width:760px){.stats-band{grid-template-columns:repeat(4,1fr)}}
+.stat-cell small{display:block;font-size:11.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+.stat-cell strong{display:block;font-size:clamp(20px,3vw,28px);line-height:1.15;margin-top:3px;color:var(--ink)}
+.stat-cell span{font-size:12px;color:var(--mut)}
+.stat-cell strong.good{color:#0f6b47}
+.info{padding:46px 0}
+.info h2{font-size:clamp(25px,4.5vw,38px);margin:0 0 14px}
+.info h3{font-size:20px;margin:26px 0 8px}
+.info p,.info li{color:var(--mut);max-width:52em}
+.info ul{padding-left:20px}
+.compare-table{width:100%;border-collapse:collapse;margin:16px 0;background:var(--card);border:1px solid var(--line);font-size:14px}
+.compare-table th,.compare-table td{padding:11px 13px;border-bottom:1px solid var(--line);text-align:left;font-variant-numeric:tabular-nums}
+.compare-table th{background:var(--field);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.related-links{display:grid;grid-template-columns:1fr;gap:12px;margin-top:18px}
+@media(min-width:680px){.related-links{grid-template-columns:repeat(3,1fr)}}
+.related-card{display:block;padding:16px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink)}
+.related-card:hover{border-color:var(--coral)}
+.related-card strong{display:block;font-size:15px;margin-bottom:4px}
+.related-card span{font-size:13px;color:var(--mut)}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0}
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.footer-nav{display:flex;flex-wrap:wrap;gap:14px}
+.footer-nav a{color:var(--ink);text-decoration:none}
+.footer-nav a:hover{text-decoration:underline}
+@media(max-width:640px){nav a.hide-sm{display:none}}
+</style>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y3ETYH2QF0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-Y3ETYH2QF0");
+    </script>
+    <!-- Google AdSense -->
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7111939247154689"
+      crossorigin="anonymous"
+    ></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="https://toolyfi.com/" aria-label="Toolyfi">
+      <img src="logo.png" alt="Toolyfi">
+      <span class="serif">Tooly<em>fi</em></span>
+    </a>
+    <nav>
+      <a href="#converter">Converter</a>
+      <a class="hide-sm" href="llm-api-cost-calculator.html">API Cost</a>
+      <a class="hide-sm" href="agents-md-generator.html">AGENTS.md</a>
+      <a class="hide-sm" href="mcp-config-generator.html">MCP Config</a>
+      <a class="cta" href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="crumb">Home / AI Developer Tools / JSON to TOON Converter</div>
+      <h1 class="serif"><em>JSON to TOON</em> Converter &amp; LLM Token Savings Analyzer</h1>
+      <p>Convert verbose JSON into compact <strong>TOON (Token-Oriented Object Notation)</strong> — or decode TOON back into valid JSON — 100% locally in your browser. Eliminate repeated object keys, braces, and quotes to slash LLM prompt token usage by 30%–60%.</p>
+      <div class="chips">
+        <span>Bidirectional JSON ↔ TOON</span>
+        <span>Tabular Uniform Arrays</span>
+        <span>Comma · Tab · Pipe Delimiters</span>
+        <span>Live Token &amp; $ Savings</span>
+        <span>100% Client-Side</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool-band" id="converter">
+    <div class="wrap">
+      <h2 class="serif">Compress structured data for <em>LLM context windows</em></h2>
+      <p>Paste JSON or load an AI payload preset below to inspect the exact TOON output and estimated token savings.</p>
+
+      <div class="card">
+        <div class="top-controls">
+          <div class="modes" role="tablist" aria-label="Conversion direction">
+            <button type="button" role="tab" data-dir="json2toon" aria-selected="true">JSON → TOON</button>
+            <button type="button" role="tab" data-dir="toon2json" aria-selected="false">TOON → JSON</button>
+          </div>
+          <div class="opts">
+            <label>Delimiter
+              <select id="delimSelect">
+                <option value=",">Comma (,)</option>
+                <option value="	">Tab (\t)</option>
+                <option value="|">Pipe (|)</option>
+              </select>
+            </label>
+            <label>Indent
+              <select id="indentSelect">
+                <option value="2">2 spaces</option>
+                <option value="4">4 spaces</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="presets">
+          <span>Presets:</span>
+          <button type="button" data-preset="users">API Users Array</button>
+          <button type="button" data-preset="orders">E-commerce Orders</button>
+          <button type="button" data-preset="rag">RAG Context Chunks</button>
+          <button type="button" data-preset="tools">Agent Tool Logs</button>
+        </div>
+
+        <div class="panes">
+          <div class="pane-box">
+            <div class="pane-head">
+              <strong id="inLabel">Input JSON</strong>
+              <small id="inMeta">0 chars · ~0 tokens</small>
+            </div>
+            <textarea class="mono" id="inputBox" spellcheck="false" aria-label="Input payload"></textarea>
+          </div>
+
+          <div class="pane-box">
+            <div class="pane-head">
+              <strong id="outLabel">Output TOON</strong>
+              <small id="outMeta">0 chars · ~0 tokens</small>
+            </div>
+            <textarea class="mono" id="outputBox" readonly spellcheck="false" aria-label="Converted output"></textarea>
+          </div>
+        </div>
+
+        <div class="err-bar" id="errBar" role="alert"></div>
+
+        <div class="actions">
+          <button type="button" class="btn primary" id="copyBtn">Copy Output</button>
+          <button type="button" class="btn" id="downloadBtn">Download .toon</button>
+          <button type="button" class="btn" id="formatBtn">Prettify Input JSON</button>
+          <button type="button" class="btn" id="swapBtn">Swap Output ↔ Input</button>
+          <a class="btn" href="llm-api-cost-calculator.html">Estimate Dollar Cost →</a>
+        </div>
+      </div>
+
+      <div class="stats-band" aria-live="polite">
+        <div class="stat-cell">
+          <small>JSON Estimate</small>
+          <strong id="statJsonTok">0</strong>
+          <span id="statJsonChars">0 characters</span>
+        </div>
+        <div class="stat-cell">
+          <small>TOON Estimate</small>
+          <strong id="statToonTok">0</strong>
+          <span id="statToonChars">0 characters</span>
+        </div>
+        <div class="stat-cell">
+          <small>Token Reduction</small>
+          <strong class="good" id="statPct">0%</strong>
+          <span id="statDelta">0 tokens saved per call</span>
+        </div>
+        <div class="stat-cell">
+          <small>Est. Savings / 1M Calls</small>
+          <strong class="good" id="statMoney">$0.00</strong>
+          <span>At $2.50 / 1M input tokens</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="info">
+    <div class="wrap">
+      <h2 class="serif">How <em>TOON</em> cuts LLM prompt tokens without losing structure</h2>
+      <p>JSON repeats every field name, quotation mark, colon, and brace for every row in a list. When you feed 20 database rows, RAG search chunks, or tool call results into Claude, GPT, or Gemini, those repeated structural characters waste 35% to 55% of your input token budget. <strong>TOON (Token-Oriented Object Notation)</strong> declares uniform array columns once in a clean tabular header and streams rows compactly underneath.</p>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Payload Pattern</th>
+            <th>Pretty JSON</th>
+            <th>TOON Format</th>
+            <th>Typical Token Savings</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Uniform DB / API rows</strong></td>
+            <td>Repeated keys &amp; braces on every object</td>
+            <td>Single <code>items[N]{col1,col2}:</code> table</td>
+            <td>45% – 60% fewer tokens</td>
+          </tr>
+          <tr>
+            <td><strong>RAG document chunks</strong></td>
+            <td>Nested objects with metadata overhead</td>
+            <td>Clean indentation + tabular metadata</td>
+            <td>30% – 48% fewer tokens</td>
+          </tr>
+          <tr>
+            <td><strong>Shallow config objects</strong></td>
+            <td>Braces, quotes, trailing commas</td>
+            <td>YAML-style <code>key: value</code> lines</td>
+            <td>20% – 35% fewer tokens</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="serif">When to stick with JSON vs switch to TOON</h3>
+      <ul>
+        <li><strong>Use TOON for prompt input context:</strong> RAG passages, product catalogs, telemetry logs, analytics tables, and multi-row search results sent inside system or user prompts.</li>
+        <li><strong>Keep JSON for strict tool schemas:</strong> When calling native OpenAI/Anthropic Structured Outputs or REST APIs expecting <code>application/json</code>, keep strict JSON schemas or decode TOON back to JSON in one click above.</li>
+        <li><strong>Delimiter tip:</strong> Choose <strong>Tab (<code>\t</code>)</strong> or <strong>Pipe (<code>|</code>)</strong> when text strings contain frequent commas to prevent extra quote escaping.</li>
+      </ul>
+
+      <h3 class="serif">Related AI engineering tools on Toolyfi</h3>
+      <div class="related-links">
+        <a class="related-card" href="llm-api-cost-calculator.html">
+          <strong>LLM API Cost Calculator</strong>
+          <span>Compare OpenAI, Claude, Gemini &amp; DeepSeek monthly token budgets.</span>
+        </a>
+        <a class="related-card" href="agents-md-generator.html">
+          <strong>AGENTS.md &amp; CLAUDE.md Builder</strong>
+          <span>Generate token-lean repository instruction files for coding agents.</span>
+        </a>
+        <a class="related-card" href="json-formatter.html">
+          <strong>JSON Formatter &amp; Validator</strong>
+          <span>Pretty-print, minify, and inspect syntax errors in standard JSON.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="info" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="serif">Frequently asked <em>questions</em></h2>
+      <details>
+        <summary>Can LLMs read and understand TOON reliably without extra fine-tuning?</summary>
+        <p>Yes. Because TOON mirrors familiar YAML indentation paired with CSV-style column headers (<code>users[3]{id,name,role}:</code>), modern frontier models parse it accurately out of the box—especially when you include a brief one-line schema hint in your prompt.</p>
+      </details>
+      <details>
+        <summary>Is JSON to TOON conversion lossless?</summary>
+        <p>Yes for standard JSON types (objects, arrays, strings, numbers, booleans, and null). You can toggle back to <strong>TOON → JSON</strong> anytime to verify round-trip conversion back to standard JSON.</p>
+      </details>
+      <details>
+        <summary>How are token estimates calculated in this tool?</summary>
+        <p>Token counts use an empirical BPE approximation tailored to JSON punctuation density versus compact TOON syntax (~3.6 chars/token for syntax-heavy JSON and ~4.2 chars/token for tabular TOON) so you can benchmark relative savings instantly offline.</p>
+      </details>
+      <details>
+        <summary>What happens if an array has nested objects or mismatched keys?</summary>
+        <p>Uniform arrays of flat objects automatically emit the ultra-compact tabular format. Non-uniform or deeply nested array items automatically fall back to clean <code>- item</code> list notation so no structure is lost.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Toolyfi · Runs 100% locally in your browser with zero payload uploads.</span>
+    <div class="footer-nav">
+      <a href="/">Home</a>
+      <a href="llm-api-cost-calculator.html">LLM API Cost</a>
+      <a href="llm-vram-calculator.html">LLM VRAM</a>
+      <a href="agents-md-generator.html">AGENTS.md</a>
+      <a href="mcp-config-generator.html">MCP Config</a>
+      <a href="json-formatter.html">JSON Formatter</a>
+      <a href="uuid-generator.html">UUID v4/v7</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+let direction = 'json2toon';
+
+const PRESETS = {
+  users: {
+    context: 'production-users',
+    total: 4,
+    users: [
+      { id: 101, name: 'Alice Chen', role: 'admin', active: true, plan: 'enterprise' },
+      { id: 102, name: 'Bruno Silva', role: 'editor', active: true, plan: 'pro' },
+      { id: 103, name: 'Camila Rocha', role: 'viewer', active: false, plan: 'free' },
+      { id: 104, name: 'David Kim', role: 'developer', active: true, plan: 'pro' }
+    ]
+  },
+  orders: {
+    store: 'ShopBR-01',
+    currency: 'BRL',
+    orders: [
+      { orderId: 'ORD-8821', sku: 'TENIS-40-BLK', qty: 2, total: 259.80, status: 'shipped' },
+      { orderId: 'ORD-8822', sku: 'MOCHILA-PRO', qty: 1, total: 189.90, status: 'paid' },
+      { orderId: 'ORD-8823', sku: 'MEIA-KIT-3X', qty: 4, total: 96.00, status: 'delivered' }
+    ]
+  },
+  rag: {
+    query: 'How do marketplace shipping labels convert from A4 to 10x15cm?',
+    topK: 3,
+    chunks: [
+      { docId: 'doc-14', score: 0.94, source: 'shipping-guide.md', excerpt: 'Split 2x2 A4 PDF quadrants into 100x150mm thermal pages' },
+      { docId: 'doc-22', score: 0.89, source: 'printer-setup.md', excerpt: 'Set scale to 100% on Zebra ZD220 and Elgin L42 Pro' },
+      { docId: 'doc-31', score: 0.84, source: 'correios-faq.md', excerpt: 'Attach Content Declaration on the outside pouch' }
+    ]
+  },
+  tools: {
+    agent: 'coder-v2',
+    steps: [
+      { step: 1, tool: 'read_file', target: 'server.js', ok: true, ms: 12 },
+      { step: 2, tool: 'search_grep', target: 'INDEX_ALIASES', ok: true, ms: 28 },
+      { step: 3, tool: 'run_check', target: 'seo-check.js', ok: true, ms: 145 }
+    ]
+  }
+};
+
+function isPlainObject(v) {
+  return typeof v === 'object' && v !== null && !Array.isArray(v);
+}
+
+function isPrimitive(v) {
+  return v === null || typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean';
+}
+
+function isUniformFlatObjectArray(arr) {
+  if (!arr.length) return false;
+  if (!isPlainObject(arr[0])) return false;
+  const keys = Object.keys(arr[0]);
+  if (!keys.length) return false;
+  for (let i = 0; i < arr.length; i++) {
+    const item = arr[i];
+    if (!isPlainObject(item)) return false;
+    const ik = Object.keys(item);
+    if (ik.length !== keys.length) return false;
+    for (let j = 0; j < keys.length; j++) {
+      if (ik[j] !== keys[j] || !isPrimitive(item[keys[j]])) return false;
+    }
+  }
+  return keys;
+}
+
+function needsQuotes(str, delim) {
+  if (str === '') return true;
+  if (/^\s|\s$/.test(str)) return true;
+  if (str === 'true' || str === 'false' || str === 'null') return true;
+  if (/^-?\d+(\.\d+)?([eE][+-]?\d+)?$/.test(str)) return true;
+  if (str.startsWith('- ')) return true;
+  if (str.includes(delim) || /[:\\"\n\r\t\[\]{}]/.test(str)) return true;
+  return false;
+}
+
+function encodeString(str, delim) {
+  if (!needsQuotes(str, delim)) return str;
+  return JSON.stringify(str);
+}
+
+function encodePrimitive(val, delim) {
+  if (val === null) return 'null';
+  if (typeof val === 'boolean' || typeof val === 'number') return String(val);
+  return encodeString(String(val), delim);
+}
+
+function encodeKey(k, delim) {
+  return /^[A-Za-z_][A-Za-z0-9_.-]*$/.test(k) ? k : JSON.stringify(k);
+}
+
+function delimTag(delim) {
+  if (delim === '\t') return '\t';
+  if (delim === '|') return '|';
+  return '';
+}
+
+function encodeTOON(data, delim, indentSize) {
+  const unit = ' '.repeat(indentSize);
+  const lines = [];
+
+  function writeKeyVal(keyPrefix, val, depth) {
+    const pad = unit.repeat(depth);
+    if (isPrimitive(val)) {
+      lines.push(pad + keyPrefix + ': ' + encodePrimitive(val, delim));
+      return;
+    }
+    if (Array.isArray(val)) {
+      const len = val.length;
+      const dTag = delimTag(delim);
+      if (len === 0) {
+        lines.push(pad + keyPrefix + '[0' + dTag + ']:');
+        return;
+      }
+      if (val.every(isPrimitive)) {
+        lines.push(pad + keyPrefix + '[' + len + dTag + ']: ' + val.map(v => encodePrimitive(v, delim)).join(delim));
+        return;
+      }
+      const cols = isUniformFlatObjectArray(val);
+      if (cols) {
+        lines.push(pad + keyPrefix + '[' + len + dTag + ']{' + cols.join(delim) + '}:');
+        val.forEach(row => {
+          lines.push(pad + unit + cols.map(c => encodePrimitive(row[c], delim)).join(delim));
+        });
+        return;
+      }
+      lines.push(pad + keyPrefix + '[' + len + dTag + ']:');
+      val.forEach(item => writeListItem(item, depth + 1));
+      return;
+    }
+    const keys = Object.keys(val);
+    if (!keys.length) {
+      lines.push(pad + keyPrefix + ':');
+      return;
+    }
+    lines.push(pad + keyPrefix + ':');
+    keys.forEach(k => writeKeyVal(encodeKey(k, delim), val[k], depth + 1));
+  }
+
+  function writeListItem(item, depth) {
+    const pad = unit.repeat(depth);
+    if (isPrimitive(item)) {
+      lines.push(pad + '- ' + encodePrimitive(item, delim));
+      return;
+    }
+    if (Array.isArray(item)) {
+      const dTag = delimTag(delim);
+      if (item.every(isPrimitive)) {
+        lines.push(pad + '- [' + item.length + dTag + ']: ' + item.map(v => encodePrimitive(v, delim)).join(delim));
+      } else {
+        lines.push(pad + '- [' + item.length + dTag + ']:');
+        item.forEach(sub => writeListItem(sub, depth + 1));
+      }
+      return;
+    }
+    const keys = Object.keys(item);
+    if (!keys.length) {
+      lines.push(pad + '-');
+      return;
+    }
+    const firstKey = keys[0];
+    const firstVal = item[firstKey];
+    if (isPrimitive(firstVal)) {
+      lines.push(pad + '- ' + encodeKey(firstKey, delim) + ': ' + encodePrimitive(firstVal, delim));
+      for (let i = 1; i < keys.length; i++) {
+        writeKeyVal(encodeKey(keys[i], delim), item[keys[i]], depth + 1);
+      }
+    } else {
+      lines.push(pad + '-');
+      keys.forEach(k => writeKeyVal(encodeKey(k, delim), item[k], depth + 1));
+    }
+  }
+
+  if (isPrimitive(data)) {
+    return encodePrimitive(data, delim);
+  }
+  if (Array.isArray(data)) {
+    const dTag = delimTag(delim);
+    const cols = isUniformFlatObjectArray(data);
+    if (cols) {
+      lines.push('[' + data.length + dTag + ']{' + cols.join(delim) + '}:');
+      data.forEach(row => {
+        lines.push(unit + cols.map(c => encodePrimitive(row[c], delim)).join(delim));
+      });
+    } else if (data.every(isPrimitive)) {
+      lines.push('[' + data.length + dTag + ']: ' + data.map(v => encodePrimitive(v, delim)).join(delim));
+    } else {
+      lines.push('[' + data.length + dTag + ']:');
+      data.forEach(item => writeListItem(item, 1));
+    }
+    return lines.join('\n');
+  }
+
+  Object.keys(data).forEach(k => writeKeyVal(encodeKey(k, delim), data[k], 0));
+  return lines.join('\n');
+}
+
+function splitRow(line, delim) {
+  const out = [];
+  let cur = '';
+  let inQuotes = false;
+  let escaped = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (escaped) {
+      cur += '\\' + ch;
+      escaped = false;
+      continue;
+    }
+    if (ch === '\\' && inQuotes) {
+      escaped = true;
+      continue;
+    }
+    if (ch === '"') {
+      inQuotes = !inQuotes;
+      cur += ch;
+      continue;
+    }
+    if (ch === delim && !inQuotes) {
+      out.push(cur.trim());
+      cur = '';
+      continue;
+    }
+    cur += ch;
+  }
+  out.push(cur.trim());
+  return out;
+}
+
+function parseScalar(raw) {
+  const s = raw.trim();
+  if (s === '') return '';
+  if (s.startsWith('"') && s.endsWith('"')) {
+    return JSON.parse(s);
+  }
+  if (s === 'true') return true;
+  if (s === 'false') return false;
+  if (s === 'null') return null;
+  if (/^-?\d+(\.\d+)?([eE][+-]?\d+)?$/.test(s)) return Number(s);
+  return s;
+}
+
+function findUnquotedColon(str) {
+  let inQ = false;
+  let esc = false;
+  for (let i = 0; i < str.length; i++) {
+    const c = str[i];
+    if (esc) { esc = false; continue; }
+    if (c === '\\' && inQ) { esc = true; continue; }
+    if (c === '"') { inQ = !inQ; continue; }
+    if (c === ':' && !inQ) return i;
+  }
+  return -1;
+}
+
+function parseHeaderToken(lhs) {
+  const tabMatch = lhs.match(/^(.*?)\[(\d+)([\t|])?\](?:\{(.+)\})?$/);
+  if (!tabMatch) return null;
+  const rawKey = tabMatch[1].trim();
+  const key = rawKey.startsWith('"') ? JSON.parse(rawKey) : rawKey;
+  const count = parseInt(tabMatch[2], 10);
+  const dHint = tabMatch[3] || ',';
+  const fieldsRaw = tabMatch[4];
+  const fields = fieldsRaw ? splitRow(fieldsRaw, dHint) : null;
+  return { key, count, delim: dHint, fields };
+}
+
+function decodeTOON(text) {
+  const rawLines = text.replace(/\r\n/g, '\n').split('\n');
+  const lines = [];
+  rawLines.forEach((raw, idx) => {
+    if (!raw.trim()) return;
+    const indent = raw.match(/^ */)[0].length;
+    lines.push({ indent, content: raw.trim(), lineNo: idx + 1 });
+  });
+
+  if (!lines.length) return {};
+
+  let cursor = 0;
+
+  function parseBlock(minIndent) {
+    const first = lines[cursor];
+    if (!first) return {};
+
+    // Root array header without key
+    const rootHdr = first.content.match(/^\[(\d+)([\t|])?\](?:\{(.+)\})?:\s*(.*)$/);
+    if (rootHdr) {
+      const count = parseInt(rootHdr[1], 10);
+      const delim = rootHdr[2] || ',';
+      const fields = rootHdr[3] ? splitRow(rootHdr[3], delim) : null;
+      const inlineRest = rootHdr[4];
+      const hdrIndent = first.indent;
+      cursor++;
+      return readArrayBody(count, delim, fields, inlineRest, hdrIndent);
+    }
+
+    if (first.content.startsWith('-')) {
+      return readListItems(first.indent);
+    }
+
+    const obj = {};
+    while (cursor < lines.length && lines[cursor].indent >= minIndent) {
+      const ln = lines[cursor];
+      if (ln.indent > minIndent) break;
+      if (ln.content.startsWith('-')) break;
+      const colonIdx = findUnquotedColon(ln.content);
+      if (colonIdx === -1) {
+        throw new Error('Syntax error at line ' + ln.lineNo + ': expected "key: value"');
+      }
+      const lhs = ln.content.slice(0, colonIdx).trim();
+      const rhs = ln.content.slice(colonIdx + 1).trim();
+      const arrInfo = parseHeaderToken(lhs);
+      const myIndent = ln.indent;
+      cursor++;
+
+      if (arrInfo) {
+        obj[arrInfo.key] = readArrayBody(arrInfo.count, arrInfo.delim, arrInfo.fields, rhs, myIndent);
+      } else {
+        const keyName = lhs.startsWith('"') ? JSON.parse(lhs) : lhs;
+        if (rhs !== '') {
+          obj[keyName] = parseScalar(rhs);
+        } else if (cursor < lines.length && lines[cursor].indent > myIndent) {
+          obj[keyName] = parseBlock(lines[cursor].indent);
+        } else {
+          obj[keyName] = {};
+        }
+      }
+    }
+    return obj;
+  }
+
+  function readArrayBody(count, delim, fields, inlineRest, parentIndent) {
+    if (fields) {
+      const rows = [];
+      while (cursor < lines.length && lines[cursor].indent > parentIndent) {
+        const vals = splitRow(lines[cursor].content, delim);
+        const rowObj = {};
+        fields.forEach((f, idx) => {
+          rowObj[f] = idx < vals.length ? parseScalar(vals[idx]) : null;
+        });
+        rows.push(rowObj);
+        cursor++;
+      }
+      return rows;
+    }
+    if (inlineRest) {
+      return splitRow(inlineRest, delim).map(parseScalar);
+    }
+    if (cursor < lines.length && lines[cursor].indent > parentIndent && lines[cursor].content.startsWith('-')) {
+      return readListItems(lines[cursor].indent);
+    }
+    return [];
+  }
+
+  function readListItems(listIndent) {
+    const arr = [];
+    while (cursor < lines.length && lines[cursor].indent === listIndent && lines[cursor].content.startsWith('-')) {
+      const afterDash = lines[cursor].content.slice(1).trim();
+      cursor++;
+      if (!afterDash) {
+        if (cursor < lines.length && lines[cursor].indent > listIndent) {
+          arr.push(parseBlock(lines[cursor].indent));
+        } else {
+          arr.push({});
+        }
+        continue;
+      }
+      const colonIdx = findUnquotedColon(afterDash);
+      if (colonIdx !== -1 && !afterDash.startsWith('[')) {
+        const obj = {};
+        const lhs = afterDash.slice(0, colonIdx).trim();
+        const rhs = afterDash.slice(colonIdx + 1).trim();
+        const keyName = lhs.startsWith('"') ? JSON.parse(lhs) : lhs;
+        obj[keyName] = rhs !== '' ? parseScalar(rhs) : {};
+        if (cursor < lines.length && lines[cursor].indent > listIndent) {
+          Object.assign(obj, parseBlock(lines[cursor].indent));
+        }
+        arr.push(obj);
+      } else {
+        arr.push(parseScalar(afterDash));
+      }
+    }
+    return arr;
+  }
+
+  return parseBlock(lines[0].indent);
+}
+
+function estimateTokens(str, isJson) {
+  if (!str) return 0;
+  const ratio = isJson ? 3.55 : 4.2;
+  return Math.max(1, Math.ceil(str.length / ratio));
+}
+
+function runConvert() {
+  const raw = $('inputBox').value.trim();
+  const delim = $('delimSelect').value;
+  const indent = parseInt($('indentSelect').value, 10) || 2;
+  $('errBar').classList.remove('show');
+  $('errBar').textContent = '';
+
+  if (!raw) {
+    $('outputBox').value = '';
+    updateStats('', '');
+    return;
+  }
+
+  try {
+    if (direction === 'json2toon') {
+      const parsed = JSON.parse(raw);
+      const toon = encodeTOON(parsed, delim, indent);
+      $('outputBox').value = toon;
+      const prettyJson = JSON.stringify(parsed, null, 2);
+      updateStats(prettyJson, toon);
+    } else {
+      const decoded = decodeTOON(raw);
+      const jsonOut = JSON.stringify(decoded, null, indent);
+      $('outputBox').value = jsonOut;
+      updateStats(jsonOut, raw);
+    }
+  } catch (err) {
+    $('errBar').textContent = err.message || 'Invalid input syntax.';
+    $('errBar').classList.add('show');
+  }
+}
+
+function updateStats(jsonText, toonText) {
+  const jsonTok = estimateTokens(jsonText, true);
+  const toonTok = estimateTokens(toonText, false);
+  const rawIn = $('inputBox').value;
+  const rawOut = $('outputBox').value;
+  const inTok = estimateTokens(rawIn, direction === 'json2toon');
+  const outTok = estimateTokens(rawOut, direction === 'toon2json');
+
+  $('inMeta').textContent = rawIn.length.toLocaleString('en-US') + ' chars · ~' + inTok.toLocaleString('en-US') + ' tokens';
+  $('outMeta').textContent = rawOut.length.toLocaleString('en-US') + ' chars · ~' + outTok.toLocaleString('en-US') + ' tokens';
+
+  const savedTok = Math.max(0, jsonTok - toonTok);
+  const pct = jsonTok > 0 ? Math.round((savedTok / jsonTok) * 100) : 0;
+  const savedUSD = (savedTok / 1000000) * 2.50 * 1000000;
+
+  $('statJsonTok').textContent = '~' + jsonTok.toLocaleString('en-US') + ' tok';
+  $('statJsonChars').textContent = jsonText.length.toLocaleString('en-US') + ' chars';
+  $('statToonTok').textContent = '~' + toonTok.toLocaleString('en-US') + ' tok';
+  $('statToonChars').textContent = toonText.length.toLocaleString('en-US') + ' chars';
+  $('statPct').textContent = pct + '%';
+  $('statDelta').textContent = savedTok.toLocaleString('en-US') + ' tokens saved per call';
+  $('statMoney').textContent = '$' + savedUSD.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function setDirection(dir) {
+  direction = dir;
+  document.querySelectorAll('.modes button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.dir === dir)));
+  if (dir === 'json2toon') {
+    $('inLabel').textContent = 'Input JSON';
+    $('outLabel').textContent = 'Output TOON';
+    $('downloadBtn').textContent = 'Download .toon';
+    $('formatBtn').style.display = 'inline-flex';
+  } else {
+    $('inLabel').textContent = 'Input TOON';
+    $('outLabel').textContent = 'Output JSON';
+    $('downloadBtn').textContent = 'Download .json';
+    $('formatBtn').style.display = 'none';
+  }
+  runConvert();
+}
+
+document.querySelectorAll('.modes button').forEach(btn => {
+  btn.addEventListener('click', () => setDirection(btn.dataset.dir));
+});
+
+document.querySelectorAll('.presets button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const obj = PRESETS[btn.dataset.preset];
+    if (!obj) return;
+    if (direction === 'json2toon') {
+      $('inputBox').value = JSON.stringify(obj, null, 2);
+    } else {
+      $('inputBox').value = encodeTOON(obj, $('delimSelect').value, parseInt($('indentSelect').value, 10) || 2);
+    }
+    runConvert();
+  });
+});
+
+['inputBox', 'delimSelect', 'indentSelect'].forEach(id => {
+  $(id).addEventListener('input', runConvert);
+});
+
+$('formatBtn').addEventListener('click', () => {
+  if (direction !== 'json2toon') return;
+  try {
+    const obj = JSON.parse($('inputBox').value);
+    $('inputBox').value = JSON.stringify(obj, null, 2);
+    runConvert();
+  } catch (err) {
+    $('errBar').textContent = err.message;
+    $('errBar').classList.add('show');
+  }
+});
+
+$('swapBtn').addEventListener('click', () => {
+  const out = $('outputBox').value;
+  if (!out.trim()) return;
+  const nextDir = direction === 'json2toon' ? 'toon2json' : 'json2toon';
+  $('inputBox').value = out;
+  setDirection(nextDir);
+});
+
+$('copyBtn').addEventListener('click', async () => {
+  const txt = $('outputBox').value;
+  if (!txt) return;
+  await navigator.clipboard.writeText(txt);
+  const orig = $('copyBtn').textContent;
+  $('copyBtn').textContent = 'Copied!';
+  setTimeout(() => { $('copyBtn').textContent = orig; }, 1600);
+});
+
+$('downloadBtn').addEventListener('click', () => {
+  const txt = $('outputBox').value;
+  if (!txt) return;
+  const ext = direction === 'json2toon' ? 'toon' : 'json';
+  const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'payload.' + ext;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 3000);
+});
+
+$('inputBox').value = JSON.stringify(PRESETS.users, null, 2);
+runConvert();
+</script>
+</body>
+</html>
