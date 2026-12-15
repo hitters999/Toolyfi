@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gerador de Código de Barras EAN-13 e Etiqueta PDF | Toolyfi</title>
+<meta name="description" content="Gere código de barras EAN-13 (com dígito verificador) e Code-128 grátis em PNG ou folha PDF Pimaco e térmica 50x30 mm para Mercado Livre Full e Shopee.">
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://toolyfi.com/pt-br/gerador-codigo-barras-ean13/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Toolyfi" />
+<meta property="og:title" content="Gerador de Código de Barras EAN-13 e Etiqueta PDF | Toolyfi" />
+<meta property="og:description" content="Crie códigos de barras EAN-13 e Code-128 vetoriais em PNG ou folha PDF Pimaco A4 e bobina térmica 50x30 mm direto no navegador." />
+<meta property="og:url" content="https://toolyfi.com/pt-br/gerador-codigo-barras-ean13/" />
+<meta property="og:image" content="https://toolyfi.com/logo1.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Gerador de Código de Barras EAN-13 e Etiqueta PDF | Toolyfi" />
+<meta name="twitter:description" content="Gere EAN-13 e Code-128 com título, SKU e preço em etiqueta PDF Pimaco A4 ou térmica para Mercado Livre Full." />
+<meta name="twitter:image" content="https://toolyfi.com/logo1.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Gerador de Código de Barras EAN-13 e Etiquetas Pimaco/Térmica PDF",
+      "url": "https://toolyfi.com/pt-br/gerador-codigo-barras-ean13/",
+      "description": "Gerador gratuito de códigos de barras EAN-13 (com cálculo automático do dígito verificador) e Code-128 com exportação em PNG e PDF vetorial para folhas Pimaco A4 ou impressoras térmicas.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "pt-BR",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+      "publisher": { "@type": "Organization", "name": "Toolyfi", "url": "https://toolyfi.com/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Toolyfi", "item": "https://toolyfi.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Calculadoras Marketplace", "item": "https://toolyfi.com/Calculadora-taxas-marketplace.html" },
+        { "@type": "ListItem", "position": 3, "name": "Gerador EAN-13 e Etiquetas", "item": "https://toolyfi.com/pt-br/gerador-codigo-barras-ean13/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Como calcular o 13º dígito verificador do código EAN-13?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Digite os 12 primeiros números no campo acima que a ferramenta calcula automaticamente o 13º dígito verificador seguindo o algoritmo oficial módulo 10 da GS1." }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual a diferença entre EAN-13 e Code-128 no Mercado Livre Full e Shopee?",
+          "acceptedAnswer": { "@type": "Answer", "text": "O EAN-13 aceita exclusivamente 13 dígitos numéricos (GTIN padrão de produto). Já o Code-128 aceita letras, números e traços, sendo ideal para etiquetas internas de SKU, estoque e códigos MLB de envio." }
+        },
+        {
+          "@type": "Question",
+          "name": "Os códigos gerados aqui funcionam com leitor de código de barras?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Sim. As barras seguem exatamente a codificação oficial GS1 EAN-13 e Code-128B e são desenhadas em vetor puro dentro do PDF para leitura imediata em leitores ópticos e coletores de galpão." }
+        },
+        {
+          "@type": "Question",
+          "name": "Gerar a imagem do código de barras aqui substitui o registro na GS1?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Não. A ferramenta cria o código gráfico legível a partir da numeração informada e calcula o dígito verificador para estoque, kits internos e impressão de etiquetas. Para registro comercial oficial de marca em varejistas, o prefixo GTIN deve ser licenciado na GS1 Brasil." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<style>
+:root{
+  --bg:#faf6f1;--ink:#16213a;--mut:#5b6478;--coral:#ff6347;--navy:#16213a;
+  --sage:#e1e9e1;--card:#fff;--line:#e7dfd4;--field:#faf6f1;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0e1426;--ink:#f1ece4;--mut:#a3abbd;--card:#18213a;--sage:#1b2a33;--line:#2a3350;--field:#0e1426}
+}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+.serif{font-family:"DM Serif Display",Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em}
+em{font-style:italic;color:var(--coral)}
+code{font-family:"JetBrains Mono",ui-monospace,monospace}
+header{border-bottom:1px solid var(--line)}
+header .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-size:27px}
+.brand img{height:38px;width:auto;display:block}
+nav{display:flex;align-items:center;gap:4px;overflow-x:auto}
+nav a{font-size:13px;font-weight:500;text-decoration:none;color:var(--ink);padding:8px 10px;white-space:nowrap}
+nav a.cta{background:var(--coral);color:#fff;font-weight:700}
+.hero{padding:32px 0 30px}
+.crumb{font-size:12px;color:var(--mut);margin-bottom:16px}
+.hero h1{font-size:clamp(32px,6.3vw,54px);line-height:1.05;max-width:17em;margin:0 0 16px}
+.hero p{max-width:46em;color:var(--mut);margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--card);padding:5px 11px}
+.note{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0;color:var(--mut);font-size:13px;background:var(--card)}
+.note b{color:var(--ink)}
+.tool-band{background:var(--navy);color:#f4efe8;padding:42px 0 54px}
+.tool-band h2{font-size:clamp(26px,5vw,40px);line-height:1.08;margin:0 0 8px}
+.tool-band>.wrap>p{color:#b9c0d1;max-width:46em;margin:0 0 22px}
+.workspace{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:920px){.workspace{grid-template-columns:1.05fr .95fr;align-items:start}}
+.card{background:var(--card);color:var(--ink);padding:22px;box-shadow:10px 10px 0 var(--coral)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--field);padding:4px;margin-bottom:18px}
+.modes button{font:700 13px "Plus Jakarta Sans",sans-serif;border:0;background:transparent;color:var(--mut);padding:10px;cursor:pointer}
+.modes button[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.grid2{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:560px){.grid2{grid-template-columns:1fr 1fr}}
+label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin:10px 0 4px}
+input[type=text],input[type=number],select{width:100%;font:500 14.5px "Plus Jakarta Sans",sans-serif;padding:10px 12px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:0;height:42px}
+input.mono{font-family:"JetBrains Mono",monospace;letter-spacing:.04em}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.code-bar{display:flex;gap:8px;align-items:center}
+.code-bar input{flex:1}
+.btn-sm{font:700 12px "Plus Jakarta Sans",sans-serif;padding:0 12px;height:42px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+.hint-line{font-size:12.5px;margin-top:6px;min-height:20px;color:var(--mut);font-variant-numeric:tabular-nums}
+.hint-line.ok{color:#0f6b47;font-weight:600}
+.hint-line.warn{color:#b45309;font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{font:700 13.5px "Plus Jakarta Sans",sans-serif;padding:11px 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--coral);border-color:var(--coral);color:#fff}
+.preview-panel{background:var(--sage);color:var(--ink);padding:20px;position:relative}
+.preview-panel:after{content:"";position:absolute;top:0;right:0;border-style:solid;border-width:0 44px 44px 0;border-color:transparent var(--coral) transparent transparent}
+.preview-panel h3{margin:0 0 12px;font-size:16px}
+.label-stage{background:#fff;border:1px solid #cbd5e1;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.label-stage canvas{max-width:100%;height:auto;display:block}
+.sheet-info{margin-top:12px;font-size:12.5px;color:var(--mut);line-height:1.5}
+.info{padding:46px 0}
+.info h2{font-size:clamp(25px,4.5vw,38px);margin:0 0 14px}
+.info h3{font-size:20px;margin:26px 0 8px}
+.info p,.info li{color:var(--mut);max-width:50em}
+.info ul{padding-left:20px}
+.spec-table{width:100%;border-collapse:collapse;margin:16px 0;background:var(--card);border:1px solid var(--line);font-size:14px}
+.spec-table th,.spec-table td{padding:11px 13px;border-bottom:1px solid var(--line);text-align:left;font-variant-numeric:tabular-nums}
+.spec-table th{background:var(--field);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.related-links{display:grid;grid-template-columns:1fr;gap:12px;margin-top:18px}
+@media(min-width:680px){.related-links{grid-template-columns:repeat(3,1fr)}}
+.related-card{display:block;padding:16px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink)}
+.related-card:hover{border-color:var(--coral)}
+.related-card strong{display:block;font-size:15px;margin-bottom:4px}
+.related-card span{font-size:13px;color:var(--mut)}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0}
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.footer-nav{display:flex;flex-wrap:wrap;gap:14px}
+.footer-nav a{color:var(--ink);text-decoration:none}
+.footer-nav a:hover{text-decoration:underline}
+@media(max-width:640px){nav a.hide-sm{display:none}}
+</style>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y3ETYH2QF0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-Y3ETYH2QF0");
+    </script>
+    <!-- Google AdSense -->
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7111939247154689"
+      crossorigin="anonymous"
+    ></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="https://toolyfi.com/" aria-label="Toolyfi">
+      <img src="../../logo.png" alt="Toolyfi">
+      <span class="serif">Tooly<em>fi</em></span>
+    </a>
+    <nav>
+      <a href="#gerador">Código de Barras</a>
+      <a class="hide-sm" href="../cortador-etiqueta-envio/">Cortador Etiqueta</a>
+      <a class="hide-sm" href="../gerador-declaracao-conteudo/">Declaração Correios</a>
+      <a class="hide-sm" href="../calculadora-mercado-livre/">Mercado Livre</a>
+      <a class="cta" href="#faq">Dúvidas</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="crumb">Início / Ferramentas E-commerce / Código de Barras EAN-13 &amp; Etiquetas PDF</div>
+      <h1 class="serif">Gerador de <em>Código de Barras EAN-13</em> &amp; Etiqueta Pimaco e Térmica PDF</h1>
+      <p>Crie códigos de barras <strong>EAN-13</strong> (com dígito verificador automático) ou <strong>Code-128</strong> para SKU de estoque e Mercado Livre Full. Baixe em PNG de alta resolução ou gere folhas vetoriais em <strong>PDF Pimaco A4</strong> e bobina térmica <strong>50×30 mm</strong>.</p>
+      <div class="chips">
+        <span>EAN-13 (Dígito Verificador Auto)</span>
+        <span>Code-128 (SKU Alfanumérico)</span>
+        <span>Folha Pimaco A4 (30 ou 14/folha)</span>
+        <span>Térmica 50×30 mm &amp; 100×50 mm</span>
+        <span>PDF Vetorial · Zero Upload</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="note">
+    <div class="wrap">
+      <b>Leitura garantida:</b> o PDF gerado desenha cada barra em vetor matemático puro (sem serrilhado), garantindo leitura imediata em leitores ópticos de loja e centros de distribuição Full.
+    </div>
+  </div>
+
+  <section class="tool-band" id="gerador">
+    <div class="wrap">
+      <h2 class="serif">Gere seu <em>código de barras</em> e etiqueta em PDF</h2>
+      <p>Escolha EAN-13 ou Code-128, personalize título e SKU opcional e baixe em PNG ou PDF pronto para impressão.</p>
+
+      <div class="workspace">
+        <div class="card">
+          <div class="modes" role="tablist" aria-label="Padrão do código de barras">
+            <button type="button" role="tab" data-sym="ean13" aria-selected="true">EAN-13 (13 Dígitos · GTIN)</button>
+            <button type="button" role="tab" data-sym="code128" aria-selected="false">Code-128 (SKU / Texto)</button>
+          </div>
+
+          <label for="codeInput" id="codeLabel">Número do código EAN-13 (12 ou 13 dígitos)</label>
+          <div class="code-bar">
+            <input id="codeInput" class="mono" type="text" value="789890123456" maxlength="40">
+            <button type="button" class="btn-sm" id="randBtn">Gerar 789</button>
+          </div>
+          <div class="hint-line" id="codeHint"></div>
+
+          <div class="grid2">
+            <div>
+              <label for="prodTitle">Nome do produto na etiqueta (opcional)</label>
+              <input id="prodTitle" type="text" value="Camiseta Algodão Preta - Tam M" maxlength="42">
+            </div>
+            <div>
+              <label for="prodSub">SKU / Preço opcional na etiqueta</label>
+              <input id="prodSub" type="text" value="SKU: CAM-PT-M · R$ 69,90" maxlength="36">
+            </div>
+            <div>
+              <label for="layoutSelect">Formato de folha para PDF</label>
+              <select id="layoutSelect">
+                <option value="pimaco30">Pimaco A4 · 30 etiquetas/folha (66,7 × 25,4 mm)</option>
+                <option value="pimaco14">Pimaco A4 · 14 etiquetas/folha (99 × 38,1 mm)</option>
+                <option value="thermal5030">Térmica Rolo · 50 × 30 mm (Elgin / Zebra)</option>
+                <option value="thermal10050">Térmica Caixa · 100 × 50 mm (ML Full)</option>
+              </select>
+            </div>
+            <div>
+              <label for="qtyInput">Quantidade de etiquetas no PDF</label>
+              <input id="qtyInput" type="number" min="1" max="120" value="30">
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn primary" id="pdfBtn">Baixar PDF de Etiquetas</button>
+            <button type="button" class="btn" id="pngBtn">Baixar Imagem PNG</button>
+          </div>
+        </div>
+
+        <div class="preview-panel">
+          <h3>Pré-visualização da etiqueta</h3>
+          <div class="label-stage">
+            <canvas id="barcodeCanvas" width="640" height="320"></canvas>
+          </div>
+          <div class="sheet-info" id="sheetInfo"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="info">
+    <div class="wrap">
+      <h2 class="serif">Formatos de <em>etiqueta e código de barras</em> mais usados</h2>
+      <p>Ao preparar produtos para estoque próprio, kits ou centros de distribuição como o Mercado Livre Full, escolher o formato certo de etiqueta e folha evita falhas de leitura:</p>
+
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>Layout / Padrão</th>
+            <th>Dimensão da Etiqueta</th>
+            <th>Indicação de Uso</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Pimaco A4 (3×10)</strong></td>
+            <td>66,7 × 25,4 mm (30/folha)</td>
+            <td>Embalagens individuais, cosméticos, acessórios e peças dobradas</td>
+          </tr>
+          <tr>
+            <td><strong>Pimaco A4 (2×7)</strong></td>
+            <td>99,0 × 38,1 mm (14/folha)</td>
+            <td>Caixas médias, kits de produtos e identificação de SKU com preço</td>
+          </tr>
+          <tr>
+            <td><strong>Térmica 50 × 30 mm</strong></td>
+            <td>50 × 30 mm (bobina contínua)</td>
+            <td>Impressoras térmicas Zebra, Elgin L42 Pro e Argox para estoque</td>
+          </tr>
+          <tr>
+            <td><strong>Térmica 100 × 50 mm</strong></td>
+            <td>100 × 50 mm (caixa)</td>
+            <td>Identificação externa de caixas master e envio ao Full</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="serif">Dica de impressão para leitores ópticos</h3>
+      <p>Na hora de imprimir o arquivo PDF na folha adesiva Pimaco ou na bobina térmica, mantenha a escala da impressora em <strong>100% (Tamanho real)</strong> e desmarque opções como "Ajustar à página" para que o espaçamento das etiquetas bata exatamente com o recorte do adesivo.</p>
+
+      <h3 class="serif">Ferramentas relacionadas para seu operacional</h3>
+      <div class="related-links">
+        <a class="related-card" href="../cortador-etiqueta-envio/">
+          <strong>Cortador de Etiqueta 10×15</strong>
+          <span>Converta etiquetas de envio A4 da Shopee e ML para térmica 10×15 cm.</span>
+        </a>
+        <a class="related-card" href="../gerador-declaracao-conteudo/">
+          <strong>Declaração de Conteúdo PDF</strong>
+          <span>Preencha e imprima Declaração de Conteúdo dos Correios em A4 ou 10×15.</span>
+        </a>
+        <a class="related-card" href="../calculadora-mercado-livre/">
+          <strong>Calculadora Mercado Livre</strong>
+          <span>Simule tarifas Clássico vs Premium, frete e margem líquida por unidade.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="info" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="serif">Perguntas <em>frequentes</em></h2>
+      <details>
+        <summary>Se eu digitar só 12 números no EAN-13, a ferramenta completa o 13º?</summary>
+        <p>Sim. O sistema calcula automaticamente o dígito verificador correto (módulo 10) e gera o código EAN-13 completo de 13 dígitos.</p>
+      </details>
+      <details>
+        <summary>Posso colocar letras e hífen no Code-128?</summary>
+        <p>Sim. O padrão Code-128B suporta letras maiúsculas, minúsculas, números, traços e símbolos ASCII comuns, perfeito para SKUs como <code>KIT-VERAO-01</code>.</p>
+      </details>
+      <details>
+        <summary>Qual a diferença entre código gerado aqui e código oficial GS1?</summary>
+        <p>Aqui você gera a imagem e o PDF vetorial com dígito verificador válido para etiquetas de estoque, kits internos e identificação logística. Para venda de marca própria exigindo GTIN oficial registrado em rede varejista ou catálogo global, o prefixo deve ser licenciado junto à GS1 Brasil.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Toolyfi · Códigos de barras gerados localmente no navegador.</span>
+    <div class="footer-nav">
+      <a href="/">Início</a>
+      <a href="../cortador-etiqueta-envio/">Cortador Etiqueta</a>
+      <a href="../gerador-declaracao-conteudo/">Declaração Correios</a>
+      <a href="../gerador-tabela-medidas/">Tabela de Medidas</a>
+      <a href="../foto-mercado-livre-1200x1200/">Foto 1200×1200</a>
+      <a href="../calculadora-mercado-livre/">Mercado Livre</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+let symbology = 'ean13';
+
+const L_CODES = ['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'];
+const G_CODES = ['0100111','0110011','0011011','0100001','0011101','0111001','0000101','0010001','0001001','0010111'];
+const R_CODES = ['1110010','1100110','1101100','1000010','1011100','1001110','1010000','1000100','1001000','1110100'];
+const PARITY = ['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG','LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL'];
+
+// Standard Code 128 patterns (values 0..106)
+const C128_PATTERNS = [
+  '11011001100','11001101100','11001100110','10010011000','10010001100','10001001100','10011001000','10011000100','10001100100','11001001000',
+  '11001000100','11000100100','10110011100','10011011100','10011001110','10111001100','10011101100','10011100110','11001110010','11001011100',
+  '11001001110','11011100100','11001110100','11101101110','11101001100','11100101100','11100100110','11101100100','11100110100','11100110010',
+  '11011011000','11011000110','11000110110','10100011000','10001011000','10001000110','10110001000','10001101000','10001100010','11010001000',
+  '11000101000','11000100010','10110111000','10110001110','10001101110','10111011000','10111000110','10001110110','11101110110','11010001110',
+  '11000101110','11011101000','11011100010','11011101110','11101011000','11101000110','11100010110','11101101000','11101100010','11100011010',
+  '11101111010','11001000010','11110001010','10100110000','10100001100','10010110000','10010000110','10000101100','10000100110','10110010000',
+  '10110000100','10011010000','10011000010','10000110100','10000110010','11000010010','11001010000','11110111010','11000010100','10001111010',
+  '10100111100','10010111100','10010011110','10111100100','10011110100','10011110010','11110100100','11110010100','11110010010','11011011110',
+  '11011110110','11110110110','10101111000','10100011110','10001011110','10111101000','10111100010','11110101000','11110100010','10111011110',
+  '10111101110','11101011110','11110101110','11010000100','11010010000','11010011100','1100011101011'
+];
+
+function calcEan13CheckDigit(d12) {
+  let sum = 0;
+  for (let i = 0; i < 12; i++) {
+    const n = parseInt(d12[i], 10);
+    sum += (i % 2 === 0) ? n : n * 3;
+  }
+  return (10 - (sum % 10)) % 10;
+}
+
+function buildEan13Bits(raw) {
+  const digits = raw.replace(/\D/g, '');
+  if (digits.length < 12) {
+    return { error: 'Digite pelo menos 12 números para gerar o EAN-13.' };
+  }
+  const base12 = digits.slice(0, 12);
+  const check = calcEan13CheckDigit(base12);
+  const full13 = base12 + String(check);
+  const userCheck = digits.length >= 13 ? parseInt(digits[12], 10) : null;
+  const note = userCheck !== null && userCheck !== check
+    ? 'Aviso: o 13º dígito informado era ' + userCheck + ', corrigido automaticamente para ' + check + ' (' + full13 + ').'
+    : 'EAN-13 válido: ' + full13 + ' (dígito verificador ' + check + ').';
+
+  const first = parseInt(full13[0], 10);
+  const pat = PARITY[first];
+  let bits = '101'; // Left guard
+  const guardMask = [1,1,1];
+
+  for (let i = 1; i <= 6; i++) {
+    const d = parseInt(full13[i], 10);
+    const seg = pat[i - 1] === 'L' ? L_CODES[d] : G_CODES[d];
+    bits += seg;
+    for (let k = 0; k < 7; k++) guardMask.push(0);
+  }
+  bits += '01010'; // Center guard
+  guardMask.push(1,1,1,1,1);
+  for (let i = 7; i <= 12; i++) {
+    const d = parseInt(full13[i], 10);
+    bits += R_CODES[d];
+    for (let k = 0; k < 7; k++) guardMask.push(0);
+  }
+  bits += '101'; // Right guard
+  guardMask.push(1,1,1);
+
+  return { bits, guardMask, text: full13, note, warn: userCheck !== null && userCheck !== check };
+}
+
+function buildCode128Bits(raw) {
+  const clean = String(raw || '').replace(/[^\x20-\x7E]/g, '');
+  if (!clean) return { error: 'Digite letras ou números ASCII para gerar o Code-128.' };
+  let sum = 104; // Start B
+  let bits = C128_PATTERNS[104];
+  for (let i = 0; i < clean.length; i++) {
+    const val = clean.charCodeAt(i) - 32;
+    sum += val * (i + 1);
+    bits += C128_PATTERNS[val];
+  }
+  const checkVal = sum % 103;
+  bits += C128_PATTERNS[checkVal];
+  bits += C128_PATTERNS[106]; // Stop
+  return { bits, guardMask: null, text: clean, note: 'Code-128B válido (' + clean.length + ' caracteres).', warn: false };
+}
+
+function getEncoded() {
+  const raw = $('codeInput').value.trim();
+  return symbology === 'ean13' ? buildEan13Bits(raw) : buildCode128Bits(raw);
+}
+
+function winAnsiSafe(str) {
+  return String(str || '')
+    .replace(/[–—]/g, '-')
+    .replace(/[“”]/g, '"')
+    .replace(/[‘’]/g, "'")
+    .replace(/×/g, 'x')
+    .replace(/[^\x20-\x7E\xA0-\xFF]/g, '');
+}
+
+function renderPreview() {
+  const enc = getEncoded();
+  const hint = $('codeHint');
+  const canvas = $('barcodeCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width;
+  const H = canvas.height;
+
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, H);
+
+  if (enc.error) {
+    hint.textContent = enc.error;
+    hint.className = 'hint-line warn';
+    ctx.fillStyle = '#64748b';
+    ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(enc.error, W / 2, H / 2);
+    updateSheetSummary();
+    return;
+  }
+
+  hint.textContent = enc.note;
+  hint.className = enc.warn ? 'hint-line warn' : 'hint-line ok';
+
+  const title = $('prodTitle').value.trim();
+  const sub = $('prodSub').value.trim();
+
+  let topY = 24;
+  if (title) {
+    ctx.fillStyle = '#111827';
+    ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(title, W / 2, topY + 14, W - 48);
+    topY += 34;
+  }
+  if (sub) {
+    ctx.fillStyle = '#475569';
+    ctx.font = '600 17px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(sub, W / 2, topY + 10, W - 48);
+    topY += 28;
+  }
+
+  const bits = enc.bits;
+  const quietUnits = 10;
+  const totalUnits = bits.length + quietUnits * 2;
+  const maxBarW = W - 64;
+  const unitW = Math.max(2, Math.floor(maxBarW / totalUnits));
+  const barcodeW = totalUnits * unitW;
+  const startX = Math.round((W - barcodeW) / 2) + quietUnits * unitW;
+  const barTop = topY + 14;
+  const barBaseH = H - barTop - 52;
+
+  ctx.fillStyle = '#000000';
+  for (let i = 0; i < bits.length; i++) {
+    if (bits[i] === '1') {
+      const isGuard = enc.guardMask && enc.guardMask[i] === 1;
+      const bh = isGuard ? barBaseH + 14 : barBaseH;
+      ctx.fillRect(startX + i * unitW, barTop, unitW, bh);
+    }
+  }
+
+  // Human readable digits
+  ctx.fillStyle = '#000000';
+  ctx.font = '600 24px "JetBrains Mono", monospace';
+  ctx.textAlign = 'center';
+  const labelY = barTop + barBaseH + 28;
+  if (symbology === 'ean13') {
+    const t = enc.text;
+    const formatted = t[0] + '   ' + t.slice(1, 7) + '   ' + t.slice(7, 13);
+    ctx.fillText(formatted, W / 2, labelY);
+  } else {
+    ctx.fillText(enc.text, W / 2, labelY, W - 48);
+  }
+
+  updateSheetSummary();
+}
+
+function updateSheetSummary() {
+  const lay = $('layoutSelect').value;
+  const qty = Math.max(1, parseInt($('qtyInput').value, 10) || 1);
+  if (lay === 'pimaco30') {
+    const pages = Math.ceil(qty / 30);
+    $('sheetInfo').textContent = 'PDF Folha Pimaco A4 (3×10 = 30 etiquetas/folha, 66,7×25,4 mm): ' + qty + ' etiqueta(s) em ' + pages + ' página(s). Imprima em escala 100%.';
+  } else if (lay === 'pimaco14') {
+    const pages = Math.ceil(qty / 14);
+    $('sheetInfo').textContent = 'PDF Folha Pimaco A4 (2×7 = 14 etiquetas/folha, 99×38,1 mm): ' + qty + ' etiqueta(s) em ' + pages + ' página(s). Imprima em escala 100%.';
+  } else if (lay === 'thermal5030') {
+    $('sheetInfo').textContent = 'PDF Bobina Térmica 50×30 mm (Elgin, Zebra, Argox): ' + qty + ' página(s) individuais de 50×30 mm.';
+  } else {
+    $('sheetInfo').textContent = 'PDF Bobina Térmica 100×50 mm (Caixas / ML Full): ' + qty + ' página(s) individuais de 100×50 mm.';
+  }
+}
+
+async function generatePdf() {
+  const enc = getEncoded();
+  if (enc.error || !window.PDFLib) return;
+
+  const doc = await PDFLib.PDFDocument.create();
+  const fontBold = await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+  const fontMono = await doc.embedFont(PDFLib.StandardFonts.CourierBold);
+  const black = PDFLib.rgb(0, 0, 0);
+  const dark = PDFLib.rgb(0.18, 0.22, 0.30);
+
+  const MM = 72 / 25.4;
+  const lay = $('layoutSelect').value;
+  const qty = Math.max(1, Math.min(120, parseInt($('qtyInput').value, 10) || 1));
+  const title = winAnsiSafe($('prodTitle').value.trim());
+  const sub = winAnsiSafe($('prodSub').value.trim());
+
+  function drawLabelVector(page, lx, ly, lw, lh) {
+    let curTop = ly + lh - 4;
+    if (title) {
+      const fSize = lw < 160 ? 6.5 : 8;
+      const t = title.slice(0, lw < 160 ? 28 : 40);
+      const tw = fontBold.widthOfTextAtSize(t, fSize);
+      page.drawText(t, { x: lx + (lw - tw) / 2, y: curTop - fSize, size: fSize, font: fontBold, color: black });
+      curTop -= fSize + 3;
+    }
+    if (sub) {
+      const fSize = lw < 160 ? 5.8 : 7;
+      const s = sub.slice(0, lw < 160 ? 28 : 40);
+      const sw = fontBold.widthOfTextAtSize(s, fSize);
+      page.drawText(s, { x: lx + (lw - sw) / 2, y: curTop - fSize, size: fSize, font: fontBold, color: dark });
+      curTop -= fSize + 3;
+    }
+
+    const digitsSize = lw < 160 ? 7.5 : 9;
+    const bottomPad = ly + 5;
+    const barBottom = bottomPad + digitsSize + 4;
+    const barTop = curTop - 3;
+    const barH = Math.max(18, barTop - barBottom);
+
+    const bits = enc.bits;
+    const padX = Math.max(8, lw * 0.09);
+    const availW = lw - padX * 2;
+    const unitW = availW / bits.length;
+    const bx0 = lx + padX;
+
+    for (let i = 0; i < bits.length; i++) {
+      if (bits[i] === '1') {
+        const isGuard = enc.guardMask && enc.guardMask[i] === 1;
+        const ext = isGuard ? 3 : 0;
+        page.drawRectangle({
+          x: bx0 + i * unitW,
+          y: barBottom - ext,
+          width: unitW,
+          height: barH + ext,
+          color: black
+        });
+      }
+    }
+
+    const labelStr = symbology === 'ean13'
+      ? enc.text[0] + ' ' + enc.text.slice(1, 7) + ' ' + enc.text.slice(7, 13)
+      : enc.text;
+    const lwText = fontMono.widthOfTextAtSize(labelStr, digitsSize);
+    page.drawText(labelStr, {
+      x: lx + (lw - lwText) / 2,
+      y: bottomPad,
+      size: digitsSize,
+      font: fontMono,
+      color: black
+    });
+  }
+
+  if (lay === 'thermal5030' || lay === 'thermal10050') {
+    const pw = (lay === 'thermal5030' ? 50 : 100) * MM;
+    const ph = (lay === 'thermal5030' ? 30 : 50) * MM;
+    for (let i = 0; i < qty; i++) {
+      const page = doc.addPage([pw, ph]);
+      drawLabelVector(page, 4, 4, pw - 8, ph - 8);
+    }
+  } else {
+    const A4W = 210 * MM;
+    const A4H = 297 * MM;
+    const cfg = lay === 'pimaco30'
+      ? { cols: 3, rows: 10, lw: 66.7 * MM, lh: 25.4 * MM, mx: 4.5 * MM, my: 13 * MM, gx: 0.5 * MM, gy: 0 }
+      : { cols: 2, rows: 7, lw: 99 * MM, lh: 38.1 * MM, mx: 5 * MM, my: 15 * MM, gx: 2 * MM, gy: 0 };
+    const perPage = cfg.cols * cfg.rows;
+
+    let page = null;
+    for (let i = 0; i < qty; i++) {
+      const idxOnPage = i % perPage;
+      if (idxOnPage === 0) page = doc.addPage([A4W, A4H]);
+      const r = Math.floor(idxOnPage / cfg.cols);
+      const c = idxOnPage % cfg.cols;
+      const lx = cfg.mx + c * (cfg.lw + cfg.gx);
+      const ly = A4H - cfg.my - (r + 1) * cfg.lh - r * cfg.gy;
+      drawLabelVector(page, lx, ly, cfg.lw, cfg.lh);
+    }
+  }
+
+  const bytes = await doc.save();
+  const blob = new Blob([bytes], { type: 'application/pdf' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'etiquetas-' + enc.text + '-' + lay + '.pdf';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+document.querySelectorAll('.modes button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.modes button').forEach(b => b.setAttribute('aria-selected', 'false'));
+    btn.setAttribute('aria-selected', 'true');
+    symbology = btn.dataset.sym;
+    if (symbology === 'ean13') {
+      $('codeLabel').textContent = 'Número do código EAN-13 (12 ou 13 dígitos)';
+      $('randBtn').textContent = 'Gerar 789';
+      if (!/^\d{12,13}$/.test($('codeInput').value.trim())) {
+        $('codeInput').value = '789890123456';
+      }
+    } else {
+      $('codeLabel').textContent = 'Código SKU / Texto para Code-128';
+      $('randBtn').textContent = 'SKU Modelo';
+      if (/^\d{12,13}$/.test($('codeInput').value.trim())) {
+        $('codeInput').value = 'ML-CAM-PRETA-M';
+      }
+    }
+    renderPreview();
+  });
+});
+
+$('randBtn').addEventListener('click', () => {
+  if (symbology === 'ean13') {
+    let base12 = '789';
+    for (let i = 0; i < 9; i++) base12 += Math.floor(Math.random() * 10);
+    $('codeInput').value = base12 + calcEan13CheckDigit(base12);
+  } else {
+    const n = Math.floor(1000 + Math.random() * 8999);
+    $('codeInput').value = 'SKU-LOJA-' + n;
+  }
+  renderPreview();
+});
+
+['codeInput', 'prodTitle', 'prodSub', 'layoutSelect', 'qtyInput'].forEach(id => {
+  $(id).addEventListener('input', renderPreview);
+});
+
+$('pdfBtn').addEventListener('click', generatePdf);
+
+$('pngBtn').addEventListener('click', () => {
+  const enc = getEncoded();
+  if (enc.error) return;
+  $('barcodeCanvas').toBlob(blob => {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'codigo-barras-' + enc.text + '.png';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+  }, 'image/png');
+});
+
+renderPreview();
+</script>
+</body>
+</html>

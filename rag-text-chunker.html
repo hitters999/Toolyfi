@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RAG Text Chunker &amp; Token Overlap Visualizer | Toolyfi</title>
+<meta name="description" content="Test RAG text chunking strategies locally in your browser. Visualize recursive, Markdown, sentence, and fixed-size token chunks with overlap and JSONL export.">
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://toolyfi.com/rag-text-chunker.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Toolyfi" />
+<meta property="og:title" content="RAG Text Chunker &amp; Token Overlap Visualizer | Toolyfi" />
+<meta property="og:description" content="Visualize LangChain-style recursive, Markdown, and fixed token chunking with overlap highlighting and JSON/JSONL export locally." />
+<meta property="og:url" content="https://toolyfi.com/rag-text-chunker.html" />
+<meta property="og:image" content="https://toolyfi.com/logo1.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="RAG Text Chunker &amp; Token Overlap Visualizer | Toolyfi" />
+<meta name="twitter:description" content="Preview RAG chunk sizes, token overlap regions, and embedding costs 100% locally in your browser." />
+<meta name="twitter:image" content="https://toolyfi.com/logo1.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "RAG Text Chunker & Token Overlap Visualizer",
+      "url": "https://toolyfi.com/rag-text-chunker.html",
+      "description": "Browser-based RAG document chunking simulator supporting recursive character splitting, Markdown heading splitting, sentence splitting, color-coded overlap visualization, and JSONL export.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@type": "Organization", "name": "Toolyfi", "url": "https://toolyfi.com/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Toolyfi", "item": "https://toolyfi.com/" },
+        { "@type": "ListItem", "position": 2, "name": "RAG Text Chunker", "item": "https://toolyfi.com/rag-text-chunker.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What chunk size and overlap are best for RAG?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Most production RAG pipelines use 250 to 512 tokens per chunk with 10% to 20% overlap (for example 400 tokens with 50 tokens overlap). Smaller chunks improve precision on fact QA, while larger chunks preserve broader context for summarization." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why choose Recursive or Markdown splitting over fixed-size chunking?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Fixed-size windows cut sentences and Markdown code blocks in half. Recursive and Markdown-aware splitters try natural boundaries first (headings, double newlines, line breaks, and sentence endings) before falling back to smaller separators." }
+        },
+        {
+          "@type": "Question",
+          "name": "How does overlap affect vector database and embedding costs?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Every token inside an overlap window is embedded twice across adjacent chunks. A 20% overlap adds roughly 20–25% more total tokens to embed and store in your vector database." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my document uploaded to any server?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. All text splitting, overlap highlighting, token estimation, and JSONL export execute 100% locally in your browser." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf6f1;--ink:#16213a;--mut:#5b6478;--coral:#ff6347;--navy:#16213a;
+  --sage:#e1e9e1;--card:#fff;--line:#e7dfd4;--field:#faf6f1;--code-bg:#0d1323;--code-ink:#f2ede4;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0e1426;--ink:#f1ece4;--mut:#a3abbd;--card:#18213a;--sage:#1b2a33;--line:#2a3350;--field:#0e1426}
+}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px}
+.serif{font-family:"DM Serif Display",Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em}
+em{font-style:italic;color:var(--coral)}
+code,pre,textarea.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace}
+header{border-bottom:1px solid var(--line)}
+header .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-size:27px}
+.brand img{height:38px;width:auto;display:block}
+nav{display:flex;align-items:center;gap:6px;overflow-x:auto}
+nav a{font-size:13px;font-weight:500;text-decoration:none;color:var(--ink);padding:8px 10px;white-space:nowrap}
+nav a.cta{background:var(--coral);color:#fff;font-weight:700}
+.hero{padding:32px 0 28px}
+.crumb{font-size:12px;color:var(--mut);margin-bottom:14px}
+.hero h1{font-size:clamp(32px,6.3vw,54px);line-height:1.05;max-width:17em;margin:0 0 14px}
+.hero p{max-width:48em;color:var(--mut);margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--card);padding:5px 11px}
+.tool-band{background:var(--navy);color:#f4efe8;padding:40px 0 54px}
+.tool-band h2{font-size:clamp(26px,5vw,40px);line-height:1.08;margin:0 0 8px}
+.tool-band>.wrap>p{color:#b9c0d1;max-width:48em;margin:0 0 20px}
+.card{background:var(--card);color:var(--ink);padding:20px;box-shadow:10px 10px 0 var(--coral)}
+.controls-grid{display:grid;grid-template-columns:1fr;gap:14px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+@media(min-width:760px){.controls-grid{grid-template-columns:1.2fr .9fr 1fr 1fr}}
+label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:5px}
+select,input[type=number]{width:100%;font:600 13.5px "Plus Jakarta Sans",sans-serif;padding:9px 10px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:0;height:40px}
+input[type=range]{width:100%;accent-color:var(--coral);margin-top:6px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0;align-items:center}
+.presets span{font-size:12px;font-weight:700;color:var(--mut);margin-right:4px}
+.presets button,.file-lbl{font:600 12px "Plus Jakarta Sans",sans-serif;border:1px solid var(--line);background:var(--field);color:var(--ink);padding:6px 10px;cursor:pointer;display:inline-flex;align-items:center}
+.presets button:hover,.file-lbl:hover{border-color:var(--coral)}
+.file-lbl input{display:none}
+.split-grid{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:920px){.split-grid{grid-template-columns:1fr 1fr}}
+.pane-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.pane-head strong{font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--mut)}
+.pane-head small{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+textarea.mono{width:100%;height:340px;padding:13px;font-size:13px;line-height:1.5;border:1px solid var(--line);background:var(--field);color:var(--ink);resize:vertical;border-radius:0}
+.viz-box{height:340px;overflow-y:auto;padding:13px;border:1px solid var(--line);background:#fff;color:#16213a;font:13px/1.65 "JetBrains Mono",monospace;white-space:pre-wrap;word-break:break-word}
+.c0{background:#dbeafe;border-bottom:2px solid #2563eb}
+.c1{background:#dcfce7;border-bottom:2px solid #16a34a}
+.c2{background:#fef3c7;border-bottom:2px solid #d97706}
+.c3{background:#f3e8ff;border-bottom:2px solid #9333ea}
+.cov{background:repeating-linear-gradient(-45deg,#fde68a,#fde68a 5px,#fca5a5 5px,#fca5a5 10px);font-weight:600;border-bottom:2px solid #dc2626}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11.5px;color:var(--mut);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.swatch{width:12px;height:12px;display:inline-block;border:1px solid rgba(0,0,0,.2)}
+textarea:focus-visible,select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{font:700 13px "Plus Jakarta Sans",sans-serif;padding:11px 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.primary{background:var(--coral);border-color:var(--coral);color:#fff}
+.stats-band{margin-top:22px;background:var(--sage);color:var(--ink);padding:18px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;font-variant-numeric:tabular-nums}
+@media(min-width:760px){.stats-band{grid-template-columns:repeat(4,1fr)}}
+.stat-cell small{display:block;font-size:11.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+.stat-cell strong{display:block;font-size:clamp(20px,3vw,28px);line-height:1.15;margin-top:3px;color:var(--ink)}
+.stat-cell span{font-size:12px;color:var(--mut)}
+.chunks-wrap{margin-top:20px;display:grid;grid-template-columns:1fr;gap:10px}
+.chunk-card{background:var(--card);color:var(--ink);border:1px solid var(--line);padding:12px 14px}
+.chunk-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.chunk-top strong{color:var(--ink);font-size:13px}
+.chunk-text{margin:0;font:12.5px/1.5 "JetBrains Mono",monospace;white-space:pre-wrap;word-break:break-word;background:var(--field);padding:10px;border:1px solid var(--line);max-height:170px;overflow-y:auto}
+.info{padding:46px 0}
+.info h2{font-size:clamp(25px,4.5vw,38px);margin:0 0 14px}
+.info h3{font-size:20px;margin:26px 0 8px}
+.info p,.info li{color:var(--mut);max-width:52em}
+.info ul{padding-left:20px}
+.related-links{display:grid;grid-template-columns:1fr;gap:12px;margin-top:18px}
+@media(min-width:680px){.related-links{grid-template-columns:repeat(3,1fr)}}
+.related-card{display:block;padding:16px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink)}
+.related-card:hover{border-color:var(--coral)}
+.related-card strong{display:block;font-size:15px;margin-bottom:4px}
+.related-card span{font-size:13px;color:var(--mut)}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0}
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.footer-nav{display:flex;flex-wrap:wrap;gap:14px}
+.footer-nav a{color:var(--ink);text-decoration:none}
+.footer-nav a:hover{text-decoration:underline}
+@media(max-width:640px){nav a.hide-sm{display:none}}
+</style>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y3ETYH2QF0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-Y3ETYH2QF0");
+    </script>
+    <!-- Google AdSense -->
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7111939247154689"
+      crossorigin="anonymous"
+    ></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="https://toolyfi.com/" aria-label="Toolyfi">
+      <img src="logo.png" alt="Toolyfi">
+      <span class="serif">Tooly<em>fi</em></span>
+    </a>
+    <nav>
+      <a href="#chunker">Chunker</a>
+      <a class="hide-sm" href="llm-api-cost-calculator.html">API Cost</a>
+      <a class="hide-sm" href="json-to-toon.html">JSON to TOON</a>
+      <a class="hide-sm" href="agents-md-generator.html">AGENTS.md</a>
+      <a class="cta" href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="crumb">Home / AI Developer Tools / RAG Text Chunker &amp; Overlap Visualizer</div>
+      <h1 class="serif"><em>RAG Text Chunker</em> &amp; Token Overlap Visualizer</h1>
+      <p>Inspect how your documents split into vector-database chunks before writing ingestion code. Compare <strong>Recursive Character</strong>, <strong>Markdown Heading</strong>, <strong>Sentence</strong>, and <strong>Fixed Window</strong> splitters with color-coded overlap bands, live token estimates, and JSONL export.</p>
+      <div class="chips">
+        <span>LangChain-Style Recursive</span>
+        <span>Markdown Heading Aware</span>
+        <span>Live Overlap Highlighting</span>
+        <span>JSON / JSONL Export</span>
+        <span>100% Client-Side</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool-band" id="chunker">
+    <div class="wrap">
+      <h2 class="serif">Tune <em>chunk size</em> and overlap visually</h2>
+      <p>Paste text or upload a local <code>.md</code> / <code>.txt</code> file to preview chunk boundaries and total embedding tokens.</p>
+
+      <div class="card">
+        <div class="controls-grid">
+          <div>
+            <label for="strategySelect">Splitting strategy</label>
+            <select id="strategySelect">
+              <option value="recursive">Recursive (Paragraph → Line → Sentence → Word)</option>
+              <option value="markdown">Markdown Aware (Headings # → ## → ### → Blocks)</option>
+              <option value="sentence">Sentence Boundary Preserving</option>
+              <option value="fixed">Fixed Sliding Window</option>
+            </select>
+          </div>
+          <div>
+            <label for="unitSelect">Size unit</label>
+            <select id="unitSelect">
+              <option value="tokens">Estimated Tokens (~4 chars/token)</option>
+              <option value="chars">Exact Characters</option>
+            </select>
+          </div>
+          <div>
+            <label for="chunkSizeNum">Chunk Size: <strong id="sizeUnitLabel">tokens</strong></label>
+            <input id="chunkSizeNum" type="number" min="40" max="4000" step="10" value="120">
+            <input id="chunkSizeRange" type="range" min="40" max="1000" step="10" value="120">
+          </div>
+          <div>
+            <label for="overlapNum">Chunk Overlap: <strong id="overlapUnitLabel">tokens</strong></label>
+            <input id="overlapNum" type="number" min="0" max="1000" step="5" value="20">
+            <input id="overlapRange" type="range" min="0" max="300" step="5" value="20">
+          </div>
+        </div>
+
+        <div class="presets">
+          <span>Presets:</span>
+          <button type="button" data-preset="docs">RAG Architecture Doc</button>
+          <button type="button" data-preset="faq">Product Support FAQ</button>
+          <button type="button" data-preset="api">Markdown API Spec</button>
+          <label class="file-lbl">Upload .txt / .md<input id="fileInput" type="file" accept=".txt,.md,.markdown,.csv,.log"></label>
+        </div>
+
+        <div class="split-grid">
+          <div>
+            <div class="pane-head">
+              <strong>Source Document</strong>
+              <small id="srcMeta">0 chars · ~0 tokens</small>
+            </div>
+            <textarea class="mono" id="srcText" spellcheck="false" aria-label="Source document text"></textarea>
+          </div>
+          <div>
+            <div class="pane-head">
+              <strong>Visual Boundary &amp; Overlap Map</strong>
+              <small id="vizMeta">0 chunks</small>
+            </div>
+            <div class="viz-box" id="vizBox" aria-live="polite"></div>
+            <div class="legend">
+              <span><i class="swatch c0"></i> Chunk A</span>
+              <span><i class="swatch c1"></i> Chunk B</span>
+              <span><i class="swatch c2"></i> Chunk C</span>
+              <span><i class="swatch cov"></i> Overlap Region (Embedded Twice)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn primary" id="copyJsonBtn">Copy Chunks (JSON)</button>
+          <button type="button" class="btn" id="dlJsonlBtn">Download .jsonl</button>
+          <button type="button" class="btn" id="dlJsonBtn">Download .json</button>
+          <a class="btn" href="llm-api-cost-calculator.html">Estimate Embedding &amp; LLM Cost →</a>
+        </div>
+      </div>
+
+      <div class="stats-band" aria-live="polite">
+        <div class="stat-cell">
+          <small>Total Chunks</small>
+          <strong id="statCount">0</strong>
+          <span id="statStrategy">Recursive</span>
+        </div>
+        <div class="stat-cell">
+          <small>Total Tokens (w/ Overlap)</small>
+          <strong id="statTokens">0</strong>
+          <span id="statOverhead">+0% overlap overhead</span>
+        </div>
+        <div class="stat-cell">
+          <small>Average Chunk Size</small>
+          <strong id="statAvg">0 tok</strong>
+          <span id="statRange">Min 0 · Max 0</span>
+        </div>
+        <div class="stat-cell">
+          <small>Est. Embedding Cost</small>
+          <strong id="statCost">$0.00000</strong>
+          <span>text-embedding-3-small / 1K docs</span>
+        </div>
+      </div>
+
+      <div class="chunks-wrap" id="chunksList"></div>
+    </div>
+  </section>
+
+  <section class="info">
+    <div class="wrap">
+      <h2 class="serif">Choosing the right <em>RAG chunking</em> strategy</h2>
+      <p>Retrieval-Augmented Generation quality depends more on clean chunk boundaries than almost any other hyperparameter. Splitting mid-sentence breaks semantic meaning, while zero overlap cuts off pronoun references and list headers across boundaries.</p>
+
+      <h3 class="serif">Practical defaults for vector databases</h3>
+      <ul>
+        <li><strong>Technical docs &amp; Markdown:</strong> Use <strong>Markdown Aware</strong> or <strong>Recursive</strong> splitting at 300–512 tokens with 10%–15% overlap so headings stay attached to their paragraphs.</li>
+        <li><strong>Customer support FAQs &amp; policies:</strong> Smaller chunks (150–300 tokens) improve top-k retrieval precision when each question answers a distinct topic.</li>
+        <li><strong>Token-aware payloads:</strong> After retrieving top-k chunks, pass structured metadata as <a href="json-to-toon.html">TOON format</a> to trim prompt tokens before calling Claude or GPT.</li>
+      </ul>
+
+      <h3 class="serif">Related AI engineering tools on Toolyfi</h3>
+      <div class="related-links">
+        <a class="related-card" href="llm-api-cost-calculator.html">
+          <strong>LLM API Cost Calculator</strong>
+          <span>Model monthly token budgets across OpenAI, Claude, Gemini, and DeepSeek.</span>
+        </a>
+        <a class="related-card" href="json-to-toon.html">
+          <strong>JSON to TOON Converter</strong>
+          <span>Compress retrieved JSON chunks by 30%–60% before injecting into prompts.</span>
+        </a>
+        <a class="related-card" href="agents-md-generator.html">
+          <strong>AGENTS.md &amp; CLAUDE.md Builder</strong>
+          <span>Keep repository agent rules under a lean 150-line context budget.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="info" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="serif">Frequently asked <em>questions</em></h2>
+      <details>
+        <summary>How are tokens approximated when Token mode is selected?</summary>
+        <p>Token mode uses the standard English BPE average of ~4 characters per token, translating a 120-token target into a 480-character boundary budget and reporting estimated tokens for every produced chunk.</p>
+      </details>
+      <details>
+        <summary>What metadata is included in the exported JSON / JSONL file?</summary>
+        <p>Each record includes <code>index</code>, <code>text</code>, <code>chars</code>, <code>estimatedTokens</code>, <code>startOffset</code>, <code>endOffset</code>, and <code>overlapChars</code> so you can feed the output directly into evaluation scripts or embedding tests.</p>
+      </details>
+      <details>
+        <summary>Why do some Markdown chunks appear smaller than the target chunk size?</summary>
+        <p>When Markdown Aware mode encounters major section headings (<code>#</code> or <code>##</code>), it prefers keeping distinct headings in separate semantic chunks unless merging tiny adjacent blocks keeps chunks cleaner.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Toolyfi · Runs 100% locally in your browser with zero document uploads.</span>
+    <div class="footer-nav">
+      <a href="/">Home</a>
+      <a href="llm-api-cost-calculator.html">LLM API Cost</a>
+      <a href="llm-vram-calculator.html">LLM VRAM</a>
+      <a href="json-to-toon.html">JSON to TOON</a>
+      <a href="agents-md-generator.html">AGENTS.md</a>
+      <a href="mcp-config-generator.html">MCP Config</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const PRESETS = {
+  docs: `# Retrieval-Augmented Generation Architecture
+
+Retrieval-Augmented Generation (RAG) grounds large language model responses in verified private knowledge bases instead of relying purely on pretraining weights.
+
+## 1. Document Ingestion & Chunking
+
+Raw PDFs, Markdown guides, and support articles must be segmented into semantically coherent chunks before embedding. If chunks are too large, vector similarity dilutes specific answers. If chunks are too small, surrounding context disappears.
+
+### Overlap Trade-offs
+Adding 10% to 20% token overlap preserves sentences that straddle boundaries, though every overlapped token increases total vector indexing cost.
+
+## 2. Hybrid Search & Reranking
+
+Combining dense vector embeddings with BM25 lexical search ensures exact part numbers, SKUs, and error codes match reliably alongside conceptual queries.`,
+
+  faq: `Q: How do I convert A4 4-up shipping labels to 10x15cm thermal PDFs?
+A: Open the Shipping Label Cropper, select A4 to 10x15cm mode, upload your marketplace PDF, and download individual 100x150mm pages ready for Zebra or Elgin printers.
+
+Q: Do client-side browser utilities upload customer CPFs or addresses?
+A: No. All PDF parsing, image resizing, and text chunking happen strictly inside local browser memory (RAM) with zero server transmission.
+
+Q: Why does 1200x1200 resolution matter on Mercado Livre?
+A: Square 1200x1200 pixel product images enable the high-definition zoom lens on product detail pages, which improves shopper trust and conversion rates.`,
+
+  api: `# Agent Tooling API Reference
+
+## Endpoint: POST /v1/chunks/index
+Accepts UTF-8 plain text or Markdown documents and returns indexed vector IDs.
+
+- chunkSize: Target token window between 128 and 1024 tokens.
+- chunkOverlap: Sliding overlap tokens preserved between adjacent windows.
+- strategy: Supports recursive, markdown, sentence, or fixed.
+
+## Rate Limits & Pricing
+Batch embedding endpoints bill per 1M input tokens. Removing redundant JSON keys with TOON or tuning overlap down from 30% to 12% immediately lowers monthly ingestion spend.`
+};
+
+function estTokens(str) {
+  return str ? Math.max(1, Math.ceil(str.length / 4)) : 0;
+}
+
+function getCharBudget() {
+  const unit = $('unitSelect').value;
+  const mult = unit === 'tokens' ? 4 : 1;
+  const rawSize = Math.max(20, parseInt($('chunkSizeNum').value, 10) || 120);
+  const rawOverlap = Math.max(0, parseInt($('overlapNum').value, 10) || 0);
+  const maxChars = rawSize * mult;
+  const overlapChars = Math.min(maxChars - 10, rawOverlap * mult);
+  return { maxChars, overlapChars: Math.max(0, overlapChars) };
+}
+
+function splitBySeparators(text, seps) {
+  if (!seps.length) return text.split('');
+  const sep = seps[0];
+  if (sep === '') return text.split('');
+  if (sep instanceof RegExp) {
+    const out = [];
+    let last = 0;
+    let m;
+    const re = new RegExp(sep.source, sep.flags.includes('g') ? sep.flags : sep.flags + 'g');
+    while ((m = re.exec(text)) !== null) {
+      if (m.index > last) out.push(text.slice(last, m.index));
+      last = m.index;
+      if (re.lastIndex === m.index) re.lastIndex++;
+    }
+    if (last < text.length) out.push(text.slice(last));
+    return out.length ? out : [text];
+  }
+  const parts = text.split(sep);
+  return parts.map((p, idx) => (idx < parts.length - 1 ? p + sep : p)).filter(Boolean);
+}
+
+function recursiveSplit(text, maxChars, seps) {
+  if (text.length <= maxChars) return [text];
+  if (!seps.length) {
+    const hard = [];
+    for (let i = 0; i < text.length; i += maxChars) hard.push(text.slice(i, i + maxChars));
+    return hard;
+  }
+  const pieces = splitBySeparators(text, seps);
+  if (pieces.length === 1) return recursiveSplit(text, maxChars, seps.slice(1));
+
+  const out = [];
+  let buf = '';
+  for (const piece of pieces) {
+    if (piece.length > maxChars) {
+      if (buf) { out.push(buf); buf = ''; }
+      out.push(...recursiveSplit(piece, maxChars, seps.slice(1)));
+    } else if ((buf + piece).length <= maxChars) {
+      buf += piece;
+    } else {
+      if (buf) out.push(buf);
+      buf = piece;
+    }
+  }
+  if (buf) out.push(buf);
+  return out;
+}
+
+function computeChunksWithOffsets(text, strategy, maxChars, overlapChars) {
+  if (!text) return [];
+
+  if (strategy === 'fixed') {
+    const chunks = [];
+    let start = 0;
+    const step = Math.max(10, maxChars - overlapChars);
+    while (start < text.length) {
+      const end = Math.min(text.length, start + maxChars);
+      chunks.push({
+        text: text.slice(start, end),
+        start,
+        end,
+        overlapChars: start === 0 ? 0 : Math.min(overlapChars, end - start)
+      });
+      if (end >= text.length) break;
+      start += step;
+    }
+    return chunks;
+  }
+
+  let seps;
+  if (strategy === 'markdown') {
+    seps = [/\n(?=# )/, /\n(?=## )/, /\n(?=### )/, '\n\n', '\n', '. ', ' ', ''];
+  } else if (strategy === 'sentence') {
+    seps = ['. ', '! ', '? ', '\n', ' ', ''];
+  } else {
+    seps = ['\n\n', '\n', '. ', ' ', ''];
+  }
+
+  const baseSegments = recursiveSplit(text, maxChars, seps);
+
+  // Map sequential base offsets inside text cleanly
+  const spans = [];
+  let cursor = 0;
+  for (const seg of baseSegments) {
+    const s = cursor;
+    const e = s + seg.length;
+    spans.push({ start: s, end: e });
+    cursor = e;
+  }
+
+  if (overlapChars <= 0) {
+    return spans.map((sp, i) => ({
+      text: text.slice(sp.start, sp.end),
+      start: sp.start,
+      end: sp.end,
+      overlapChars: 0
+    }));
+  }
+
+  // Apply overlap prefix from previous chunk tail cleanly on word/char boundary
+  return spans.map((sp, idx) => {
+    if (idx === 0) {
+      return { text: text.slice(sp.start, sp.end), start: sp.start, end: sp.end, overlapChars: 0 };
+    }
+    let ovStart = Math.max(spans[idx - 1].start, sp.start - overlapChars);
+    // Snap overlap start forward to whitespace if nearby so we avoid ugly mid-word prefix
+    const look = text.slice(ovStart, sp.start);
+    const ws = look.indexOf(' ');
+    if (ws > 0 && ws < look.length * 0.45) {
+      ovStart += ws + 1;
+    }
+    const ovLen = Math.max(0, sp.start - ovStart);
+    return {
+      text: text.slice(ovStart, sp.end),
+      start: ovStart,
+      end: sp.end,
+      overlapChars: ovLen
+    };
+  });
+}
+
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+
+function renderVisualMap(text, chunks) {
+  if (!text || !chunks.length) {
+    $('vizBox').innerHTML = '';
+    return;
+  }
+  // Build per-character coverage count + primary chunk index
+  const len = text.length;
+  const counts = new Uint16Array(len);
+  const owner = new Int32Array(len);
+  owner.fill(-1);
+
+  chunks.forEach((ch, idx) => {
+    for (let i = ch.start; i < ch.end && i < len; i++) {
+      counts[i]++;
+      if (owner[i] === -1) owner[i] = idx;
+    }
+  });
+
+  const parts = [];
+  let runStart = 0;
+  function clsAt(i) {
+    if (counts[i] > 1) return 'cov';
+    if (owner[i] === -1) return '';
+    return 'c' + (owner[i] % 4);
+  }
+  let curCls = clsAt(0);
+  for (let i = 1; i <= len; i++) {
+    const nextCls = i < len ? clsAt(i) : null;
+    if (nextCls !== curCls) {
+      const slice = esc(text.slice(runStart, i));
+      parts.push(curCls ? '<span class="' + curCls + '">' + slice + '</span>' : slice);
+      runStart = i;
+      curCls = nextCls;
+    }
+  }
+  $('vizBox').innerHTML = parts.join('');
+}
+
+let latestChunks = [];
+
+function runChunker() {
+  const text = $('srcText').value;
+  const strategy = $('strategySelect').value;
+  const { maxChars, overlapChars } = getCharBudget();
+
+  const baseTokens = estTokens(text);
+  $('srcMeta').textContent = text.length.toLocaleString('en-US') + ' chars · ~' + baseTokens.toLocaleString('en-US') + ' tokens';
+
+  const chunks = computeChunksWithOffsets(text, strategy, maxChars, overlapChars);
+  latestChunks = chunks.map((ch, idx) => ({
+    index: idx + 1,
+    text: ch.text,
+    chars: ch.text.length,
+    estimatedTokens: estTokens(ch.text),
+    startOffset: ch.start,
+    endOffset: ch.end,
+    overlapChars: ch.overlapChars
+  }));
+
+  renderVisualMap(text, chunks);
+  $('vizMeta').textContent = latestChunks.length + ' chunk(s)';
+
+  const totalChunkTok = latestChunks.reduce((a, b) => a + b.estimatedTokens, 0);
+  const overheadPct = baseTokens > 0 ? Math.max(0, Math.round(((totalChunkTok - baseTokens) / baseTokens) * 100)) : 0;
+  const avgTok = latestChunks.length ? Math.round(totalChunkTok / latestChunks.length) : 0;
+  const tokList = latestChunks.map(c => c.estimatedTokens);
+  const minTok = tokList.length ? Math.min(...tokList) : 0;
+  const maxTok = tokList.length ? Math.max(...tokList) : 0;
+  const embedCost1k = ((totalChunkTok * 1000) / 1000000) * 0.02;
+
+  $('statCount').textContent = String(latestChunks.length);
+  $('statStrategy').textContent = $('strategySelect').options[$('strategySelect').selectedIndex].text.split(' (')[0];
+  $('statTokens').textContent = totalChunkTok.toLocaleString('en-US');
+  $('statOverhead').textContent = '+' + overheadPct + '% overlap overhead';
+  $('statAvg').textContent = avgTok + ' tok';
+  $('statRange').textContent = 'Min ' + minTok + ' · Max ' + maxTok + ' tok';
+  $('statCost').textContent = '$' + embedCost1k.toFixed(4);
+
+  const list = $('chunksList');
+  list.innerHTML = '';
+  latestChunks.slice(0, 60).forEach(ch => {
+    const card = document.createElement('div');
+    card.className = 'chunk-card';
+    const top = document.createElement('div');
+    top.className = 'chunk-top';
+    top.innerHTML = '<strong>Chunk #' + ch.index + ' · ~' + ch.estimatedTokens + ' tokens (' + ch.chars + ' chars)</strong>' +
+      '<span>Offset ' + ch.startOffset + '–' + ch.endOffset + (ch.overlapChars ? ' · Overlap ' + ch.overlapChars + ' chars' : '') + '</span>';
+    const pre = document.createElement('pre');
+    pre.className = 'chunk-text';
+    pre.textContent = ch.text;
+    card.appendChild(top);
+    card.appendChild(pre);
+    list.appendChild(card);
+  });
+}
+
+function syncSize(val) {
+  const v = Math.max(40, Math.min(4000, parseInt(val, 10) || 120));
+  $('chunkSizeNum').value = v;
+  $('chunkSizeRange').value = Math.min(1000, v);
+  if (parseInt($('overlapNum').value, 10) >= v) {
+    const clamped = Math.max(0, v - 10);
+    $('overlapNum').value = clamped;
+    $('overlapRange').value = Math.min(300, clamped);
+  }
+  runChunker();
+}
+
+function syncOverlap(val) {
+  const maxAllowed = Math.max(0, (parseInt($('chunkSizeNum').value, 10) || 120) - 10);
+  const v = Math.max(0, Math.min(maxAllowed, parseInt(val, 10) || 0));
+  $('overlapNum').value = v;
+  $('overlapRange').value = Math.min(300, v);
+  runChunker();
+}
+
+$('chunkSizeNum').addEventListener('input', e => syncSize(e.target.value));
+$('chunkSizeRange').addEventListener('input', e => syncSize(e.target.value));
+$('overlapNum').addEventListener('input', e => syncOverlap(e.target.value));
+$('overlapRange').addEventListener('input', e => syncOverlap(e.target.value));
+$('strategySelect').addEventListener('change', runChunker);
+
+$('unitSelect').addEventListener('change', () => {
+  const isTok = $('unitSelect').value === 'tokens';
+  $('sizeUnitLabel').textContent = isTok ? 'tokens' : 'chars';
+  $('overlapUnitLabel').textContent = isTok ? 'tokens' : 'chars';
+  if (!isTok && parseInt($('chunkSizeNum').value, 10) <= 300) {
+    $('chunkSizeNum').value = 500;
+    $('chunkSizeRange').value = 500;
+    $('overlapNum').value = 80;
+    $('overlapRange').value = 80;
+  } else if (isTok && parseInt($('chunkSizeNum').value, 10) >= 400) {
+    $('chunkSizeNum').value = 120;
+    $('chunkSizeRange').value = 120;
+    $('overlapNum').value = 20;
+    $('overlapRange').value = 20;
+  }
+  runChunker();
+});
+
+$('srcText').addEventListener('input', runChunker);
+
+document.querySelectorAll('.presets button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const txt = PRESETS[btn.dataset.preset];
+    if (!txt) return;
+    $('srcText').value = txt;
+    runChunker();
+  });
+});
+
+$('fileInput').addEventListener('change', async e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  $('srcText').value = await f.text();
+  runChunker();
+  e.target.value = '';
+});
+
+$('copyJsonBtn').addEventListener('click', async () => {
+  await navigator.clipboard.writeText(JSON.stringify(latestChunks, null, 2));
+  const orig = $('copyJsonBtn').textContent;
+  $('copyJsonBtn').textContent = 'Copied!';
+  setTimeout(() => { $('copyJsonBtn').textContent = orig; }, 1600);
+});
+
+function downloadText(filename, content) {
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 3000);
+}
+
+$('dlJsonlBtn').addEventListener('click', () => {
+  const lines = latestChunks.map(c => JSON.stringify(c)).join('\n');
+  downloadText('rag-chunks.jsonl', lines);
+});
+
+$('dlJsonBtn').addEventListener('click', () => {
+  downloadText('rag-chunks.json', JSON.stringify(latestChunks, null, 2));
+});
+
+$('srcText').value = PRESETS.docs;
+runChunker();
+</script>
+</body>
+</html>
