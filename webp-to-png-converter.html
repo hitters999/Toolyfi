@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebP to PNG Converter — Free Batch &amp; Offline | Toolyfi</title>
+  <meta name="description" content="Free WebP to PNG converter. Batch convert WebP images to high-quality PNG or JPG files directly in your browser. Fast, 100% private, and no file size limits.">
+  <meta name="keywords" content="webp to png, convert webp to png, webp to jpg, batch webp converter, webp image converter, offline webp converter">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://toolyfi.com/webp-to-png-converter.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Toolyfi">
+  <meta property="og:title" content="WebP to PNG Converter — Free Batch &amp; Offline | Toolyfi">
+  <meta property="og:description" content="Batch convert WebP images to transparent PNG or JPG files locally in your browser. Zero cloud uploads, zero limits, instant ZIP export.">
+  <meta property="og:url" content="https://toolyfi.com/webp-to-png-converter.html">
+  <meta property="og:image" content="https://toolyfi.com/logo1.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WebP to PNG Converter — Free Batch &amp; Offline | Toolyfi">
+  <meta name="twitter:description" content="Convert WebP to PNG or JPG in batch directly in your web browser. 100% private with no file caps.">
+  <meta name="twitter:image" content="https://toolyfi.com/logo1.png">
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y3ETYH2QF0"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Y3ETYH2QF0');
+  </script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7111939247154689" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/toolyfi-core.css" data-toolyfi-core="1">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/images/pwa-icon-192.png">
+
+  <!-- JSZip CDN for batch zip download -->
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Toolyfi WebP to PNG Converter",
+        "url": "https://toolyfi.com/webp-to-png-converter.html",
+        "description": "Free, browser-local batch WebP to PNG and JPG converter with alpha transparency support, zero server uploads, and ZIP archive export.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": { "@type": "Organization", "name": "Toolyfi", "url": "https://toolyfi.com/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Toolyfi", "item": "https://toolyfi.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://toolyfi.com/#tools" },
+          { "@type": "ListItem", "position": 3, "name": "WebP to PNG Converter", "item": "https://toolyfi.com/webp-to-png-converter.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does converting WebP to PNG preserve transparency?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. When converting WebP to PNG, all transparent backgrounds and alpha channels are fully preserved without any black or white background artifacts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my images uploaded to any cloud server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The entire conversion is executed locally in your browser using HTML5 Canvas technology. Your photos and graphics never leave your computer or phone."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I convert multiple WebP files at once?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can drag and drop dozens of WebP files at the same time and download them individually or bundled together in a single .ZIP file."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can this tool also convert PNG or JPG to WebP?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can switch the target output format between PNG, JPG, and WebP at any time."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --paper: #f4f0e6;
+      --cream: #fffdf8;
+      --ink: #102b47;
+      --ink-2: #183957;
+      --coral: #f45d4c;
+      --coral-dark: #d94738;
+      --sun: #f2cb5a;
+      --line: rgba(16,43,71,.16);
+      --muted: #627184;
+      --success: #157a60;
+      --shadow: 0 18px 45px rgba(16,43,71,.11);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", Arial, sans-serif;
+      line-height: 1.65;
+    }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255,253,248,.94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      max-width: 1220px;
+      margin: auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 1.35rem;
+      font-weight: 800;
+      font-family: Fraunces, serif;
+    }
+    .brand em { color: var(--coral); font-style: italic; }
+    .header-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: .84rem;
+      font-weight: 700;
+    }
+    .header-links a { color: var(--ink); text-decoration: none; }
+    .header-links a:hover { color: var(--coral); }
+    .nav-cta { background: var(--ink); color: #fff !important; padding: 9px 14px; }
+
+    .hero {
+      max-width: 1220px;
+      margin: auto;
+      padding: 38px 24px 44px;
+    }
+    .crumb { font-size: .78rem; color: var(--muted); margin-bottom: 14px; }
+    .crumb a { color: var(--ink); text-decoration: none; }
+    .eyebrow {
+      font-family: 'DM Mono', monospace;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-size: .72rem;
+      color: var(--coral);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(2.3rem, 5.2vw, 4.6rem);
+      line-height: 1.02;
+      letter-spacing: -.05em;
+      margin: 0 0 16px;
+      max-width: 820px;
+    }
+    .hero h1 em { font-style: italic; color: var(--coral); }
+    .hero-copy {
+      max-width: 660px;
+      color: #43556b;
+      font-size: 1.05rem;
+      margin-bottom: 22px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .tool-shell {
+      background: var(--ink);
+      padding: 38px 24px 64px;
+      color: #fff;
+    }
+    .tool-wrap { max-width: 1220px; margin: auto; }
+    .tool-heading {
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .tool-heading h2 {
+      font-family: Fraunces, serif;
+      font-size: 2.1rem;
+      margin: 0;
+      letter-spacing: -.04em;
+    }
+    .tool-heading p { color: #becbd6; margin: 4px 0 0; font-size: .88rem; }
+
+    .converter-box {
+      background: var(--cream);
+      color: var(--ink);
+      border: 1px solid rgba(255,255,255,.2);
+      box-shadow: 0 20px 55px rgba(0,0,0,.2);
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 26px;
+    }
+    @media(max-width: 860px) {
+      .converter-box { grid-template-columns: 1fr; }
+    }
+
+    .dropzone {
+      border: 2px dashed rgba(16,43,71,.35);
+      background: linear-gradient(135deg, #fffdf8, #f8efe1);
+      padding: 36px 20px;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+    .dropzone.dragover {
+      border-color: var(--coral);
+      background: #fff5ed;
+      transform: scale(.99);
+    }
+    .drop-icon {
+      font-size: 2.8rem;
+      margin-bottom: 12px;
+      line-height: 1;
+    }
+    .dropzone h3 {
+      font-family: Fraunces, serif;
+      font-size: 1.8rem;
+      margin: 0 0 6px;
+      letter-spacing: -.03em;
+    }
+    .dropzone p { margin: 0 0 16px; color: var(--muted); font-size: .88rem; }
+    .btn-select {
+      background: var(--ink);
+      color: #fff;
+      font: 800 .86rem "Plus Jakarta Sans", sans-serif;
+      padding: 12px 20px;
+      border: 0;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .btn-select:hover { background: var(--coral); }
+
+    .settings-panel { padding: 4px 0; }
+    .settings-panel h3 {
+      font-family: Fraunces, serif;
+      font-size: 1.5rem;
+      margin: 0 0 6px;
+      letter-spacing: -.03em;
+    }
+    .settings-panel p { font-size: .82rem; color: var(--muted); margin: 0 0 18px; }
+
+    .setting-block {
+      border-top: 1px solid var(--line);
+      padding: 14px 0;
+    }
+    .setting-label {
+      font-size: .84rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .fmt-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .fmt-btn {
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 8px 14px;
+      font: 700 .78rem "Plus Jakarta Sans", sans-serif;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .fmt-btn.active {
+      background: var(--coral);
+      color: #fff;
+      border-color: var(--coral);
+    }
+
+    .slider-row { display: flex; align-items: center; gap: 12px; }
+    input[type=range] { flex: 1; accent-color: var(--coral); }
+    .slider-val {
+      font-family: 'DM Mono', monospace;
+      font-weight: 700;
+      font-size: .85rem;
+      min-width: 44px;
+      text-align: right;
+    }
+
+    .privacy-badge {
+      background: #eef6f1;
+      border-left: 4px solid var(--success);
+      padding: 12px 14px;
+      margin-top: 18px;
+      font-size: .8rem;
+      color: #275246;
+    }
+    .privacy-badge strong { display: block; color: #153e34; margin-bottom: 2px; }
+
+    /* Results queue */
+    .results-shell {
+      margin-top: 24px;
+      background: var(--cream);
+      color: var(--ink);
+      border: 1px solid rgba(255,255,255,.2);
+      padding: 24px;
+      display: none;
+    }
+    .results-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .results-head h3 {
+      font-family: Fraunces, serif;
+      font-size: 1.5rem;
+      margin: 0;
+    }
+    .queue-grid { display: grid; gap: 10px; max-height: 480px; overflow-y: auto; padding-right: 4px; }
+    .queue-item {
+      display: grid;
+      grid-template-columns: 50px 1fr auto auto;
+      gap: 14px;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 10px 14px;
+    }
+    .q-thumb {
+      width: 50px;
+      height: 40px;
+      object-fit: cover;
+      background: #eee;
+      border: 1px solid #ddd;
+    }
+    .q-name {
+      font-size: .84rem;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .q-meta { font-size: .72rem; color: var(--muted); }
+    .q-badge {
+      font-family: 'DM Mono', monospace;
+      font-size: .72rem;
+      padding: 4px 8px;
+      font-weight: 700;
+    }
+    .q-badge.ok { background: #e3f6ed; color: var(--success); }
+    .btn-action {
+      background: var(--ink);
+      color: #fff;
+      border: 0;
+      padding: 8px 12px;
+      font: 700 .75rem "Plus Jakarta Sans", sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-action:hover { background: var(--coral); }
+    .btn-zip {
+      background: var(--coral);
+      color: #fff;
+      border: 0;
+      padding: 11px 18px;
+      font: 800 .84rem "Plus Jakarta Sans", sans-serif;
+      cursor: pointer;
+    }
+    .btn-zip:hover { background: var(--coral-dark); }
+
+    /* Guide & Article */
+    .article-wrap {
+      max-width: 920px;
+      margin: 54px auto;
+      padding: 0 24px;
+    }
+    .article-wrap h2 {
+      font-family: Fraunces, serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.7rem);
+      margin: 0 0 16px;
+      letter-spacing: -.03em;
+    }
+    .article-wrap h3 {
+      font-family: Fraunces, serif;
+      font-size: 1.45rem;
+      margin: 32px 0 10px;
+    }
+    .article-wrap p { color: #3c4d62; font-size: 1rem; margin-bottom: 16px; }
+    .article-wrap ul { margin: 0 0 20px 22px; color: #3c4d62; }
+    .article-wrap li { margin-bottom: 7px; }
+
+    table.spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 22px 0;
+      background: #fff;
+      font-size: .88rem;
+    }
+    table.spec-table th, table.spec-table td {
+      border: 1px solid var(--line);
+      padding: 10px 14px;
+      text-align: left;
+    }
+    table.spec-table th { background: #ede7dc; font-family: Fraunces, serif; }
+
+    .faq-section {
+      max-width: 920px;
+      margin: 0 auto 64px;
+      padding: 0 24px;
+    }
+    .faq-section h2 {
+      font-family: Fraunces, serif;
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+    }
+    details {
+      background: #fff;
+      border: 1px solid var(--line);
+      margin-bottom: 8px;
+      padding: 14px 18px;
+    }
+    summary {
+      font-weight: 800;
+      cursor: pointer;
+      list-style: none;
+      font-size: 1rem;
+    }
+    details p { margin: 10px 0 0; color: #4b5d73; font-size: .92rem; }
+
+    .cross-links {
+      background: var(--cream);
+      border-top: 1px solid var(--line);
+      padding: 44px 24px;
+    }
+    .cross-inner { max-width: 920px; margin: auto; }
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .links-grid a {
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 12px 14px;
+      font-size: .84rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .links-grid a:hover { border-color: var(--coral); color: var(--coral); }
+
+    footer {
+      background: #0c243d;
+      color: #c9d7e3;
+      padding: 32px 24px;
+      font-size: .82rem;
+    }
+    .foot-inner {
+      max-width: 1220px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    footer a { color: #fff; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand" aria-label="Toolyfi Home">
+      tooly<em>fi.</em>
+    </a>
+    <nav class="header-links">
+      <a href="index.html#directory">All Tools</a>
+      <a href="image-compressor.html">Image Compressor</a>
+      <a href="image-resizer.html">Image Resizer</a>
+      <a href="#converter" class="nav-cta">Convert WebP ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="crumb"><a href="index.html">Toolyfi</a> / <a href="index.html#tools">Image Tools</a> / WebP to PNG Converter</div>
+    <div class="eyebrow">✦ 100% Client-Side Image Utility</div>
+    <h1>Free <em>WebP to PNG</em> Converter<br>Batch &amp; Offline.</h1>
+    <p class="hero-copy">Convert multiple WebP images into high-resolution PNG or JPG files directly inside your browser. Preserves transparency, keeps your files 100% private, and downloads as a single ZIP.</p>
+    <div class="chips">
+      <span class="chip">🔒 Zero Server Uploads</span>
+      <span class="chip">✨ Full Alpha Transparency</span>
+      <span class="chip">📦 Instant .ZIP Archive Export</span>
+      <span class="chip">⚡ No File Caps or Watermarks</span>
+    </div>
+  </section>
+
+  <section class="tool-shell" id="converter">
+    <div class="tool-wrap">
+      <div class="tool-heading">
+        <div>
+          <h2>Batch WebP Image Converter</h2>
+          <p>Drop your WebP files below, pick your target format, and convert in seconds.</p>
+        </div>
+      </div>
+
+      <div class="converter-box">
+        <div class="dropzone" id="dropzone">
+          <div class="drop-icon">🖼️</div>
+          <h3>Drop WebP images here</h3>
+          <p>or click to browse from your device (batch support)</p>
+          <button type="button" class="btn-select" onclick="document.getElementById('fileInput').click()">Choose WebP Files</button>
+          <input type="file" id="fileInput" accept="image/webp,image/png,image/jpeg,image/*" multiple hidden onchange="handleFiles(this.files)">
+        </div>
+
+        <div class="settings-panel">
+          <h3>Conversion Options</h3>
+          <p>Choose your desired output file format and compression settings.</p>
+
+          <div class="setting-block">
+            <div class="setting-label">Output Target Format</div>
+            <div class="fmt-group">
+              <button type="button" class="fmt-btn active" data-fmt="png" onclick="setFormat('png')">PNG (Lossless &amp; Transparent)</button>
+              <button type="button" class="fmt-btn" data-fmt="jpeg" onclick="setFormat('jpeg')">JPG (Compact)</button>
+              <button type="button" class="fmt-btn" data-fmt="webp" onclick="setFormat('webp')">WebP (Optimized)</button>
+            </div>
+          </div>
+
+          <div class="setting-block" id="qualityBlock" style="display:none;">
+            <div class="setting-label">
+              <span>JPG Quality</span>
+              <span class="slider-val" id="qualVal">90%</span>
+            </div>
+            <div class="slider-row">
+              <input type="range" id="qualityRange" min="50" max="100" value="90" oninput="document.getElementById('qualVal').textContent = this.value + '%'">
+            </div>
+          </div>
+
+          <div class="privacy-badge">
+            <strong>🔒 100% In-Browser Privacy</strong>
+            Your images are processed purely inside your computer memory using the HTML5 Canvas API. Nothing is ever sent to any remote server.
+          </div>
+        </div>
+      </div>
+
+      <!-- Results List -->
+      <div class="results-shell" id="resultsShell">
+        <div class="results-head">
+          <div>
+            <h3>Converted Files (<span id="countDone">0</span>/<span id="countTotal">0</span>)</h3>
+            <span style="font-size:.82rem;color:var(--muted);">Review previews and download individually or as a single archive.</span>
+          </div>
+          <div>
+            <button type="button" class="btn-zip" id="btnZipAll" onclick="downloadAllZip()">📦 Download All as .ZIP</button>
+          </div>
+        </div>
+        <div class="queue-grid" id="queueList">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Explanatory Guide -->
+  <section class="article-wrap">
+    <h2>Why Convert WebP to PNG?</h2>
+    <p>WebP is an image format created by Google that delivers excellent compression for web performance. However, outside of modern browsers, WebP files often encounter compatibility headaches:</p>
+    <ul>
+      <li><strong>Photo &amp; Graphic Editors:</strong> Older versions of Adobe Photoshop, Illustrator, Premiere Pro, and desktop design apps often fail to open <code>.webp</code> images without specialized plugins.</li>
+      <li><strong>Word Processors &amp; Office:</strong> Microsoft Word, PowerPoint, and older email clients frequently refuse to render WebP image attachments.</li>
+      <li><strong>Operating System Previews:</strong> Default photo viewers on Windows, older macOS versions, and Android devices may not show native thumbnails for WebP.</li>
+      <li><strong>Print &amp; Publishing:</strong> Printing services, banner printers, and laser engravers universally require standard <strong>PNG</strong> or <strong>JPG</strong> formats.</li>
+    </ul>
+
+    <h3>WebP vs. PNG vs. JPG Comparison</h3>
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Format</th>
+          <th>Transparency</th>
+          <th>Best Used For</th>
+          <th>Software Compatibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>PNG</strong></td>
+          <td>Yes (Full Alpha)</td>
+          <td>Logos, UI mockups, graphics, transparent assets, print</td>
+          <td>Universal (100% of apps &amp; OS)</td>
+        </tr>
+        <tr>
+          <td><strong>WebP</strong></td>
+          <td>Yes (Full Alpha)</td>
+          <td>Fast website page speeds, lightweight web apps</td>
+          <td>Modern Web Browsers &amp; Android</td>
+        </tr>
+        <tr>
+          <td><strong>JPG</strong></td>
+          <td>No (Solid BG)</td>
+          <td>Photographs, digital camera shots, social media</td>
+          <td>Universal (100% of apps &amp; OS)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>How Our Converter Works Without Uploads</h3>
+    <p>Unlike traditional online converter services that upload your files to remote cloud servers—posing privacy risks for sensitive documents, screenshots, and proprietary artwork—Toolyfi processes everything <strong>client-side</strong>:</p>
+    <ol style="margin-left:22px;color:#3c4d62;">
+      <li>The WebP file is decoded into an in-memory <code>ImageBitmap</code> directly in your browser.</li>
+      <li>An HTML5 Canvas draws the pixel data at exact 1:1 original resolution.</li>
+      <li>The Canvas exports the pixel array as a lossless PNG or adjustable JPG Blob.</li>
+      <li>The JSZip engine bundles all converted blobs into an uncompressed archive directly on your device.</li>
+    </ol>
+  </section>
+
+  <section class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+    <details>
+      <summary>Will converting WebP to PNG cause quality loss?</summary>
+      <p>No. PNG is a completely lossless raster format. When converting from WebP to PNG, every pixel rendered by the WebP source is faithfully captured with 100% visual fidelity.</p>
+    </details>
+    <details>
+      <summary>Why is the PNG file size larger than the original WebP?</summary>
+      <p>WebP uses advanced predictive encoding algorithms designed specifically for high web compression. PNG uses standard Deflate compression to maintain strict lossless fidelity, which naturally produces a larger file size than WebP.</p>
+    </details>
+    <details>
+      <summary>Can I convert PNG or JPG to WebP with this tool?</summary>
+      <p>Yes. Select "WebP" as the output format in the options panel, and you can drop PNG or JPG files to produce compact, web-optimized WebP images.</p>
+    </details>
+    <details>
+      <summary>Is there any limit on how many images I can convert?</summary>
+      <p>No artificial limits exist. You can convert dozens of images simultaneously. Since processing runs on your local CPU and RAM, performance depends on your device speed.</p>
+    </details>
+  </section>
+
+  <section class="cross-links">
+    <div class="cross-inner">
+      <h3 style="font-family:Fraunces,serif;font-size:1.35rem;margin:0 0 8px;">Explore Related Free Tools:</h3>
+      <div class="links-grid">
+        <a href="image-compressor.html">Image Compressor (JPG/PNG) →</a>
+        <a href="image-resizer.html">Image Resizer →</a>
+        <a href="bg-remover-object-detection.html">AI Background Remover →</a>
+        <a href="color-picker.html">Online Color Picker →</a>
+        <a href="base64-encoder.html">Base64 Image Encoder →</a>
+        <a href="json-to-csv-converter.html">JSON to CSV Converter →</a>
+        <a href="index.html#directory">Browse All 70+ Tools →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <div>
+      <strong>Toolyfi</strong> — Free client-side tools and digital utilities.
+      <br>© 2026 Toolyfi. All rights reserved.
+    </div>
+    <div>
+      <a href="privacy.html">Privacy</a> ·
+      <a href="terms.html">Terms</a> ·
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+let targetFormat = 'png'; // 'png', 'jpeg', 'webp'
+const convertedItems = [];
+
+function setFormat(fmt) {
+  targetFormat = fmt;
+  document.querySelectorAll('.fmt-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.fmt === fmt);
+  });
+  document.getElementById('qualityBlock').style.display = fmt === 'jpeg' ? 'block' : 'none';
+}
+
+const dropzone = document.getElementById('dropzone');
+
+['dragenter', 'dragover'].forEach(name => {
+  dropzone.addEventListener(name, (e) => {
+    e.preventDefault();
+    dropzone.classList.add('dragover');
+  });
+});
+
+['dragleave', 'drop'].forEach(name => {
+  dropzone.addEventListener(name, (e) => {
+    e.preventDefault();
+    dropzone.classList.remove('dragover');
+  });
+});
+
+dropzone.addEventListener('drop', (e) => {
+  if (e.dataTransfer && e.dataTransfer.files) {
+    handleFiles(e.dataTransfer.files);
+  }
+});
+
+function formatBytes(bytes) {
+  if (bytes === 0) return '0 B';
+  const k = 1024;
+  const sizes = ['B', 'KB', 'MB', 'GB'];
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+}
+
+async function handleFiles(files) {
+  if (!files || files.length === 0) return;
+
+  const validFiles = Array.from(files).filter(f => f.type.startsWith('image/'));
+  if (validFiles.length === 0) {
+    alert("Please select valid image files.");
+    return;
+  }
+
+  document.getElementById('resultsShell').style.display = 'block';
+  document.getElementById('resultsShell').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+  const totalEl = document.getElementById('countTotal');
+  const doneEl = document.getElementById('countDone');
+  totalEl.textContent = validFiles.length;
+  doneEl.textContent = '0';
+
+  const queueList = document.getElementById('queueList');
+  queueList.innerHTML = '';
+  convertedItems.length = 0;
+
+  let completed = 0;
+
+  for (const file of validFiles) {
+    const itemRow = document.createElement('div');
+    itemRow.className = 'queue-item';
+    itemRow.innerHTML = `
+      <img class="q-thumb" src="" alt="Thumbnail">
+      <div>
+        <div class="q-name">${file.name}</div>
+        <div class="q-meta">${formatBytes(file.size)} · Converting...</div>
+      </div>
+      <div><span class="q-badge" style="background:#fff3cd;color:#856404;">⏳ Processing</span></div>
+      <div></div>
+    `;
+    queueList.appendChild(itemRow);
+
+    try {
+      const converted = await convertImage(file, targetFormat);
+      convertedItems.push(converted);
+
+      itemRow.querySelector('.q-thumb').src = converted.dataUrl;
+      itemRow.querySelector('.q-meta').textContent = `${formatBytes(file.size)} ➔ ${formatBytes(converted.blob.size)} (${converted.ext.toUpperCase()})`;
+      const badge = itemRow.querySelector('.q-badge');
+      badge.className = 'q-badge ok';
+      badge.textContent = '✅ Converted';
+
+      const downloadBtn = document.createElement('a');
+      downloadBtn.className = 'btn-action';
+      downloadBtn.textContent = '📥 Download';
+      downloadBtn.href = converted.dataUrl;
+      downloadBtn.download = converted.filename;
+      itemRow.children[3].appendChild(downloadBtn);
+
+    } catch (err) {
+      console.error("Conversion error:", err);
+      const badge = itemRow.querySelector('.q-badge');
+      badge.style.background = '#f8d7da';
+      badge.style.color = '#721c24';
+      badge.textContent = '❌ Failed';
+    }
+
+    completed++;
+    doneEl.textContent = completed;
+  }
+}
+
+function convertImage(file, fmt) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth || img.width;
+        canvas.height = img.naturalHeight || img.height;
+        const ctx = canvas.getContext('2d');
+
+        if (fmt === 'jpeg') {
+          // Fill white background for JPG so transparency doesn't turn black
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+
+        ctx.drawImage(img, 0, 0);
+
+        let mimeType = 'image/png';
+        let ext = 'png';
+        if (fmt === 'jpeg') { mimeType = 'image/jpeg'; ext = 'jpg'; }
+        else if (fmt === 'webp') { mimeType = 'image/webp'; ext = 'webp'; }
+
+        const quality = fmt === 'jpeg' ? (parseInt(document.getElementById('qualityRange').value, 10) / 100) : 0.92;
+
+        canvas.toBlob((blob) => {
+          if (!blob) {
+            reject(new Error("Canvas toBlob failed"));
+            return;
+          }
+          const baseName = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
+          const outName = `${baseName}.${ext}`;
+          const dataUrl = URL.createObjectURL(blob);
+          resolve({ blob, dataUrl, filename: outName, ext });
+        }, mimeType, quality);
+      };
+      img.onerror = () => reject(new Error("Image decode failed"));
+      img.src = e.target.result;
+    };
+    reader.onerror = () => reject(new Error("File read error"));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function downloadAllZip() {
+  if (convertedItems.length === 0) {
+    alert("No converted images ready to download.");
+    return;
+  }
+
+  if (typeof JSZip === 'undefined') {
+    // Fallback: download one by one
+    convertedItems.forEach(item => {
+      const a = document.createElement('a');
+      a.href = item.dataUrl;
+      a.download = item.filename;
+      a.click();
+    });
+    return;
+  }
+
+  const zip = new JSZip();
+  const folder = zip.folder("toolyfi-converted-images");
+
+  convertedItems.forEach(item => {
+    folder.file(item.filename, item.blob);
+  });
+
+  const zipBtn = document.getElementById('btnZipAll');
+  zipBtn.textContent = '⏳ Creating ZIP...';
+  zipBtn.disabled = true;
+
+  try {
+    const zipBlob = await zip.generateAsync({ type: 'blob' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(zipBlob);
+    a.download = `toolyfi-converted-${targetFormat}-${new Date().toISOString().slice(0,10)}.zip`;
+    a.click();
+  } catch (err) {
+    alert("Could not generate ZIP. Downloading files individually.");
+    convertedItems.forEach(item => {
+      const a = document.createElement('a');
+      a.href = item.dataUrl;
+      a.download = item.filename;
+      a.click();
+    });
+  } finally {
+    zipBtn.textContent = '📦 Download All as .ZIP';
+    zipBtn.disabled = false;
+  }
+}
+</script>
+<script src="/pwa-register.js" defer></script>
+</body>
+</html>

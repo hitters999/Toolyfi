@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gerador de Recibo Simples Online em PDF (MEI) | Toolyfi</title>
+<meta name="description" content="Gerador de recibo simples online grátis para MEI e autônomos. Preencha valor por extenso automático, emita 2 vias em PDF para imprimir ou salvar com segurança.">
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://toolyfi.com/pt-br/gerador-recibo-mei/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Toolyfi" />
+<meta property="og:title" content="Gerador de Recibo Simples Online em PDF (MEI) | Toolyfi" />
+<meta property="og:description" content="Emita recibos simples de pagamento em PDF para MEI e autônomos com valor por extenso automático e opção de 2 vias por folha A4." />
+<meta property="og:url" content="https://toolyfi.com/pt-br/gerador-recibo-mei/" />
+<meta property="og:image" content="https://toolyfi.com/logo1.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Gerador de Recibo Simples Online em PDF (MEI) | Toolyfi" />
+<meta name="twitter:description" content="Gerador de recibo profissional online em PDF. Valor por extenso automático, 2 vias A4 e salvamento no navegador." />
+<meta name="twitter:image" content="https://toolyfi.com/logo1.png" />
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y3ETYH2QF0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Y3ETYH2QF0');
+</script>
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7111939247154689" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Gerador de Recibo Simples Online em PDF para MEI e Autônomos",
+      "url": "https://toolyfi.com/pt-br/gerador-recibo-mei/",
+      "description": "Ferramenta online gratuita para emitir recibo de pagamento simples ou comercial com valor por extenso em reais automático, opção de 2 vias por folha e download direto em PDF.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "pt-BR",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+      "publisher": { "@type": "Organization", "name": "Toolyfi", "url": "https://toolyfi.com/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Toolyfi", "item": "https://toolyfi.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Calculadoras Marketplace", "item": "https://toolyfi.com/Calculadora-taxas-marketplace.html" },
+        { "@type": "ListItem", "position": 3, "name": "Gerador de Recibo Simples", "item": "https://toolyfi.com/pt-br/gerador-recibo-mei/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "O MEI é obrigado a emitir Nota Fiscal para pessoa física?",
+          "acceptedAnswer": { "@type": "Answer", "text": "De acordo com a Lei Complementar nº 123/2006, o MEI está dispensado de emitir NF-e para o consumidor final (pessoa física), a menos que o comprador exija. Nesses casos, o recibo de pagamento assinado comprova a transação com total validade jurídica." }
+        },
+        {
+          "@type": "Question",
+          "name": "Como funciona o valor por extenso automático?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Ao digitar qualquer valor em reais no campo de valor, o nosso gerador converte automaticamente a quantia em texto oficial por extenso em português (ex: R$ 350,00 vira 'trezentos e cinquenta reais')." }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso gerar recibo com duas vias na mesma folha A4?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Sim. Você pode escolher imprimir ou baixar em PDF no formato de 2 vias (uma para o pagador e outra para o emissor) com linha pontilhada de corte, economizando papel." }
+        },
+        {
+          "@type": "Question",
+          "name": "Meus dados de cliente ou faturamento são enviados para a internet?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Não. Todo o processo de cálculo, valor por extenso e geração do PDF ocorre 100% de forma local no seu próprio navegador. Seus dados não são armazenados em nenhum servidor externo." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="/manifest.json" />
+<link rel="apple-touch-icon" href="/images/pwa-icon-192.png" />
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+
+<style>
+:root{
+  --bg:#faf6f1;--ink:#16213a;--mut:#5b6478;--coral:#ff6347;--navy:#16213a;
+  --sage:#e1e9e1;--card:#fff;--line:#e7dfd4;--field:#faf6f1;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0e1426;--ink:#f1ece4;--mut:#a3abbd;--card:#18213a;--sage:#1b2a33;--line:#2a3350;--field:#0e1426}
+}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.serif{font-family:"DM Serif Display",Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em}
+em{font-style:italic;color:var(--coral)}
+header{border-bottom:1px solid var(--line)}
+header .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-size:27px}
+.brand img{height:38px;width:auto;display:block}
+nav{display:flex;align-items:center;gap:4px;overflow-x:auto}
+nav a{font-size:13px;font-weight:500;text-decoration:none;color:var(--ink);padding:8px 10px;white-space:nowrap}
+nav a.cta{background:var(--coral);color:#fff;font-weight:700}
+.hero{padding:32px 0 30px}
+.crumb{font-size:12px;color:var(--mut);margin-bottom:16px}
+.hero h1{font-size:clamp(30px,5.8vw,52px);line-height:1.06;max-width:18em;margin:0 0 16px}
+.hero p{max-width:48em;color:var(--mut);margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--card);padding:5px 11px}
+.note{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0;color:var(--mut);font-size:13px;background:var(--card)}
+.note b{color:var(--ink)}
+
+.tool-band{background:var(--navy);color:#f4efe8;padding:42px 0 54px}
+.tool-band h2{font-size:clamp(25px,4.8vw,38px);line-height:1.08;margin:0 0 8px}
+.tool-band>.wrap>p{color:#b9c0d1;max-width:46em;margin:0 0 22px}
+
+.workspace{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:960px){.workspace{grid-template-columns:1fr 1fr;align-items:start}}
+
+.card{background:var(--card);color:var(--ink);padding:22px;box-shadow:10px 10px 0 var(--coral)}
+.section-title{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--coral);margin:16px 0 8px;display:flex;justify-content:space-between;align-items:center}
+.section-title:first-child{margin-top:0}
+
+.grid-2{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:520px){.grid-2{grid-template-columns:1fr 1fr}}
+
+label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;font:500 14px "Plus Jakarta Sans",sans-serif;padding:9px 11px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:0}
+input[type=text],input[type=number],input[type=date],select{height:40px}
+textarea{min-height:64px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+
+.modes{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--field);padding:4px;margin-bottom:16px;border:1px solid var(--line)}
+.modes button{font:600 12.5px "Plus Jakarta Sans",sans-serif;border:0;background:transparent;color:var(--mut);padding:8px 12px;cursor:pointer}
+.modes button[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+
+.preview-panel{background:var(--sage);color:var(--ink);padding:22px;position:relative}
+.preview-panel:after{content:"";position:absolute;top:0;right:0;border-style:solid;border-width:0 42px 42px 0;border-color:transparent var(--coral) transparent transparent}
+.preview-panel h3{margin:0 0 14px;font-size:18px}
+
+/* Folha de Recibo Estilizada */
+.receipt-sheet{background:#fff;border:1px solid #d3cbbf;padding:24px;box-shadow:0 6px 18px rgba(0,0,0,.08);font-family:"Plus Jakarta Sans",serif;color:#111;margin-bottom:16px;line-height:1.5}
+.receipt-box{border:2px solid #222;padding:18px;position:relative;background:#fff}
+.receipt-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #222;padding-bottom:12px;margin-bottom:14px;gap:10px}
+.receipt-title{font-family:"DM Serif Display",serif;font-size:24px;text-transform:uppercase;letter-spacing:.03em;margin:0}
+.receipt-val-badge{border:2px solid #222;padding:6px 14px;font-size:18px;font-weight:800;background:#faf6f1}
+.receipt-body{font-size:13.5px;color:#222;text-align:justify}
+.receipt-body p{margin:0 0 12px}
+.receipt-sign{margin-top:28px;text-align:center;display:flex;justify-content:flex-end}
+.receipt-sign-box{border-top:1px solid #222;width:240px;padding-top:4px;font-size:12px}
+.receipt-footer-sub{display:flex;justify-content:space-between;font-size:11px;color:#666;margin-top:14px;border-top:1px dashed #ccc;padding-top:6px}
+
+.cut-line{border-top:2px dashed #999;margin:18px 0;position:relative;text-align:center}
+.cut-line span{position:relative;top:-10px;background:var(--sage);padding:0 8px;font-size:11px;color:#777;font-weight:700}
+
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{font:700 13px "Plus Jakarta Sans",sans-serif;padding:11px 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--coral);border-color:var(--coral);color:#fff}
+
+.info{padding:46px 0}
+.info h2{font-size:clamp(24px,4.2vw,36px);margin:0 0 14px}
+.info h3{font-size:19px;margin:24px 0 8px}
+.info p{color:var(--mut);margin:0 0 14px;max-width:52em}
+.info ul{margin:0 0 18px 20px;padding:0;color:var(--mut)}
+.info li{margin-bottom:6px}
+
+.faq{border-top:1px solid var(--line);padding:36px 0}
+.faq h2{font-size:26px;margin:0 0 18px}
+details{background:var(--card);border:1px solid var(--line);margin-bottom:8px;padding:12px 16px}
+summary{font-weight:700;cursor:pointer;list-style:none}
+details p{margin:10px 0 0;color:var(--mut);font-size:14px}
+
+.links-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:20px}
+.links-grid a{display:block;background:var(--card);border:1px solid var(--line);padding:12px 14px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:600}
+.links-grid a:hover{border-color:var(--coral);color:var(--coral)}
+
+footer{background:var(--navy);color:#f4efe8;padding:32px 0 44px;border-top:1px solid var(--line);font-size:13px}
+footer a{color:#ff8a73;text-decoration:none}
+
+@media print{
+  header,.hero,.note,.tool-band h2,.tool-band>.wrap>p,.card,.actions,.info,.faq,footer{display:none !important}
+  body,.tool-band{background:#fff !important;color:#000 !important;padding:0 !important}
+  .wrap{max-width:100% !important;padding:0 !important}
+  .preview-panel{background:#fff !important;padding:0 !important}
+  .preview-panel:after{display:none !important}
+  .receipt-sheet{box-shadow:none !important;border:none !important;padding:0 !important;margin:0 !important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="https://toolyfi.com/" class="brand serif">
+      <img src="/images/toolyfi-header-emblem.png" alt="Toolyfi" width="38" height="38">
+      Toolyfi
+    </a>
+    <nav>
+      <a href="https://toolyfi.com/">Início</a>
+      <a href="https://toolyfi.com/Calculadora-taxas-marketplace.html">Calculadoras</a>
+      <a href="/pt-br/gerador-declaracao-conteudo/">Declaração Correios</a>
+      <a href="/pt-br/gerador-codigo-barras-ean13/">Código de Barras</a>
+      <a href="/pt-br/cortador-etiqueta-envio/" class="cta">Cortador 10x15</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="crumb"><a href="https://toolyfi.com/">Toolyfi</a> / <a href="https://toolyfi.com/Calculadora-taxas-marketplace.html">Calculadoras</a> / Gerador de Recibo Simples</div>
+      <h1 class="serif">Gerador de <em>Recibo Simples</em> em PDF para MEI e Autônomos</h1>
+      <p>Preencha os dados da venda ou prestação de serviço, gere o <strong>valor por extenso automaticamente</strong> e baixe em PDF ou imprima em 1 ou 2 vias por folha A4.</p>
+      <div class="chips">
+        <span>✍️ Valor por Extenso em Reais Automático</span>
+        <span>📄 Formato 1 Via ou 2 Vias (Corte A4)</span>
+        <span>💾 Lembrar Meus Dados (LocalStorage)</span>
+        <span>🔒 100% Seguro e Privado</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="note">
+    <div class="wrap">
+      <b>Validade Jurídica:</b> Para Microempreendedores Individuais (MEI) prestando serviços ou vendendo produtos para pessoa física, o recibo assinado é comprovante de quitação legal conforme o Código Civil Brasileiro (Art. 319 e 320).
+    </div>
+  </div>
+
+  <section class="tool-band">
+    <div class="wrap">
+      <h2 class="serif">Preencher e Emitir Recibo</h2>
+      <p>Complete as informações abaixo. A pré-visualização atualiza instantaneamente na tela.</p>
+
+      <div class="workspace">
+        <div class="card">
+          <div class="modes" role="tablist">
+            <button type="button" id="btn2Vias" class="mode-btn" aria-selected="true" onclick="setCopies(2)">2 Vias na Folha (Recomendado)</button>
+            <button type="button" id="btn1Via" class="mode-btn" aria-selected="false" onclick="setCopies(1)">1 Via na Folha</button>
+          </div>
+
+          <div class="section-title">
+            <span>1. Dados do Emissor (Quem Recebeu)</span>
+            <button type="button" onclick="saveIssuer()" style="font-size:11px;padding:3px 8px;border:1px solid var(--line);background:var(--field);cursor:pointer;">💾 Salvar Emissor</button>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="issuerName">Nome do Emissor / Razão Social *</label>
+              <input type="text" id="issuerName" placeholder="Ex: João da Silva MEI" oninput="updatePreview()">
+            </div>
+            <div>
+              <label for="issuerDoc">CPF ou CNPJ *</label>
+              <input type="text" id="issuerDoc" placeholder="000.000.000-00 ou CNPJ" oninput="updatePreview()">
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:10px;">
+            <div>
+              <label for="issuerCity">Cidade e Estado (UF)</label>
+              <input type="text" id="issuerCity" placeholder="Ex: São Paulo - SP" oninput="updatePreview()">
+            </div>
+            <div>
+              <label for="issuerPhone">Telefone / WhatsApp (opcional)</label>
+              <input type="text" id="issuerPhone" placeholder="(11) 98765-4321" oninput="updatePreview()">
+            </div>
+          </div>
+
+          <div class="section-title">2. Dados do Pagador (Cliente)</div>
+          <div class="grid-2">
+            <div>
+              <label for="payerName">Nome do Cliente / Pagador *</label>
+              <input type="text" id="payerName" placeholder="Ex: Maria Oliveira" oninput="updatePreview()">
+            </div>
+            <div>
+              <label for="payerDoc">CPF ou CNPJ do Cliente (opcional)</label>
+              <input type="text" id="payerDoc" placeholder="000.000.000-00" oninput="updatePreview()">
+            </div>
+          </div>
+
+          <div class="section-title">3. Pagamento &amp; Discriminação</div>
+          <div class="grid-2">
+            <div>
+              <label for="valAmount">Valor do Pagamento (R$) *</label>
+              <input type="number" id="valAmount" step="0.01" min="0.01" value="250.00" oninput="handleAmountInput()">
+            </div>
+            <div>
+              <label for="valDate">Data do Pagamento *</label>
+              <input type="date" id="valDate" oninput="updatePreview()">
+            </div>
+          </div>
+
+          <div style="margin-top:10px;">
+            <label for="valWords">Valor por Extenso (Automático)</label>
+            <input type="text" id="valWords" placeholder="Ex: duzentos e cinquenta reais" oninput="updatePreview()">
+          </div>
+
+          <div style="margin-top:10px;">
+            <label for="valRefer">Referente aos Serviços / Mercadorias de: *</label>
+            <textarea id="valRefer" rows="2" placeholder="Ex: Prestação de serviços de pintura residencial e reparos gerais." oninput="updatePreview()"></textarea>
+          </div>
+
+          <div class="grid-2" style="margin-top:10px;">
+            <div>
+              <label for="payMethod">Forma de Pagamento</label>
+              <select id="payMethod" onchange="updatePreview()">
+                <option value="Pix">Pix</option>
+                <option value="Dinheiro em espécie">Dinheiro em espécie</option>
+                <option value="Cartão de Crédito">Cartão de Crédito</option>
+                <option value="Cartão de Débito">Cartão de Débito</option>
+                <option value="Transferência Bancária (TED/DOC)">Transferência Bancária</option>
+                <option value="Boleto Bancário">Boleto Bancário</option>
+              </select>
+            </div>
+            <div>
+              <label for="receiptNum">Número do Recibo (opcional)</label>
+              <input type="text" id="receiptNum" value="001" oninput="updatePreview()">
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn primary" onclick="downloadPdf()">📥 Baixar Recibo em PDF</button>
+            <button type="button" class="btn" onclick="window.print()">🖨️ Imprimir Agora</button>
+            <button type="button" class="btn" onclick="clearPayer()">Limpar Cliente</button>
+          </div>
+        </div>
+
+        <div class="preview-panel">
+          <h3>Pré-visualização da Folha A4</h3>
+
+          <div class="receipt-sheet" id="printArea">
+            <!-- 1ª Via -->
+            <div class="receipt-box" id="boxVia1">
+              <div class="receipt-head">
+                <div>
+                  <h4 class="receipt-title">RECIBO DE PAGAMENTO</h4>
+                  <div style="font-size:12px;font-weight:700;color:#555;">Nº <span class="pv-num">001</span> · <span class="pv-tag-via">1ª VIA - CLIENTE</span></div>
+                </div>
+                <div class="receipt-val-badge">R$ <span class="pv-amount">250,00</span></div>
+              </div>
+
+              <div class="receipt-body">
+                <p>
+                  Recebi(emos) de <strong class="pv-payer-name">Maria Oliveira</strong><span class="pv-payer-doc-wrap">, inscrito(a) no CPF/CNPJ sob o nº <strong class="pv-payer-doc">-</strong></span>,
+                  a quantia de <strong>R$ <span class="pv-amount-2">250,00</span></strong> (<span class="pv-words" style="font-style:italic;">duzentos e cinquenta reais</span>),
+                  pago via <strong class="pv-method">Pix</strong>, referente a:
+                </p>
+                <div style="background:#faf6f1;border-left:3px solid #ff6347;padding:8px 12px;margin:10px 0;font-size:13px;" class="pv-refer">
+                  Prestação de serviços de pintura residencial e reparos gerais.
+                </div>
+                <p style="margin-top:12px;">
+                  Para maior clareza e firmeza, firmo(amos) o presente recibo dando plena, geral e irrevogável quitação da quantia recebida.
+                </p>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:20px;flex-wrap:wrap;gap:12px;">
+                <div style="font-size:12px;color:#333;">
+                  <span class="pv-city">São Paulo - SP</span>, <span class="pv-date">18 de Dezembro de 2026</span>
+                </div>
+                <div class="receipt-sign-box">
+                  <strong class="pv-issuer-name">João da Silva MEI</strong><br>
+                  <span style="color:#555;">CPF/CNPJ: <span class="pv-issuer-doc">000.000.000-00</span></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2ª Via Opcional -->
+            <div id="wrapVia2">
+              <div class="cut-line">
+                <span>✂ CORTE AQUI (2ª VIA DO EMISSOR)</span>
+              </div>
+
+              <div class="receipt-box" id="boxVia2">
+                <div class="receipt-head">
+                  <div>
+                    <h4 class="receipt-title">RECIBO DE PAGAMENTO</h4>
+                    <div style="font-size:12px;font-weight:700;color:#555;">Nº <span class="pv-num">001</span> · <span>2ª VIA - EMISSOR</span></div>
+                  </div>
+                  <div class="receipt-val-badge">R$ <span class="pv-amount">250,00</span></div>
+                </div>
+
+                <div class="receipt-body">
+                  <p>
+                    Recebi(emos) de <strong class="pv-payer-name">Maria Oliveira</strong><span class="pv-payer-doc-wrap">, inscrito(a) no CPF/CNPJ sob o nº <strong class="pv-payer-doc">-</strong></span>,
+                    a quantia de <strong>R$ <span class="pv-amount-2">250,00</span></strong> (<span class="pv-words" style="font-style:italic;">duzentos e cinquenta reais</span>),
+                    pago via <strong class="pv-method">Pix</strong>, referente a:
+                  </p>
+                  <div style="background:#faf6f1;border-left:3px solid #ff6347;padding:8px 12px;margin:10px 0;font-size:13px;" class="pv-refer">
+                    Prestação de serviços de pintura residencial e reparos gerais.
+                  </div>
+                </div>
+
+                <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;flex-wrap:wrap;gap:12px;">
+                  <div style="font-size:12px;color:#333;">
+                    <span class="pv-city">São Paulo - SP</span>, <span class="pv-date">18 de Dezembro de 2026</span>
+                  </div>
+                  <div class="receipt-sign-box">
+                    <strong class="pv-issuer-name">João da Silva MEI</strong><br>
+                    <span style="color:#555;">CPF/CNPJ: <span class="pv-issuer-doc">000.000.000-00</span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="info wrap">
+    <h2 class="serif">Quando o MEI ou Profissional Autônomo deve emitir Recibo Simples</h2>
+    <p>O recibo de pagamento é o instrumento mais prático e aceito do direito brasileiro para comprovar que uma obrigação financeira foi cumprida. Ele protege tanto quem paga quanto quem recebe o dinheiro.</p>
+
+    <h3>O que um Recibo Válido precisa conter:</h3>
+    <ul>
+      <li><strong>Identificação das partes:</strong> Nome completo e CPF/CNPJ do prestador (emissor) e do cliente (pagador).</li>
+      <li><strong>Valor em algarismos e por extenso:</strong> A transcrição por extenso evita qualquer adulteração de números e dá respaldo em caso de disputa bancária ou jurídica.</li>
+      <li><strong>Descrição do serviço ou produto:</strong> Discriminação clara do que foi contratado ou adquirido.</li>
+      <li><strong>Data e local:</strong> Dia exato do pagamento e o município onde ocorreu.</li>
+      <li><strong>Assinatura do emissor:</strong> Assinatura de próprio punho ou rubrica digital do titular do CNPJ ou CPF.</li>
+    </ul>
+
+    <h3>Importância das 2 Vias (Pagador e Emissor)</h3>
+    <p>Ao emitir um recibo com 2 vias na mesma folha, o cliente assina a via do emissor comprovando o recebimento da quitação, e o emissor assina a via do cliente. Isso garante controle contábil perfeito para a Declaração Anual do Simples Nacional (DASN-SIMEI) do MEI ao final do ano.</p>
+
+    <div class="faq">
+      <h2 class="serif">Perguntas Frequentes sobre Emissão de Recibos</h2>
+      <details>
+        <summary>O recibo simples substitui a Nota Fiscal para empresas (Pessoa Jurídica)?</summary>
+        <p>Não. Se o seu cliente for uma empresa com CNPJ (Pessoa Jurídica), o MEI é obrigado pela legislação a emitir a Nota Fiscal de Serviços eletrônica (NFS-e nacional) ou NF-e de venda. O recibo simples é voltado para serviços e vendas a pessoas físicas (consumidor final) ou como comprovante de sinal/entrada.</p>
+      </details>
+      <details>
+        <summary>Como guardar os recibos emitidos?</summary>
+        <p>Recomenda-se manter as vias assinadas guardadas (ou os arquivos PDF salvos) pelo prazo de 5 anos para comprovação perante a Receita Federal e auditoria do MEI.</p>
+      </details>
+      <details>
+        <summary>O documento em PDF possui validade jurídica?</summary>
+        <p>Sim. O recibo gerado em PDF pode ser impresso para assinatura física de próprio punho ou assinado eletronicamente com o certificado gov.br ou assinatura digital padrão ICP-Brasil.</p>
+      </details>
+    </div>
+
+    <div style="margin-top:36px;">
+      <h3 class="serif">Outras Ferramentas para Microempreendedores e E-commerce:</h3>
+      <div class="links-grid">
+        <a href="/pt-br/gerador-declaracao-conteudo/">Declaração de Conteúdo Correios PDF →</a>
+        <a href="/pt-br/calculadora-roas-ads/">Calculadora de ROAS e ROI Shopee Ads →</a>
+        <a href="/pt-br/gerador-codigo-barras-ean13/">Gerador de Código de Barras EAN-13 →</a>
+        <a href="/pt-br/gerador-tabela-medidas/">Gerador de Tabela de Medidas PNG →</a>
+        <a href="/pt-br/cortador-etiqueta-envio/">Cortador de Etiquetas Térmicas 10x15 →</a>
+        <a href="/pt-br/calculadora-shopee/">Calculadora Shopee Brasil →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;">
+    <div>
+      <strong>Toolyfi Brasil</strong> — Utilitários gratuitos para e-commerce, MEI e autônomos.
+      <br>© 2026 Toolyfi. Todos os direitos reservados.
+    </div>
+    <div>
+      <a href="https://toolyfi.com/privacy.html">Privacidade</a> ·
+      <a href="https://toolyfi.com/terms.html">Termos</a> ·
+      <a href="https://toolyfi.com/contact.html">Contato</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Algoritmo puro em português para conversão de número em extenso em Reais
+function numeroPorExtenso(valor) {
+  if (isNaN(valor) || valor <= 0) return "";
+  const unidades = ["", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "onze", "doze", "treze", "quatorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove"];
+  const dezenas = ["", "", "vinte", "trinta", "quarenta", "cinquenta", "sessenta", "setenta", "oitenta", "noventa"];
+  const centenas = ["", "cento", "duzentos", "trezentos", "quatrocentos", "quinhentos", "seiscentos", "setecentos", "oitocentos", "novecentos"];
+
+  function converterCentena(n) {
+    if (n === 100) return "cem";
+    let res = [];
+    const c = Math.floor(n / 100);
+    const d = Math.floor((n % 100) / 10);
+    const u = n % 10;
+    const du = n % 100;
+
+    if (c > 0) res.push(centenas[c]);
+    if (du > 0) {
+      if (du < 20) res.push(unidades[du]);
+      else {
+        if (d > 0) res.push(dezenas[d]);
+        if (u > 0) res.push(unidades[u]);
+      }
+    }
+    return res.join(" e ");
+  }
+
+  const inteiro = Math.floor(valor);
+  const centavos = Math.round((valor - inteiro) * 100);
+
+  let partes = [];
+  if (inteiro > 0) {
+    const milhoes = Math.floor(inteiro / 1000000);
+    const milhares = Math.floor((inteiro % 1000000) / 1000);
+    const resto = inteiro % 1000;
+
+    if (milhoes > 0) {
+      partes.push(converterCentena(milhoes) + (milhoes === 1 ? " milhão" : " milhões"));
+    }
+    if (milhares > 0) {
+      partes.push(converterCentena(milhares) + " mil");
+    }
+    if (resto > 0) {
+      partes.push(converterCentena(resto));
+    }
+    const txtReais = partes.join(", ");
+    partes = [txtReais + (inteiro === 1 ? " real" : " reais")];
+  }
+
+  if (centavos > 0) {
+    partes.push(converterCentena(centavos) + (centavos === 1 ? " centavo" : " centavos"));
+  }
+
+  return partes.join(" e ");
+}
+
+let numCopies = 2;
+function setCopies(n) {
+  numCopies = n;
+  document.getElementById("btn2Vias").setAttribute("aria-selected", n === 2 ? "true" : "false");
+  document.getElementById("btn1Via").setAttribute("aria-selected", n === 1 ? "true" : "false");
+  document.getElementById("wrapVia2").style.display = n === 2 ? "block" : "none";
+}
+
+function handleAmountInput() {
+  const v = parseFloat(document.getElementById("valAmount").value) || 0;
+  if (v > 0) {
+    document.getElementById("valWords").value = numeroPorExtenso(v);
+  } else {
+    document.getElementById("valWords").value = "";
+  }
+  updatePreview();
+}
+
+function updatePreview() {
+  const issuerName = document.getElementById("issuerName").value.trim() || "Nome do Emissor";
+  const issuerDoc = document.getElementById("issuerDoc").value.trim() || "-";
+  const issuerCity = document.getElementById("issuerCity").value.trim() || "Cidade - UF";
+  const payerName = document.getElementById("payerName").value.trim() || "Nome do Cliente";
+  const payerDoc = document.getElementById("payerDoc").value.trim();
+  const valAmount = parseFloat(document.getElementById("valAmount").value) || 0;
+  const valWords = document.getElementById("valWords").value.trim() || (valAmount > 0 ? numeroPorExtenso(valAmount) : "");
+  const valRefer = document.getElementById("valRefer").value.trim() || "Discriminação dos serviços prestados ou produtos adquiridos.";
+  const payMethod = document.getElementById("payMethod").value;
+  const receiptNum = document.getElementById("receiptNum").value.trim() || "001";
+  const rawDate = document.getElementById("valDate").value;
+
+  let dateFormatted = "Data não informada";
+  if (rawDate) {
+    const parts = rawDate.split("-");
+    if (parts.length === 3) {
+      const meses = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+      dateFormatted = `${parts[2]} de ${meses[parseInt(parts[1], 10) - 1]} de ${parts[0]}`;
+    }
+  }
+
+  const fmtBrl = valAmount.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  document.querySelectorAll(".pv-num").forEach(el => el.textContent = receiptNum);
+  document.querySelectorAll(".pv-amount").forEach(el => el.textContent = fmtBrl);
+  document.querySelectorAll(".pv-amount-2").forEach(el => el.textContent = fmtBrl);
+  document.querySelectorAll(".pv-words").forEach(el => el.textContent = valWords);
+  document.querySelectorAll(".pv-issuer-name").forEach(el => el.textContent = issuerName);
+  document.querySelectorAll(".pv-issuer-doc").forEach(el => el.textContent = issuerDoc);
+  document.querySelectorAll(".pv-city").forEach(el => el.textContent = issuerCity);
+  document.querySelectorAll(".pv-date").forEach(el => el.textContent = dateFormatted);
+  document.querySelectorAll(".pv-payer-name").forEach(el => el.textContent = payerName);
+  document.querySelectorAll(".pv-method").forEach(el => el.textContent = payMethod);
+  document.querySelectorAll(".pv-refer").forEach(el => el.textContent = valRefer);
+
+  document.querySelectorAll(".pv-payer-doc-wrap").forEach(el => {
+    if (payerDoc) {
+      el.style.display = "inline";
+      el.querySelector(".pv-payer-doc").textContent = payerDoc;
+    } else {
+      el.style.display = "none";
+    }
+  });
+}
+
+function saveIssuer() {
+  const data = {
+    name: document.getElementById("issuerName").value,
+    doc: document.getElementById("issuerDoc").value,
+    city: document.getElementById("issuerCity").value,
+    phone: document.getElementById("issuerPhone").value
+  };
+  localStorage.setItem("toolyfi_issuer_preset", JSON.stringify(data));
+  alert("Dados do emissor salvos com sucesso no seu navegador!");
+}
+
+function loadIssuer() {
+  try {
+    const saved = localStorage.getItem("toolyfi_issuer_preset");
+    if (saved) {
+      const data = JSON.parse(saved);
+      if (data.name) document.getElementById("issuerName").value = data.name;
+      if (data.doc) document.getElementById("issuerDoc").value = data.doc;
+      if (data.city) document.getElementById("issuerCity").value = data.city;
+      if (data.phone) document.getElementById("issuerPhone").value = data.phone;
+    }
+  } catch(e){}
+}
+
+function clearPayer() {
+  document.getElementById("payerName").value = "";
+  document.getElementById("payerDoc").value = "";
+  updatePreview();
+}
+
+// Sanitizador seguro para WinAnsi / PDF-Lib Standard Fonts
+function cleanWinAnsi(text) {
+  if (!text) return "";
+  return String(text)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^\x20-\x7E]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+async function downloadPdf() {
+  if (typeof PDFLib === "undefined") {
+    alert("Carregando biblioteca PDF... Por favor, clique novamente em 2 segundos ou use a opção 'Imprimir Agora'.");
+    return;
+  }
+
+  const { PDFDocument, rgb, StandardFonts } = PDFLib;
+  const pdfDoc = await PDFDocument.create();
+  // Folha A4: 595.28 x 841.89 pt
+  const page = pdfDoc.addPage([595.28, 841.89]);
+  const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+  const fontRegular = await pdfDoc.embedFont(StandardFonts.Helvetica);
+
+  const issuerName = cleanWinAnsi(document.getElementById("issuerName").value || "Nome do Emissor");
+  const issuerDoc = cleanWinAnsi(document.getElementById("issuerDoc").value || "-");
+  const issuerCity = cleanWinAnsi(document.getElementById("issuerCity").value || "Cidade - UF");
+  const payerName = cleanWinAnsi(document.getElementById("payerName").value || "Nome do Cliente");
+  const payerDoc = cleanWinAnsi(document.getElementById("payerDoc").value || "");
+  const valAmount = parseFloat(document.getElementById("valAmount").value) || 0;
+  const valWords = cleanWinAnsi(document.getElementById("valWords").value || numeroPorExtenso(valAmount));
+  const valRefer = cleanWinAnsi(document.getElementById("valRefer").value || "Servicos prestados.");
+  const payMethod = cleanWinAnsi(document.getElementById("payMethod").value);
+  const receiptNum = cleanWinAnsi(document.getElementById("receiptNum").value || "001");
+  const rawDate = document.getElementById("valDate").value;
+
+  let dateFormatted = "Data nao informada";
+  if (rawDate) {
+    const parts = rawDate.split("-");
+    if (parts.length === 3) {
+      const meses = ["Janeiro","Fevereiro","Marco","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+      dateFormatted = `${parts[2]} de ${meses[parseInt(parts[1], 10) - 1]} de ${parts[0]}`;
+    }
+  }
+
+  const fmtBrl = "R$ " + valAmount.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  function drawReceiptBox(topY, viaLabel) {
+    const boxX = 36;
+    const boxW = 595.28 - 72;
+    const boxH = 340;
+    const boxY = topY - boxH;
+
+    // Moldura principal
+    page.drawRectangle({
+      x: boxX,
+      y: boxY,
+      width: boxW,
+      height: boxH,
+      borderColor: rgb(0.1, 0.1, 0.1),
+      borderWidth: 1.5,
+      color: rgb(1, 1, 1)
+    });
+
+    // Cabeçalho
+    page.drawText("RECIBO DE PAGAMENTO", { x: boxX + 16, y: topY - 32, font: fontBold, size: 18, color: rgb(0.1, 0.1, 0.1) });
+    page.drawText(`No. ${receiptNum}  -  ${viaLabel}`, { x: boxX + 16, y: topY - 48, font: fontBold, size: 10, color: rgb(0.4, 0.4, 0.4) });
+
+    // Badge de Valor
+    const badgeW = 140;
+    page.drawRectangle({
+      x: boxX + boxW - badgeW - 16,
+      y: topY - 52,
+      width: badgeW,
+      height: 34,
+      borderColor: rgb(0.1, 0.1, 0.1),
+      borderWidth: 1.5,
+      color: rgb(0.97, 0.95, 0.92)
+    });
+    page.drawText(fmtBrl, { x: boxX + boxW - badgeW - 8, y: topY - 40, font: fontBold, size: 14, color: rgb(0.1, 0.1, 0.1) });
+
+    // Linha divisória
+    page.drawLine({
+      start: { x: boxX + 16, y: topY - 64 },
+      end: { x: boxX + boxW - 16, y: topY - 64 },
+      thickness: 1,
+      color: rgb(0.8, 0.8, 0.8)
+    });
+
+    // Texto de quitação
+    let textY = topY - 90;
+    const payerDocStr = payerDoc ? ` (CPF/CNPJ: ${payerDoc})` : "";
+    const line1 = `Recebi(emos) de ${payerName}${payerDocStr},`;
+    page.drawText(line1.substring(0, 75), { x: boxX + 16, y: textY, font: fontRegular, size: 10.5, color: rgb(0.15, 0.15, 0.15) });
+
+    textY -= 18;
+    const line2 = `a quantia de ${fmtBrl} (${valWords}),`;
+    page.drawText(line2.substring(0, 80), { x: boxX + 16, y: textY, font: fontBold, size: 10.5, color: rgb(0.15, 0.15, 0.15) });
+
+    textY -= 18;
+    const line3 = `pago atraves de ${payMethod}, referente a:`;
+    page.drawText(line3, { x: boxX + 16, y: textY, font: fontRegular, size: 10.5, color: rgb(0.15, 0.15, 0.15) });
+
+    // Caixa de descrição / referente
+    textY -= 14;
+    page.drawRectangle({
+      x: boxX + 16,
+      y: textY - 38,
+      width: boxW - 32,
+      height: 42,
+      color: rgb(0.97, 0.96, 0.94),
+      borderColor: rgb(0.88, 0.85, 0.8),
+      borderWidth: 1
+    });
+    page.drawText(valRefer.substring(0, 90), { x: boxX + 24, y: textY - 18, font: fontRegular, size: 9.5, color: rgb(0.1, 0.1, 0.1) });
+    if (valRefer.length > 90) {
+      page.drawText(valRefer.substring(90, 180), { x: boxX + 24, y: textY - 32, font: fontRegular, size: 9.5, color: rgb(0.1, 0.1, 0.1) });
+    }
+
+    textY -= 64;
+    const quitacao = "Para maior clareza e firmeza, firmo(amos) o presente recibo dando plena quitacao.";
+    page.drawText(quitacao, { x: boxX + 16, y: textY, font: fontRegular, size: 9.5, color: rgb(0.3, 0.3, 0.3) });
+
+    // Rodapé com data e assinatura
+    const botY = boxY + 28;
+    page.drawText(`${issuerCity}, ${dateFormatted}`, { x: boxX + 16, y: botY, font: fontRegular, size: 10, color: rgb(0.2, 0.2, 0.2) });
+
+    const signW = 210;
+    const signX = boxX + boxW - signW - 16;
+    page.drawLine({
+      start: { x: signX, y: botY + 18 },
+      end: { x: signX + signW, y: botY + 18 },
+      thickness: 1,
+      color: rgb(0.2, 0.2, 0.2)
+    });
+    page.drawText(issuerName.substring(0, 34), { x: signX, y: botY + 4, font: fontBold, size: 9.5, color: rgb(0.1, 0.1, 0.1) });
+    page.drawText(`CPF/CNPJ: ${issuerDoc}`, { x: signX, y: botY - 10, font: fontRegular, size: 8.5, color: rgb(0.4, 0.4, 0.4) });
+  }
+
+  // 1ª Via
+  drawReceiptBox(805, "1a VIA - CLIENTE");
+
+  // 2ª Via se selecionada
+  if (numCopies === 2) {
+    // Linha de corte tracejada
+    const cutY = 435;
+    for (let cx = 36; cx < 595.28 - 36; cx += 12) {
+      page.drawLine({ start: { x: cx, y: cutY }, end: { x: cx + 6, y: cutY }, thickness: 1, color: rgb(0.6, 0.6, 0.6) });
+    }
+    page.drawText("CORTE AQUI (2a VIA - EMISSOR)", { x: 230, y: cutY + 4, font: fontBold, size: 8, color: rgb(0.5, 0.5, 0.5) });
+
+    drawReceiptBox(415, "2a VIA - EMISSOR");
+  }
+
+  const pdfBytes = await pdfDoc.save();
+  const blob = new Blob([pdfBytes], { type: "application/pdf" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = `Recibo_${receiptNum}_${payerName.replace(/[^a-zA-Z0-9]/g, "_")}.pdf`;
+  link.click();
+}
+
+// Inicialização com a data de hoje
+const today = new Date().toISOString().split("T")[0];
+document.getElementById("valDate").value = today;
+
+loadIssuer();
+handleAmountInput();
+</script>
+<script src="/pwa-register.js" defer></script>
+</body>
+</html>

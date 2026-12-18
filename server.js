@@ -42,7 +42,9 @@ const INDEX_ALIASES = new Map([
   ['/pt-br/foto-mercado-livre-1200x1200/index.html', '/pt-br/foto-mercado-livre-1200x1200/'],
   ['/pt-br/gerador-declaracao-conteudo/index.html', '/pt-br/gerador-declaracao-conteudo/'],
   ['/pt-br/gerador-tabela-medidas/index.html', '/pt-br/gerador-tabela-medidas/'],
-  ['/pt-br/gerador-codigo-barras-ean13/index.html', '/pt-br/gerador-codigo-barras-ean13/']
+  ['/pt-br/gerador-codigo-barras-ean13/index.html', '/pt-br/gerador-codigo-barras-ean13/'],
+  ['/pt-br/calculadora-roas-ads/index.html', '/pt-br/calculadora-roas-ads/'],
+  ['/pt-br/gerador-recibo-mei/index.html', '/pt-br/gerador-recibo-mei/']
 ]);
 
 app.set('trust proxy', true);
