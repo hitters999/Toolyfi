@@ -45,7 +45,8 @@ const INDEX_ALIASES = new Map([
   ['/pt-br/gerador-codigo-barras-ean13/index.html', '/pt-br/gerador-codigo-barras-ean13/'],
   ['/pt-br/calculadora-roas-ads/index.html', '/pt-br/calculadora-roas-ads/'],
   ['/pt-br/gerador-recibo-mei/index.html', '/pt-br/gerador-recibo-mei/'],
-  ['/pt-br/calculadora-importacao-shein/index.html', '/pt-br/calculadora-importacao-shein/']
+  ['/pt-br/calculadora-importacao-shein/index.html', '/pt-br/calculadora-importacao-shein/'],
+  ['/pt-br/etiqueta-casada-shopee/index.html', '/pt-br/etiqueta-casada-shopee/']
 ]);
 
 app.set('trust proxy', true);
