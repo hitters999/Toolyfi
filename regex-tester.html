@@ -3,21 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Regex Tester: Test JavaScript Patterns Locally | Toolyfi</title>
+    <title>Regex Tester Online: Test &amp; Replace JS Patterns | Toolyfi</title>
     <meta
       name="description"
-      content="Test JavaScript regular expressions locally with live matches, flags, capture groups, indices, safe syntax errors, and a practical regex guide."
+      content="Free JavaScript regex tester with live matches, capture groups, replace preview, ready regex recipes, and a quick cheat sheet. Runs locally in your browser."
     />
     <meta
       name="keywords"
-      content="regex tester, regular expression tester, JavaScript regex tester, regex match tester, capture groups, regex flags"
+      content="regex tester, regular expression tester, JavaScript regex tester, regex replace tester, regex cheat sheet, capture groups, regex flags, email regex, cpf regex"
     />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://toolyfi.com/regex-tester.html" />
-    <meta property="og:title" content="Regex Tester: Test JavaScript Patterns Locally | Toolyfi" />
+    <meta property="og:title" content="Regex Tester Online: Test &amp; Replace JS Patterns | Toolyfi" />
     <meta
       property="og:description"
-      content="Test a JavaScript regular expression against sample text with live match details and capture groups in your browser."
+      content="Test JavaScript regular expressions locally with live highlights, capture groups, replace preview, 11 ready recipes, and a quick cheat sheet."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://toolyfi.com/regex-tester.html" />
@@ -35,9 +35,10 @@
         "@type": "WebApplication",
         "name": "Toolyfi Regex Tester",
         "url": "https://toolyfi.com/regex-tester.html",
-        "description": "A browser-local JavaScript regular expression tester with live matches, capture groups, flags, and syntax errors.",
+        "description": "A browser-local JavaScript regular expression tester with live matches, capture groups, flags, replace preview, copyable recipes, and syntax errors.",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Web",
+        "dateModified": "2026-12-20",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
       }
     </script>
@@ -135,10 +136,10 @@
           },
           {
             "@type": "Question",
-            "name": "How can I test a replacement expression?",
+            "name": "Can I test a replacement expression?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "This page focuses on matching and extraction. Copy the verified pattern into the relevant language or editor for replacement work, then test its replacement syntax separately."
+              "text": "Yes. Enter a replacement template in the Replace field (including $1, $2, or named backreferences like $<year>) to preview the substituted output live using JavaScript String.prototype.replace rules."
             }
           }
         ]
@@ -668,23 +669,237 @@
           display: none;
         }
       }
+      #readProgress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: var(--coral);
+        transform-origin: left center;
+        transform: scaleX(0);
+        z-index: 1000;
+        pointer-events: none;
+      }
+      .replace-row {
+        margin-top: 14px;
+      }
+      .replace-row input {
+        padding: 11px 12px;
+        border: 1px solid var(--line);
+        background: #fff;
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 0.88rem;
+      }
+      .replace-preview {
+        margin-top: 14px;
+        padding: 12px 14px;
+        background: var(--green);
+        border: 1px solid #cce3d6;
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 0.83rem;
+        white-space: pre-wrap;
+        word-break: break-word;
+        display: none;
+      }
+      .replace-preview.show {
+        display: block;
+      }
+      .replace-preview strong {
+        display: block;
+        margin-bottom: 5px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #17663c;
+      }
+      .tool-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .tool-actions button {
+        border: 1px solid var(--line);
+        background: #fff;
+        padding: 7px 11px;
+        color: var(--ink);
+        font-size: 0.74rem;
+        font-weight: 800;
+      }
+      .tool-actions button:hover {
+        border-color: var(--coral);
+        color: var(--coral);
+      }
+      .tool-actions button.copied {
+        background: #17663c;
+        border-color: #17663c;
+        color: #fff;
+      }
+      .recipes-section {
+        margin: 0 0 58px;
+      }
+      .recipes-section h2,
+      .cheat-section h2 {
+        margin: 0 0 10px;
+        font-size: clamp(1.6rem, 3vw, 2.3rem);
+      }
+      .recipes-section > p,
+      .cheat-section > p {
+        margin: 0 0 22px;
+        color: var(--muted);
+        max-width: 680px;
+      }
+      .recipes-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .recipe-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 16px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+      .recipe-card h3 {
+        margin: 0 0 4px;
+        font-size: 1.02rem;
+      }
+      .recipe-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+      .recipe-card code {
+        display: block;
+        padding: 8px 10px;
+        background: var(--blue);
+        color: #274456;
+        font-size: 0.74rem;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      .recipe-btns {
+        display: flex;
+        gap: 8px;
+      }
+      .recipe-btns button {
+        flex: 1;
+        padding: 7px 10px;
+        font-size: 0.73rem;
+        font-weight: 800;
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--ink);
+      }
+      .recipe-btns button.load {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .recipe-btns button:hover {
+        border-color: var(--coral);
+      }
+      .recipe-btns button.copied {
+        background: #17663c;
+        border-color: #17663c;
+        color: #fff;
+      }
+      .cheat-section {
+        margin: 0 0 58px;
+      }
+      .cheat-scroll {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        background: var(--paper);
+      }
+      .cheat-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.86rem;
+      }
+      .cheat-table th,
+      .cheat-table td {
+        text-align: left;
+        padding: 11px 14px;
+        border-bottom: 1px solid var(--line);
+      }
+      .cheat-table th {
+        background: #f5efe6;
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+      }
+      .cheat-table code {
+        background: var(--blue);
+        color: #274456;
+        padding: 2px 6px;
+        font-size: 0.8rem;
+      }
+      details summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      details summary::-webkit-details-marker {
+        display: none;
+      }
+      details summary::after {
+        content: "+";
+        font-size: 1.2rem;
+        line-height: 1;
+        color: var(--coral);
+        transition: transform 220ms var(--ease);
+      }
+      details[open] summary::after {
+        transform: rotate(45deg);
+      }
+      @media (max-width: 960px) {
+        .recipes-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 640px) {
+        .recipes-grid {
+          grid-template-columns: 1fr;
+        }
+      }
       @media (prefers-reduced-motion: no-preference) {
         .tool-card,
         .metric,
-        .related a {
+        .recipe-card,
+        .related a,
+        .tool-actions button,
+        .recipe-btns button {
           transition:
             transform 180ms var(--ease),
-            box-shadow 180ms var(--ease);
+            box-shadow 180ms var(--ease),
+            border-color 180ms var(--ease),
+            background-color 180ms ease;
         }
+        .recipe-card:hover,
         .related a:hover {
           transform: translateY(-3px);
+          box-shadow: 0 12px 28px rgba(23, 36, 55, 0.08);
+        }
+        .tool-actions button:active,
+        .recipe-btns button:active {
+          transform: scale(0.97);
         }
       }
     </style>
       <meta property="og:site_name" content="Toolyfi" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Regex Tester: Test JavaScript Patterns Locally | Toolyfi" />
-    <meta name="twitter:description" content="Test JavaScript regular expressions locally with live matches, flags, capture groups, indices, safe syntax errors, and a practical regex guide." />
+    <meta name="twitter:title" content="Regex Tester Online: Test &amp; Replace JS Patterns | Toolyfi" />
+    <meta name="twitter:description" content="Free JavaScript regex tester with live matches, capture groups, replace preview, ready regex recipes, and a quick cheat sheet. Runs locally in your browser." />
     <meta name="twitter:image" content="https://toolyfi.com/images/toolyfi-regex-tester-hero.webp" />
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y3ETYH2QF0"></script>
@@ -704,6 +919,7 @@
     ></script>
 </head>
   <body>
+    <div id="readProgress" aria-hidden="true"></div>
     <header class="site-header">
       <a href="index.html" class="logo" aria-label="Toolyfi home"
         ><img src="images/toolyfi-header-emblem.png" alt="" />Toolyfi</a
@@ -774,7 +990,7 @@ Anna and Ben are learning JavaScript in Karachi. Ava writes regular expressions 
                   <button
                     type="button"
                     data-pattern="\b\d{4}-\d{2}-\d{2}\b"
-                    data-text="Release date: 2026-08-21\nArchive date: 2025-12-31"
+                    data-text="Release date: 2026-08-21&#10;Archive date: 2025-12-31"
                   >
                     ISO dates</button
                   ><button
@@ -791,6 +1007,19 @@ Anna and Ben are learning JavaScript in Karachi. Ava writes regular expressions 
                     URLs</button
                   ><button class="secondary" type="button" id="clear">Clear</button>
                 </div>
+                <div class="replace-row">
+                  <label for="replaceInput">Replace with (optional — supports $1, $2, $&amp;)</label>
+                  <input
+                    id="replaceInput"
+                    placeholder="e.g. [$1] or [REDACTED]"
+                    spellcheck="false"
+                  />
+                </div>
+                <div class="tool-actions">
+                  <button type="button" id="copyLiteral">Copy /pattern/flags</button>
+                  <button type="button" id="copyJs">Copy JS RegExp</button>
+                  <button type="button" id="copyReplaced">Copy replaced text</button>
+                </div>
               </div>
               <div class="results">
                 <div class="result-head">
@@ -798,6 +1027,10 @@ Anna and Ben are learning JavaScript in Karachi. Ava writes regular expressions 
                   <span class="status" id="status" aria-live="polite">Ready</span>
                 </div>
                 <div class="highlight" id="highlight" aria-label="Highlighted matches"></div>
+                <div class="replace-preview" id="replacePreview" aria-live="polite">
+                  <strong>Replace preview</strong>
+                  <span id="replaceOutput"></span>
+                </div>
                 <div class="match-list" id="matchList"></div>
               </div>
             </div>
@@ -807,6 +1040,44 @@ Anna and Ben are learning JavaScript in Karachi. Ava writes regular expressions 
           <div class="metric"><strong id="matchCount">0</strong><span>matches found</span></div>
           <div class="metric"><strong id="groupCount">0</strong><span>capture groups</span></div>
           <div class="metric"><strong id="charCount">0</strong><span>test characters</span></div>
+        </section>
+        <section class="recipes-section" id="recipes" aria-labelledby="recipes-heading">
+          <div class="eyebrow">Ready-to-test library</div>
+          <h2 id="recipes-heading">Common JavaScript Regex Recipes</h2>
+          <p>
+            Click <strong>Load</strong> to inspect a pattern and sample input inside the tester above,
+            or <strong>Copy</strong> to paste the JavaScript literal straight into your codebase.
+          </p>
+          <div class="recipes-grid" id="recipesGrid"></div>
+        </section>
+        <section class="cheat-section" id="cheatsheet" aria-labelledby="cheat-heading">
+          <div class="eyebrow">Quick reference</div>
+          <h2 id="cheat-heading">JavaScript Regex Cheat Sheet</h2>
+          <p>Scan the tokens, quantifiers, anchors, and flags supported by modern browser RegExp engines.</p>
+          <div class="cheat-scroll">
+            <table class="cheat-table">
+              <thead>
+                <tr>
+                  <th>Token</th>
+                  <th>Meaning</th>
+                  <th>Example</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>\d</code> / <code>\D</code></td><td>Digit (0–9) / non-digit</td><td><code>\d{4}</code> matches <code>2026</code></td></tr>
+                <tr><td><code>\w</code> / <code>\W</code></td><td>Word char (A–Z, a–z, 0–9, _) / non-word</td><td><code>\w+</code> matches <code>toolyfi_1</code></td></tr>
+                <tr><td><code>\s</code> / <code>\S</code></td><td>Whitespace (space, tab, newline) / non-space</td><td><code>a\sb</code> matches <code>a b</code></td></tr>
+                <tr><td><code>.</code></td><td>Any char except newline (or all with <code>s</code> flag)</td><td><code>h.t</code> matches <code>hat</code>, <code>hot</code></td></tr>
+                <tr><td><code>^</code> / <code>$</code></td><td>Start / end of string (or line with <code>m</code> flag)</td><td><code>^\d+$</code> digits only</td></tr>
+                <tr><td><code>\b</code></td><td>Word boundary</td><td><code>\bcat\b</code> skips <code>catalog</code></td></tr>
+                <tr><td><code>*</code> / <code>+</code> / <code>?</code></td><td>0 or more / 1 or more / 0 or 1</td><td><code>https?</code> matches <code>http</code>, <code>https</code></td></tr>
+                <tr><td><code>{n,m}</code></td><td>Between n and m repetitions</td><td><code>\d{2,4}</code></td></tr>
+                <tr><td><code>(...)</code> / <code>(?:...)</code></td><td>Capturing group / non-capturing group</td><td><code>(?&lt;year&gt;\d{4})</code> named group</td></tr>
+                <tr><td><code>(?=...)</code> / <code>(?!...)</code></td><td>Positive / negative lookahead</td><td><code>\d+(?=px)</code> number before <code>px</code></td></tr>
+                <tr><td><code>g i m s u</code></td><td>Global, ignore case, multiline, dotAll, Unicode</td><td><code>/pattern/gi</code></td></tr>
+              </tbody>
+            </table>
+          </div>
         </section>
         <section class="content">
           <article>
@@ -826,7 +1097,7 @@ Anna and Ben are learning JavaScript in Karachi. Ava writes regular expressions 
               Start with a concrete question. Instead of beginning with a dense expression, decide
               what a successful match should look like, what must not match, and where the text may
               vary. Then write the smallest pattern that expresses that rule. For example,
-              <code>\\b\\d{4}-\\d{2}-\\d{2}\\b</code> describes a date-shaped sequence such as
+              <code>\b\d{4}-\d{2}-\d{2}\b</code> describes a date-shaped sequence such as
               2026-08-21. It does not establish that the date exists on a calendar, identify who
               entered it, or prove that a record is trustworthy. Keeping those limits visible makes
               a regex easier to review and less likely to be used as a false security boundary.
@@ -871,7 +1142,7 @@ Anna and Ben are learning JavaScript in Karachi. Ava writes regular expressions 
               A common source of confusion is mixing a regex flag with a pattern token. A global
               search uses <code>g</code> outside the expression, while a global-looking character
               class such as <code>[A-Z]</code> is part of the pattern itself. Likewise, boundaries
-              such as <code>\\b</code> can be useful for finding a whole ASCII-style word, but their
+              such as <code>\b</code> can be useful for finding a whole ASCII-style word, but their
               exact behavior depends on the engine's word-character rules. If your data includes
               non-English names or symbols, test those characters directly rather than assuming an
               example written for English behaves identically.
@@ -879,7 +1150,7 @@ Anna and Ben are learning JavaScript in Karachi. Ava writes regular expressions 
             <h2 id="groups">Use capture groups for extraction</h2>
             <p>
               Parentheses create capture groups. Consider the email-shaped example
-              <code>([\\w.+-]+)@([\\w-]+\\.[\\w.-]+)</code>. The whole match is the complete
+              <code>([\w.+-]+)@([\w-]+\.[\w.-]+)</code>. The whole match is the complete
               address. Group one is the text before the at sign, and group two is the domain-shaped
               text after it. A tester is valuable here because it shows both the whole match and the
               individual pieces. If you intended a group to be structural only, use non-capturing
@@ -899,8 +1170,8 @@ Anna and Ben are learning JavaScript in Karachi. Ava writes regular expressions 
               character chosen from a, b, or c. <code>[A-Z]</code> matches one uppercase English
               letter. A negated class begins with <code>^</code> inside the brackets, so
               <code>[^,]+</code> means one or more characters that are not a comma. The shorthand
-              <code>\\d</code> is often used for digits, <code>\\s</code> for whitespace, and
-              <code>\\w</code> for word characters. Quantifiers describe how many times the
+              <code>\d</code> is often used for digits, <code>\s</code> for whitespace, and
+              <code>\w</code> for word characters. Quantifiers describe how many times the
               preceding token may occur: <code>?</code>, <code>*</code>, <code>+</code>, and
               <code>{n,m}</code>.
             </p>
@@ -938,7 +1209,7 @@ Anna and Ben are learning JavaScript in Karachi. Ava writes regular expressions 
               the browser reject the pattern. The status label above reports the native error
               message instead of pretending that no matches were found. Correct the earliest
               structural problem first, then retest. For an opening bracket, look for its closing
-              bracket. For a literal dot, escape it as <code>\\.</code>. For a literal plus or
+              bracket. For a literal dot, escape it as <code>\.</code>. For a literal plus or
               question mark, escape it too. Error messages are clues, not a replacement for
               understanding the pattern.
             </p>
@@ -983,7 +1254,7 @@ Anna and Ben are learning JavaScript in Karachi. Ava writes regular expressions 
             </p>
             <p>
               This discipline is especially helpful with broad tokens such as dot and
-              <code>\\w</code>. A dot can match almost any character except a line terminator unless
+              <code>\w</code>. A dot can match almost any character except a line terminator unless
               dotAll mode is active. A word-character shorthand is not a promise that a field is a
               human name or a safe account identifier. Give every expression a short collection of
               positive and negative examples. When requirements change, add an example first,
@@ -994,7 +1265,7 @@ Anna and Ben are learning JavaScript in Karachi. Ava writes regular expressions 
             <h2 id="escaping">Escape punctuation deliberately</h2>
             <p>
               Regex punctuation is one of the most common sources of accidental behavior. A plain
-              period means “any single character,” while <code>\\.</code> means a literal period.
+              period means “any single character,” while <code>\.</code> means a literal period.
               The same distinction matters for plus, question mark, asterisk, parentheses, square
               brackets, curly braces, pipe, caret, dollar sign, and backslash. When you search for a
               literal punctuation mark, escape it unless the current context clearly makes it
@@ -1016,7 +1287,7 @@ Anna and Ben are learning JavaScript in Karachi. Ava writes regular expressions 
               space, a tab, a non-breaking space, or a line ending copied from another system. The
               index and character length shown in this workspace help expose where a visible-looking
               word begins and ends, but the test set should still include line breaks and extra
-              whitespace when real input can contain them. Use <code>\\s</code> only when the rule
+              whitespace when real input can contain them. Use <code>\s</code> only when the rule
               truly allows all whitespace characters; use a literal space when one ordinary space is
               the intended requirement.
             </p>
@@ -1031,7 +1302,7 @@ Anna and Ben are learning JavaScript in Karachi. Ava writes regular expressions 
             <h2 id="named-groups">Use named groups when code needs clarity</h2>
             <p>
               Modern JavaScript supports named capture groups, for example
-              <code>(?&lt;year&gt;\\d{4})-(?&lt;month&gt;\\d{2})-(?&lt;day&gt;\\d{2})</code>. The
+              <code>(?&lt;year&gt;\d{4})-(?&lt;month&gt;\d{2})-(?&lt;day&gt;\d{2})</code>. The
               pattern still matches a date-shaped string, but application code can refer to
               meaningful labels instead of remembering that group one is the year and group three is
               the day. This is helpful when a pattern grows or when several people maintain it.
@@ -1058,7 +1329,7 @@ Anna and Ben are learning JavaScript in Karachi. Ava writes regular expressions 
               result.
             </p>
             <p>
-              Unicode property escapes such as <code>\\p{L}</code> can be useful in modern
+              Unicode property escapes such as <code>\p{L}</code> can be useful in modern
               JavaScript when a rule concerns letters across scripts, usually with the
               <code>u</code> flag. They should be introduced with compatibility and product
               requirements in mind, not merely because they look more advanced. A name policy may
@@ -1147,11 +1418,12 @@ Anna and Ben are learning JavaScript in Karachi. Ava writes regular expressions 
           </article>
           <aside class="aside">
             <h2>On this page</h2>
-            <a href="#what-is">What a regex tester does</a
+            <a href="#recipes">Regex recipes</a><a href="#cheatsheet">Quick cheat sheet</a
+            ><a href="#what-is">What a regex tester does</a
             ><a href="#workspace">Workspace overview</a><a href="#flags">Flags</a
             ><a href="#groups">Capture groups</a><a href="#classes">Character classes</a
             ><a href="#anchors">Anchors and alternation</a><a href="#errors">Syntax errors</a
-            ><a href="#quality">Maintainability</a>
+            ><a href="#quality">Maintainability</a><a href="#faq">FAQ</a>
           </aside>
         </section>
         <section class="faq" id="faq">
@@ -1224,8 +1496,9 @@ Anna and Ben are learning JavaScript in Karachi. Ava writes regular expressions 
             <details>
               <summary>Can I test replacements here?</summary>
               <p>
-                This focused workspace tests matching and extraction. Verify replacement syntax in
-                the language or editor where it will run.
+                Yes. Enter a replacement template in the Replace field (including <code>$1</code>,
+                <code>$2</code>, or named backreferences like <code>$&lt;year&gt;</code>) to preview
+                the live JavaScript output right beside your matches.
               </p>
             </details>
           </div>
@@ -1259,6 +1532,9 @@ Anna and Ben are learning JavaScript in Karachi. Ava writes regular expressions 
     <script>
       const patternInput = document.getElementById("pattern");
       const testText = document.getElementById("testText");
+      const replaceInput = document.getElementById("replaceInput");
+      const replacePreview = document.getElementById("replacePreview");
+      const replaceOutput = document.getElementById("replaceOutput");
       const status = document.getElementById("status");
       const highlight = document.getElementById("highlight");
       const matchList = document.getElementById("matchList");
@@ -1267,22 +1543,156 @@ Anna and Ben are learning JavaScript in Karachi. Ava writes regular expressions 
           /[&<>'"]/g,
           (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[char],
         );
+
+      const RECIPES = [
+        {
+          name: "Email Address",
+          desc: "Capture local part and domain name.",
+          pattern: "([\\w.+-]+)@([\\w-]+\\.[\\w.-]+)",
+          flags: "gi",
+          sample: "Sales: sales@toolyfi.com\nSupport: help+dev@example.org\nBad: missing@domain",
+          replace: "$1 [at] $2",
+        },
+        {
+          name: "URL (http / https)",
+          desc: "Extract links from logs or markdown.",
+          pattern: "https?:\\/\\/[^\\s)\"'>]+",
+          flags: "gi",
+          sample: "Docs: https://toolyfi.com/regex-tester.html\nOld: http://example.org/api?v=2",
+          replace: "<a href=\"$&\">$&</a>",
+        },
+        {
+          name: "Named ISO Date",
+          desc: "Extract year, month, and day by name.",
+          pattern: "(?<year>\\d{4})-(?<month>\\d{2})-(?<day>\\d{2})",
+          flags: "g",
+          sample: "Release date: 2026-12-20\nArchive date: 2025-12-31",
+          replace: "$<day>/$<month>/$<year>",
+        },
+        {
+          name: "US / Intl Phone",
+          desc: "Match common formatted phone numbers.",
+          pattern: "(?:\\+?\\d{1,3}[\\s.-]?)?(?:\\(?\\d{2,3}\\)?[\\s.-]?)\\d{3,5}[\\s.-]?\\d{4}",
+          flags: "g",
+          sample: "US: (415) 555-0192\nIntl: +55 11 98765-4321\nShort: 12345",
+          replace: "[PHONE]",
+        },
+        {
+          name: "Brazil CPF Format",
+          desc: "Shape check only (validate digits in code).",
+          pattern: "\\b\\d{3}\\.?\\d{3}\\.?\\d{3}-?\\d{2}\\b",
+          flags: "g",
+          sample: "Masked: 123.456.789-01\nCompact: 12345678901\nInvalid: 12.345",
+          replace: "***.***.***-**",
+        },
+        {
+          name: "Brazil CEP Postal Code",
+          desc: "Match 8-digit Brazilian postal codes.",
+          pattern: "\\b\\d{5}-?\\d{3}\\b",
+          flags: "g",
+          sample: "SP: 01310-100\nRJ: 20040020\nWrong: 1234-56",
+          replace: "$&",
+        },
+        {
+          name: "Strong Password Check",
+          desc: "8+ chars, upper, lower, digit, and symbol.",
+          pattern: "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^\\w\\s]).{8,}$",
+          flags: "gm",
+          sample: "weakpass\nStrong#2026\nNoSymbol123\nValid!99x",
+          replace: "OK: $&",
+        },
+        {
+          name: "IPv4 Address",
+          desc: "Match valid 0–255 dotted-quad octets.",
+          pattern: "\\b(?:(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\.){3}(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\b",
+          flags: "g",
+          sample: "Local: 127.0.0.1\nServer: 192.168.1.42\nInvalid: 999.10.2.1",
+          replace: "[IP]",
+        },
+        {
+          name: "Hex Color Code",
+          desc: "Match 3- or 6-digit CSS hex colors.",
+          pattern: "#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\\b",
+          flags: "g",
+          sample: "Coral: #ef6c54\nIvory: #faf8f4\nShort: #fff\nBad: #12345",
+          replace: "var(--color)",
+        },
+        {
+          name: "URL Slug",
+          desc: "Lowercase words joined by single hyphens.",
+          pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          flags: "gm",
+          sample: "regex-tester-online\nBad_Slug!\nclean-2026-guide\n-leading",
+          replace: "/$&",
+        },
+        {
+          name: "HTML Tag Extractor",
+          desc: "Find opening or self-closing tags.",
+          pattern: "<([a-z][a-z0-9]*)\\b[^>]*>",
+          flags: "gi",
+          sample: "<section class=\"hero\">\n  <h1>Hello</h1>\n  <img src=\"a.webp\" alt=\"\">\n</section>",
+          replace: "[$1]",
+        },
+      ];
+
       function getFlags() {
         return [...document.querySelectorAll("#flags input:checked")]
           .map((input) => input.value)
           .join("");
       }
+      function setFlags(flagStr) {
+        document.querySelectorAll("#flags input").forEach((input) => {
+          input.checked = flagStr.includes(input.value);
+        });
+      }
       function setStatus(text, error = false) {
         status.textContent = text;
         status.classList.toggle("error", error);
       }
+      function flashButton(btn, msg) {
+        const orig = btn.dataset.origLabel || btn.textContent;
+        btn.dataset.origLabel = orig;
+        btn.textContent = msg;
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove("copied");
+        }, 1600);
+      }
+      async function copyText(str, btn, label) {
+        try {
+          await navigator.clipboard.writeText(str);
+          flashButton(btn, label || "Copied ✓");
+        } catch (err) {
+          flashButton(btn, "Copy failed");
+        }
+      }
+      function getMatchesSafe(regex, text) {
+        if (!regex.global) {
+          const single = regex.exec(text);
+          return single ? [single] : [];
+        }
+        const results = [];
+        const maxMatches = 500;
+        regex.lastIndex = 0;
+        let m;
+        while ((m = regex.exec(text)) !== null && results.length < maxMatches) {
+          results.push(m);
+          if (m[0].length === 0) regex.lastIndex += 1;
+        }
+        return results;
+      }
+      let lastReplacedText = "";
       function render() {
         const source = patternInput.value;
         const text = testText.value;
+        const repl = replaceInput.value;
         document.getElementById("charCount").textContent = text.length;
         if (!source) {
           highlight.textContent = text || "Enter a pattern and test string to see matches.";
           matchList.innerHTML = '<p class="empty">No pattern entered yet.</p>';
+          replacePreview.classList.remove("show");
+          lastReplacedText = text;
           document.getElementById("matchCount").textContent = "0";
           document.getElementById("groupCount").textContent = "0";
           setStatus("Ready");
@@ -1294,14 +1704,14 @@ Anna and Ben are learning JavaScript in Karachi. Ava writes regular expressions 
         } catch (error) {
           highlight.textContent = text;
           matchList.innerHTML = '<p class="empty">Correct the expression and try again.</p>';
+          replacePreview.classList.remove("show");
+          lastReplacedText = "";
           document.getElementById("matchCount").textContent = "0";
           document.getElementById("groupCount").textContent = "0";
           setStatus(error.message, true);
           return;
         }
-        const scanFlags = regex.flags.includes("g") ? regex.flags : `${regex.flags}g`;
-        const scanner = new RegExp(regex.source, scanFlags);
-        const matches = [...text.matchAll(scanner)];
+        const matches = getMatchesSafe(regex, text);
         const spans = matches
           .filter((match) => match[0].length > 0)
           .map((match) => ({
@@ -1325,21 +1735,39 @@ Anna and Ben are learning JavaScript in Karachi. Ava writes regular expressions 
         );
         document.getElementById("matchCount").textContent = matches.length;
         document.getElementById("groupCount").textContent = maximumGroups;
+        const flagNote = !regex.global && matches.length ? " (first only · g off)" : "";
         setStatus(
           matches.length
-            ? `${matches.length} match${matches.length === 1 ? "" : "es"}`
+            ? `${matches.length} match${matches.length === 1 ? "" : "es"}${flagNote}`
             : "No matches",
         );
+        if (repl.length > 0) {
+          try {
+            const rCopy = new RegExp(regex.source, regex.flags);
+            lastReplacedText = text.replace(rCopy, repl);
+            replaceOutput.textContent = lastReplacedText;
+            replacePreview.classList.add("show");
+          } catch (err) {
+            replacePreview.classList.remove("show");
+            lastReplacedText = "";
+          }
+        } else {
+          replacePreview.classList.remove("show");
+          lastReplacedText = "";
+        }
         matchList.innerHTML = matches.length
           ? matches
               .map((match, index) => {
                 const groups = match.slice(1);
+                const named = match.groups ? Object.entries(match.groups) : [];
                 const groupMarkup = groups.length
                   ? `<div class="groups">Capture groups${groups
                       .map(
                         (group, groupIndex) =>
                           `<code>${groupIndex + 1}: ${escapeHtml(group ?? "undefined")}</code>`,
                       )
+                      .join("")}${named
+                      .map(([k, v]) => `<code>${escapeHtml(k)}: ${escapeHtml(v ?? "undefined")}</code>`)
                       .join("")}</div>`
                   : "";
                 const title = `Match ${index + 1} · index ${match.index}`;
@@ -1350,11 +1778,41 @@ Anna and Ben are learning JavaScript in Karachi. Ava writes regular expressions 
               .join("")
           : '<p class="empty">No part of the current test string matches this expression.</p>';
       }
+
+      const recipesGrid = document.getElementById("recipesGrid");
+      recipesGrid.innerHTML = RECIPES.map(
+        (rec, idx) =>
+          `<div class="recipe-card">` +
+          `<div><h3>${escapeHtml(rec.name)}</h3><p>${escapeHtml(rec.desc)}</p></div>` +
+          `<code>/${escapeHtml(rec.pattern)}/${escapeHtml(rec.flags)}</code>` +
+          `<div class="recipe-btns">` +
+          `<button type="button" class="load" data-idx="${idx}">Load in tester</button>` +
+          `<button type="button" class="copy-rec" data-idx="${idx}">Copy</button>` +
+          `</div></div>`,
+      ).join("");
+      recipesGrid.addEventListener("click", (e) => {
+        const loadBtn = e.target.closest("button.load");
+        const copyBtn = e.target.closest("button.copy-rec");
+        if (loadBtn) {
+          const rec = RECIPES[Number(loadBtn.dataset.idx)];
+          patternInput.value = rec.pattern;
+          testText.value = rec.sample;
+          replaceInput.value = rec.replace || "";
+          setFlags(rec.flags);
+          render();
+          document.getElementById("tool-heading").scrollIntoView({ behavior: "smooth", block: "start" });
+        } else if (copyBtn) {
+          const rec = RECIPES[Number(copyBtn.dataset.idx)];
+          copyText(`/${rec.pattern}/${rec.flags}`, copyBtn, "Copied ✓");
+        }
+      });
+
       document
         .querySelectorAll("#flags input")
         .forEach((input) => input.addEventListener("change", render));
       patternInput.addEventListener("input", render);
       testText.addEventListener("input", render);
+      replaceInput.addEventListener("input", render);
       document.querySelectorAll(".examples button[data-pattern]").forEach((button) =>
         button.addEventListener("click", () => {
           patternInput.value = button.dataset.pattern;
@@ -1366,9 +1824,41 @@ Anna and Ben are learning JavaScript in Karachi. Ava writes regular expressions 
       document.getElementById("clear").addEventListener("click", () => {
         patternInput.value = "";
         testText.value = "";
+        replaceInput.value = "";
         render();
         patternInput.focus();
       });
+      document.getElementById("copyLiteral").addEventListener("click", (e) => {
+        copyText(`/${patternInput.value}/${getFlags()}`, e.currentTarget, "Literal copied ✓");
+      });
+      document.getElementById("copyJs").addEventListener("click", (e) => {
+        const escaped = patternInput.value.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+        copyText(`new RegExp("${escaped}", "${getFlags()}")`, e.currentTarget, "JS copied ✓");
+      });
+      document.getElementById("copyReplaced").addEventListener("click", (e) => {
+        if (!replaceInput.value) {
+          flashButton(e.currentTarget, "Add replace text");
+          return;
+        }
+        copyText(lastReplacedText, e.currentTarget, "Output copied ✓");
+      });
+
+      const bar = document.getElementById("readProgress");
+      let tick = false;
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (tick) return;
+          tick = true;
+          requestAnimationFrame(() => {
+            tick = false;
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            bar.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4) : 0})`;
+          });
+        },
+        { passive: true },
+      );
+
       render();
     </script>
     <script src="/toolyfi-brand.js" defer data-toolyfi-brand="1"></script>
