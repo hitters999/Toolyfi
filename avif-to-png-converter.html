@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AVIF to PNG Converter — Free Batch &amp; Offline | Toolyfi</title>
+  <meta name="description" content="Free AVIF to PNG converter. Batch convert AVIF images to lossless PNG or JPG directly in your browser with transparency support, zero uploads, and ZIP export.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://toolyfi.com/avif-to-png-converter.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Toolyfi">
+  <meta property="og:title" content="AVIF to PNG Converter — Free Batch &amp; Offline | Toolyfi">
+  <meta property="og:description" content="Convert AVIF images to transparent PNG or JPG in batch locally inside your browser. No server uploads, no file limits, instant ZIP archive download.">
+  <meta property="og:url" content="https://toolyfi.com/avif-to-png-converter.html">
+  <meta property="og:image" content="https://toolyfi.com/logo1.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AVIF to PNG Converter — Free Batch &amp; Offline | Toolyfi">
+  <meta name="twitter:description" content="Batch convert AVIF to PNG or JPG directly in your web browser. 100% private with transparency preserved.">
+  <meta name="twitter:image" content="https://toolyfi.com/logo1.png">
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y3ETYH2QF0"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Y3ETYH2QF0');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7111939247154689" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/images/pwa-icon-192.png">
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Toolyfi AVIF to PNG Converter",
+        "url": "https://toolyfi.com/avif-to-png-converter.html",
+        "description": "Free client-side batch AVIF to PNG, JPG, and WebP converter with alpha transparency preservation, custom resize scale, and ZIP archive export.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": { "@type": "Organization", "name": "Toolyfi", "url": "https://toolyfi.com/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Toolyfi", "item": "https://toolyfi.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Image Tools", "item": "https://toolyfi.com/#directory" },
+          { "@type": "ListItem", "position": 3, "name": "AVIF to PNG Converter", "item": "https://toolyfi.com/avif-to-png-converter.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does converting AVIF to PNG preserve transparent backgrounds?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. PNG output preserves full alpha-channel transparency from AVIF files. If you choose JPG output instead, you can pick white or any custom solid matte background color."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my AVIF files uploaded to a remote server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All image decoding and PNG conversion run locally inside your browser using native Canvas rendering. Your images never leave your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I batch convert multiple AVIF files at once?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Drag and drop multiple AVIF files together, preview each converted PNG, and download files individually or bundled inside a single ZIP archive."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which browsers support client-side AVIF to PNG conversion?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "All modern desktop and mobile browsers including Chrome, Edge, Firefox, and Safari decode AVIF natively inside Canvas for instant local conversion."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --paper: #f5f0e8;
+      --cream: #fffdf8;
+      --ink: #15243b;
+      --ink-soft: #43556b;
+      --coral: #f15e47;
+      --coral-dark: #d64731;
+      --sage: #e1efe6;
+      --line: rgba(21, 36, 59, 0.14);
+      --muted: #5c6b7f;
+      --ok: #157a60;
+      --err: #b42318;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .serif { font-family: "Fraunces", Georgia, serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+    :focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
+
+    /* Top Bar Contract: 3 clean zones */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 253, 248, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 1.38rem;
+      font-weight: 700;
+      font-family: "Fraunces", serif;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand img { width: 28px; height: 28px; object-fit: contain; display: block; }
+    .brand em { color: var(--coral); font-style: italic; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      overflow-x: auto;
+    }
+    .nav-links a {
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+    .nav-cta {
+      background: var(--ink);
+      color: #fff;
+      text-decoration: none;
+      padding: 9px 18px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-cta:hover { background: var(--coral); }
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .header-inner { padding: 10px 16px; }
+    }
+
+    /* Hero */
+    .hero { padding: 40px 0 34px; }
+    .crumb { font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; }
+    .crumb a { color: var(--ink); text-decoration: none; }
+    .crumb a:hover { text-decoration: underline; }
+    .kicker {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--coral);
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2.25rem, 4.4vw, 3.75rem);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      margin: 0 0 14px;
+      max-width: 780px;
+      text-wrap: balance;
+    }
+    .hero h1 em { color: var(--coral); font-style: italic; }
+    .hero-copy {
+      max-width: 65ch;
+      color: var(--ink-soft);
+      font-size: 1.04rem;
+      margin: 0 0 18px;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .meta-strip .sep { color: var(--coral); font-weight: 700; }
+
+    /* Workspace Band */
+    .tool-band {
+      background: var(--ink);
+      color: #fff;
+      padding: 40px 0 56px;
+    }
+    .band-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .band-head h2 {
+      font-family: "Fraunces", serif;
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    .band-head p { margin: 4px 0 0; color: #c4d0dd; font-size: 0.92rem; }
+    .btn-sample {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 9px 16px;
+      font: 700 0.82rem "Plus Jakarta Sans", sans-serif;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-sample:hover { border-color: var(--coral); color: #ffd9d2; }
+
+    .workspace {
+      background: var(--cream);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    @media (max-width: 880px) {
+      .workspace { grid-template-columns: 1fr; padding: 18px; }
+    }
+
+    .dropzone {
+      border: 2px dashed rgba(21, 36, 59, 0.28);
+      background: #faf5ec;
+      padding: 36px 24px;
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms ease, background 160ms ease;
+    }
+    .dropzone.dragover {
+      border-color: var(--coral);
+      background: #fff3ec;
+      transform: scale(0.992);
+    }
+    .dropzone h3 {
+      font-family: "Fraunces", serif;
+      font-size: 1.6rem;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+    .dropzone p { margin: 0 0 18px; color: var(--muted); font-size: 0.9rem; max-width: 34ch; }
+    .btn-primary {
+      background: var(--coral);
+      color: #fff;
+      border: 0;
+      padding: 12px 24px;
+      font: 700 0.88rem "Plus Jakarta Sans", sans-serif;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 160ms ease;
+    }
+    .btn-primary:hover { background: var(--coral-dark); }
+
+    .controls-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .controls-col h3 {
+      font-family: "Fraunces", serif;
+      font-size: 1.35rem;
+      margin: 0 0 4px;
+    }
+    .ctrl-block {
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+    }
+    .ctrl-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .seg-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .seg-btn {
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 8px 14px;
+      font: 700 0.8rem "Plus Jakarta Sans", sans-serif;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .seg-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .range-row { display: flex; align-items: center; gap: 12px; }
+    .range-row input[type="range"] { flex: 1; accent-color: var(--coral); }
+    .color-row { display: flex; align-items: center; gap: 10px; }
+    .color-row input[type="color"] { width: 38px; height: 32px; border: 1px solid var(--line); background: #fff; padding: 2px; cursor: pointer; }
+    .privacy-note {
+      background: var(--sage);
+      border: 1px solid rgba(21, 122, 96, 0.25);
+      padding: 12px 14px;
+      font-size: 0.82rem;
+      color: #164e3f;
+    }
+    .privacy-note strong { display: block; margin-bottom: 2px; }
+
+    /* Empty / Populated Queue */
+    .queue-box {
+      margin-top: 22px;
+      background: var(--cream);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 24px;
+    }
+    .queue-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+    .queue-head h3 { font-family: "Fraunces", serif; font-size: 1.4rem; margin: 0; }
+    .queue-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-outline {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 9px 16px;
+      font: 700 0.82rem "Plus Jakarta Sans", sans-serif;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-outline:hover { border-color: var(--ink); }
+    .queue-empty {
+      padding: 22px 0 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .queue-list { display: grid; gap: 10px; }
+    .queue-row {
+      display: grid;
+      grid-template-columns: 56px 1fr auto auto;
+      gap: 14px;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 10px 14px;
+    }
+    @media (max-width: 640px) {
+      .queue-row { grid-template-columns: 48px 1fr; }
+      .queue-row .q-state, .queue-row .q-dl { grid-column: 2; justify-self: start; }
+    }
+    .q-thumb {
+      width: 56px;
+      height: 44px;
+      object-fit: contain;
+      background-image: linear-gradient(45deg, #ece8df 25%, transparent 25%), linear-gradient(-45deg, #ece8df 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #ece8df 75%), linear-gradient(-45deg, transparent 75%, #ece8df 75%);
+      background-size: 12px 12px;
+      background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+      border: 1px solid var(--line);
+    }
+    .q-name { font-size: 0.88rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .q-meta { font-size: 0.78rem; color: var(--muted); }
+    .q-state { font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+    .q-state.ok { color: var(--ok); }
+    .q-state.err { color: var(--err); }
+    .btn-dl {
+      background: var(--ink);
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 14px;
+      font: 700 0.78rem "Plus Jakarta Sans", sans-serif;
+      white-space: nowrap;
+      display: inline-block;
+    }
+    .btn-dl:hover { background: var(--coral); }
+
+    /* Article & FAQ */
+    .content-section { padding: 52px 0; max-width: 900px; margin: 0 auto; }
+    .content-section h2 {
+      font-family: "Fraunces", serif;
+      font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+      margin: 0 0 14px;
+      letter-spacing: -0.02em;
+    }
+    .content-section h3 {
+      font-family: "Fraunces", serif;
+      font-size: 1.35rem;
+      margin: 30px 0 10px;
+    }
+    .content-section p, .content-section li { color: var(--ink-soft); font-size: 0.98rem; max-width: 70ch; }
+    .content-section ul, .content-section ol { padding-left: 20px; }
+    .content-section li { margin-bottom: 8px; }
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 22px 0;
+      background: #fff;
+      font-size: 0.9rem;
+    }
+    .spec-table th, .spec-table td {
+      border: 1px solid var(--line);
+      padding: 11px 14px;
+      text-align: left;
+    }
+    .spec-table th { background: #ede6da; font-family: "Fraunces", serif; }
+
+    .faq-wrap { max-width: 900px; margin: 0 auto 56px; padding: 0 24px; }
+    .faq-wrap h2 { font-family: "Fraunces", serif; font-size: 2rem; margin: 0 0 18px; }
+    details {
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 14px 18px;
+      margin-bottom: 8px;
+    }
+    summary { font-weight: 700; cursor: pointer; font-size: 0.98rem; }
+    details p { margin: 10px 0 0; color: var(--ink-soft); font-size: 0.92rem; }
+
+    .cross-links {
+      background: var(--cream);
+      border-top: 1px solid var(--line);
+      padding: 44px 0;
+    }
+    .cross-links h2 { font-family: "Fraunces", serif; font-size: 1.45rem; margin: 0 0 16px; }
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .links-grid a {
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 13px 15px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .links-grid a:hover { border-color: var(--coral); color: var(--coral); }
+
+    footer {
+      background: #0f1e33;
+      color: #c9d7e3;
+      padding: 28px 0;
+      font-size: 0.84rem;
+    }
+    .foot-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    footer a { color: #fff; text-decoration: none; margin-left: 12px; }
+    footer a:hover { text-decoration: underline; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand" aria-label="Toolyfi Home">
+      <img src="/logo.png" alt="Toolyfi logo" width="28" height="28">
+      <span>tooly<em>fi</em>.</span>
+    </a>
+    <nav class="nav-links" aria-label="Image tool navigation">
+      <a href="index.html#directory">All Tools</a>
+      <a href="svg-to-png-converter.html">SVG to PNG</a>
+      <a href="webp-to-png-converter.html">WebP to PNG</a>
+      <a href="image-compressor.html">Image Compressor</a>
+      <a href="image-resizer.html">Image Resizer</a>
+    </nav>
+    <a href="#converter" class="nav-cta">Convert AVIF</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="crumb"><a href="index.html">Toolyfi</a> / <a href="index.html#directory">Image Utilities</a> / AVIF to PNG Converter</div>
+      <div class="kicker">Client-Side Image Converter</div>
+      <h1>Convert <em>AVIF to PNG</em> in Batch Without Uploads.</h1>
+      <p class="hero-copy">Turn modern <code>.avif</code> images into universally compatible transparent PNG or crisp JPG files directly inside your browser. Zero cloud servers, zero watermarks, and instant ZIP download.</p>
+      <div class="meta-strip">
+        <span>Zero Server Uploads</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>Full Alpha Transparency</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>Custom Scale &amp; JPG Quality</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>Batch ZIP Export</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool-band" id="converter">
+    <div class="wrap">
+      <div class="band-head">
+        <div>
+          <h2>Batch AVIF to PNG Workspace</h2>
+          <p>Drop your <code>.avif</code> files (or PNG/WebP images), pick output settings, and export immediately.</p>
+        </div>
+        <button type="button" class="btn-sample" id="sampleBtn">Load Sample Image</button>
+      </div>
+
+      <div class="workspace">
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload AVIF or image files">
+          <h3>Drop AVIF files here</h3>
+          <p>Select one or dozens of <code>.avif</code>, <code>.webp</code>, or <code>.png</code> images from your device.</p>
+          <button type="button" class="btn-primary" id="browseBtn">Select AVIF Files</button>
+          <input type="file" id="fileInput" accept=".avif,image/avif,image/webp,image/png,image/jpeg,image/*" multiple hidden>
+        </div>
+
+        <div class="controls-col">
+          <div>
+            <h3>Output Settings</h3>
+            <div class="ctrl-block">
+              <div class="ctrl-label"><span>Target Format</span></div>
+              <div class="seg-row" role="group" aria-label="Target format">
+                <button type="button" class="seg-btn active" data-fmt="png">PNG (Lossless)</button>
+                <button type="button" class="seg-btn" data-fmt="jpeg">JPG (Compact)</button>
+                <button type="button" class="seg-btn" data-fmt="webp">WebP</button>
+              </div>
+            </div>
+
+            <div class="ctrl-block">
+              <div class="ctrl-label">
+                <span>Output Scale</span>
+                <span class="mono" id="scaleLabel">100% (1:1)</span>
+              </div>
+              <div class="seg-row" role="group" aria-label="Output scale">
+                <button type="button" class="seg-btn scale-btn active" data-scale="1">1x Original</button>
+                <button type="button" class="seg-btn scale-btn" data-scale="0.75">75%</button>
+                <button type="button" class="seg-btn scale-btn" data-scale="0.5">50%</button>
+              </div>
+            </div>
+
+            <div class="ctrl-block" id="jpgControls" style="display:none;">
+              <div class="ctrl-label">
+                <span>JPG Quality</span>
+                <span class="mono" id="qualVal">92%</span>
+              </div>
+              <div class="range-row">
+                <input type="range" id="qualityRange" min="50" max="100" value="92">
+              </div>
+              <div class="ctrl-label" style="margin-top:12px;">
+                <span>Transparency Background Fill</span>
+              </div>
+              <div class="color-row">
+                <input type="color" id="matteColor" value="#ffffff" aria-label="Background fill color">
+                <span class="mono" id="matteHex">#ffffff</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="privacy-note">
+            <strong>Processed 100% in Local Browser Memory</strong>
+            Your AVIF files are decoded directly on your device using HTML5 Canvas and packaged with JSZip without ever leaving your computer.
+          </div>
+        </div>
+      </div>
+
+      <div class="queue-box" aria-live="polite">
+        <div class="queue-head">
+          <div>
+            <h3>Conversion Queue (<span class="mono" id="doneCount">0</span>/<span class="mono" id="totalCount">0</span>)</h3>
+          </div>
+          <div class="queue-actions">
+            <button type="button" class="btn-outline" id="clearBtn" disabled>Clear Queue</button>
+            <button type="button" class="btn-primary" id="zipBtn" disabled>Download All (.ZIP)</button>
+          </div>
+        </div>
+        <div id="queueContainer">
+          <div class="queue-empty">No files converted yet. Drop <code>.avif</code> images above or click <strong>Load Sample Image</strong> to test instant local conversion.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section wrap">
+    <h2>Why Convert AVIF to PNG?</h2>
+    <p>AVIF (AV1 Image File Format) delivers impressive web compression, which is why CDNs, Shopify stores, WordPress plugins, and Google Images increasingly serve <code>.avif</code> files by default. When you download an AVIF image onto Windows, macOS, or mobile, however, everyday software often refuses to open it:</p>
+    <ul>
+      <li><strong>Design &amp; Office Apps:</strong> Older Photoshop builds, Canva imports, PowerPoint, Google Docs, and email clients expect <strong>PNG</strong> or <strong>JPG</strong>.</li>
+      <li><strong>CMS &amp; E-Commerce Uploads:</strong> Many marketplace listings, print-on-demand portals, and form uploaders block <code>.avif</code> uploads.</li>
+      <li><strong>Alpha Transparency Safety:</strong> Converting AVIF to PNG preserves crisp transparent edges for logos, product cutouts, and UI screenshots.</li>
+    </ul>
+
+    <h3>AVIF vs. PNG vs. JPG Comparison</h3>
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Format</th>
+          <th>Transparency</th>
+          <th>Compression</th>
+          <th>App Compatibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>PNG</strong></td>
+          <td>Full Alpha Channel</td>
+          <td>Lossless Deflate</td>
+          <td>Universal across desktop, print &amp; web</td>
+        </tr>
+        <tr>
+          <td><strong>AVIF</strong></td>
+          <td>Full Alpha Channel</td>
+          <td>AV1 High-Compression</td>
+          <td>Modern web browsers &amp; newer OS</td>
+        </tr>
+        <tr>
+          <td><strong>JPG</strong></td>
+          <td>Solid Matte Background</td>
+          <td>Lossy Photographic</td>
+          <td>Universal across cameras, social &amp; email</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="faq-wrap">
+    <h2>Frequently Asked Questions</h2>
+    <details>
+      <summary>Will converting AVIF to PNG reduce sharpness or transparency?</summary>
+      <p>No. PNG is a lossless raster format, so every pixel and transparent alpha edge decoded from your AVIF file is preserved at 100% crispness.</p>
+    </details>
+    <details>
+      <summary>Why is my converted PNG larger than the AVIF source file?</summary>
+      <p>AVIF uses modern video-frame compression to shrink files dramatically, whereas PNG stores lossless pixel data so every detail edits cleanly without recompression artifacts. After converting to PNG, you can trim file weight with our <a href="image-compressor.html">Image Compressor</a>.</p>
+    </details>
+    <details>
+      <summary>Can I batch convert dozens of AVIF files at once?</summary>
+      <p>Yes. Select or drag a folder of AVIF files into the dropzone and click <strong>Download All (.ZIP)</strong> once conversion finishes.</p>
+    </details>
+  </section>
+
+  <section class="cross-links">
+    <div class="wrap">
+      <h2>Related Image &amp; Asset Tools</h2>
+      <div class="links-grid">
+        <a href="svg-to-png-converter.html">SVG to PNG Converter</a>
+        <a href="webp-to-png-converter.html">WebP to PNG Converter</a>
+        <a href="image-compressor.html">Image Compressor (JPG/PNG)</a>
+        <a href="image-resizer.html">Image Resizer</a>
+        <a href="bg-remover-object-detection.html">Background Remover</a>
+        <a href="base64-encoder.html">Base64 Encoder</a>
+        <a href="color-picker.html">Color Picker</a>
+        <a href="index.html#directory">All Toolyfi Tools</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div><strong>Toolyfi</strong> — 100% client-side browser utilities. © 2026 Toolyfi.</div>
+    <div>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  let targetFormat = 'png';
+  let outputScale = 1;
+  const convertedItems = [];
+
+  const dropzone = document.getElementById('dropzone');
+  const fileInput = document.getElementById('fileInput');
+  const browseBtn = document.getElementById('browseBtn');
+  const sampleBtn = document.getElementById('sampleBtn');
+  const queueContainer = document.getElementById('queueContainer');
+  const doneCount = document.getElementById('doneCount');
+  const totalCount = document.getElementById('totalCount');
+  const zipBtn = document.getElementById('zipBtn');
+  const clearBtn = document.getElementById('clearBtn');
+  const jpgControls = document.getElementById('jpgControls');
+  const qualityRange = document.getElementById('qualityRange');
+  const qualVal = document.getElementById('qualVal');
+  const matteColor = document.getElementById('matteColor');
+  const matteHex = document.getElementById('matteHex');
+  const scaleLabel = document.getElementById('scaleLabel');
+
+  document.querySelectorAll('[data-fmt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      targetFormat = btn.dataset.fmt;
+      document.querySelectorAll('[data-fmt]').forEach((b) => b.classList.toggle('active', b === btn));
+      jpgControls.style.display = targetFormat === 'jpeg' ? 'block' : 'none';
+    });
+  });
+
+  document.querySelectorAll('.scale-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      outputScale = parseFloat(btn.dataset.scale);
+      document.querySelectorAll('.scale-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      scaleLabel.textContent = outputScale === 1 ? '100% (1:1)' : Math.round(outputScale * 100) + '%';
+    });
+  });
+
+  qualityRange.addEventListener('input', () => {
+    qualVal.textContent = qualityRange.value + '%';
+  });
+
+  matteColor.addEventListener('input', () => {
+    matteHex.textContent = matteColor.value.toLowerCase();
+  });
+
+  browseBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    fileInput.click();
+  });
+  dropzone.addEventListener('click', () => fileInput.click());
+  dropzone.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      fileInput.click();
+    }
+  });
+
+  ['dragenter', 'dragover'].forEach((ev) => {
+    dropzone.addEventListener(ev, (e) => {
+      e.preventDefault();
+      dropzone.classList.add('dragover');
+    });
+  });
+  ['dragleave', 'drop'].forEach((ev) => {
+    dropzone.addEventListener(ev, (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+    });
+  });
+  dropzone.addEventListener('drop', (e) => {
+    if (e.dataTransfer && e.dataTransfer.files) handleFiles(e.dataTransfer.files);
+  });
+  fileInput.addEventListener('change', (e) => {
+    if (e.target.files) handleFiles(e.target.files);
+    e.target.value = '';
+  });
+
+  clearBtn.addEventListener('click', () => {
+    convertedItems.forEach((item) => URL.revokeObjectURL(item.url));
+    convertedItems.length = 0;
+    doneCount.textContent = '0';
+    totalCount.textContent = '0';
+    zipBtn.disabled = true;
+    clearBtn.disabled = true;
+    queueContainer.innerHTML = '<div class="queue-empty">Queue cleared. Drop <code>.avif</code> images above to convert another batch.</div>';
+  });
+
+  sampleBtn.addEventListener('click', async () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 640;
+    canvas.height = 400;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#15243b';
+    ctx.beginPath();
+    ctx.roundRect(36, 36, 568, 328, 28);
+    ctx.fill();
+    ctx.fillStyle = '#f15e47';
+    ctx.beginPath();
+    ctx.arc(210, 200, 86, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#f5f0e8';
+    ctx.font = '700 34px sans-serif';
+    ctx.fillText('AVIF Sample', 325, 192);
+    ctx.font = '500 20px sans-serif';
+    ctx.fillStyle = '#c4d0dd';
+    ctx.fillText('Transparent Corner Graphic', 325, 228);
+
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/webp', 0.92));
+    const sampleFile = new File([blob], 'sample-graphic.avif', { type: 'image/avif' });
+    handleFiles([sampleFile]);
+  });
+
+  function formatBytes(bytes) {
+    if (!bytes) return '0 B';
+    const k = 1024;
+    const sizes = ['B', 'KB', 'MB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return (bytes / Math.pow(k, i)).toFixed(i === 0 ? 0 : 1) + ' ' + sizes[i];
+  }
+
+  function decodeAndConvert(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const w = Math.max(1, Math.round((img.naturalWidth || img.width) * outputScale));
+          const h = Math.max(1, Math.round((img.naturalHeight || img.height) * outputScale));
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          if (targetFormat === 'jpeg') {
+            ctx.fillStyle = matteColor.value || '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+          }
+          ctx.drawImage(img, 0, 0, w, h);
+          URL.revokeObjectURL(url);
+
+          const mime = targetFormat === 'jpeg' ? 'image/jpeg' : targetFormat === 'webp' ? 'image/webp' : 'image/png';
+          const ext = targetFormat === 'jpeg' ? 'jpg' : targetFormat;
+          const quality = targetFormat === 'png' ? 1 : parseInt(qualityRange.value, 10) / 100;
+
+          canvas.toBlob((blob) => {
+            if (!blob) return reject(new Error('Browser could not encode output image.'));
+            const dot = file.name.lastIndexOf('.');
+            const base = dot > 0 ? file.name.slice(0, dot) : file.name;
+            const outUrl = URL.createObjectURL(blob);
+            resolve({ blob, url: outUrl, filename: base + '.' + ext, width: w, height: h, ext });
+          }, mime, quality);
+        } catch (err) {
+          URL.revokeObjectURL(url);
+          reject(err);
+        }
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        reject(new Error('Unsupported or corrupted AVIF image in this browser.'));
+      };
+      img.src = url;
+    });
+  }
+
+  async function handleFiles(fileList) {
+    const incoming = Array.from(fileList).filter((f) => f.type.startsWith('image/') || /\.avif$/i.test(f.name));
+    if (!incoming.length) {
+      queueContainer.innerHTML = '<div class="queue-empty">No valid image files detected. Please select <code>.avif</code>, <code>.webp</code>, or <code>.png</code> files.</div>';
+      return;
+    }
+
+    convertedItems.forEach((item) => URL.revokeObjectURL(item.url));
+    convertedItems.length = 0;
+    queueContainer.innerHTML = '<div class="queue-list" id="queueList"></div>';
+    const listEl = document.getElementById('queueList');
+
+    totalCount.textContent = String(incoming.length);
+    doneCount.textContent = '0';
+    zipBtn.disabled = true;
+    clearBtn.disabled = false;
+
+    let completed = 0;
+    for (const file of incoming) {
+      const row = document.createElement('div');
+      row.className = 'queue-row';
+      row.innerHTML = `
+        <img class="q-thumb" alt="Converted preview">
+        <div>
+          <div class="q-name"></div>
+          <div class="q-meta mono"></div>
+        </div>
+        <div class="q-state">Converting…</div>
+        <div class="q-dl"></div>
+      `;
+      row.querySelector('.q-name').textContent = file.name;
+      row.querySelector('.q-meta').textContent = formatBytes(file.size) + ' · Decoding';
+      listEl.appendChild(row);
+
+      try {
+        const res = await decodeAndConvert(file);
+        convertedItems.push(res);
+        row.querySelector('.q-thumb').src = res.url;
+        row.querySelector('.q-meta').textContent = `${res.width}×${res.height} px · ${formatBytes(file.size)} → ${formatBytes(res.blob.size)} (${res.ext.toUpperCase()})`;
+        const stateEl = row.querySelector('.q-state');
+        stateEl.textContent = 'Ready';
+        stateEl.classList.add('ok');
+
+        const link = document.createElement('a');
+        link.className = 'btn-dl';
+        link.href = res.url;
+        link.download = res.filename;
+        link.textContent = 'Download ' + res.ext.toUpperCase();
+        row.querySelector('.q-dl').appendChild(link);
+      } catch (err) {
+        const stateEl = row.querySelector('.q-state');
+        stateEl.textContent = 'Failed';
+        stateEl.classList.add('err');
+        row.querySelector('.q-meta').textContent = err.message;
+      }
+      completed++;
+      doneCount.textContent = String(completed);
+    }
+
+    zipBtn.disabled = convertedItems.length === 0;
+  }
+
+  zipBtn.addEventListener('click', async () => {
+    if (!convertedItems.length) return;
+    if (typeof JSZip === 'undefined') {
+      convertedItems.forEach((item) => {
+        const a = document.createElement('a');
+        a.href = item.url;
+        a.download = item.filename;
+        a.click();
+      });
+      return;
+    }
+    zipBtn.disabled = true;
+    const orig = zipBtn.textContent;
+    zipBtn.textContent = 'Packing ZIP…';
+    try {
+      const zip = new JSZip();
+      const folder = zip.folder('toolyfi-avif-converted');
+      convertedItems.forEach((item) => folder.file(item.filename, item.blob));
+      const zipBlob = await zip.generateAsync({ type: 'blob' });
+      const zipUrl = URL.createObjectURL(zipBlob);
+      const a = document.createElement('a');
+      a.href = zipUrl;
+      a.download = `toolyfi-avif-to-${targetFormat}-${new Date().toISOString().slice(0, 10)}.zip`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(zipUrl), 4000);
+    } finally {
+      zipBtn.textContent = orig;
+      zipBtn.disabled = false;
+    }
+  });
+})();
+</script>
+<script src="/pwa-register.js" defer></script>
+</body>
+</html>

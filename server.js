@@ -66,6 +66,16 @@ app.use((req, res, next) => {
     return res.status(404).sendFile(path.join(__dirname, '404.html'));
   }
 
+  // Reinforce robots directives via HTTP X-Robots-Tag header (including directory roots before redirect)
+  if (NOINDEX_SET.has(reqPath) || reqPath === '/15-Seconds-For-ALLAH/') {
+    res.setHeader(
+      'X-Robots-Tag',
+      reqPath === '/15-Seconds-For-ALLAH/admin.html' || reqPath === '/410.html'
+        ? 'noindex, nofollow'
+        : 'noindex, follow'
+    );
+  }
+
   // Normalize /index.html aliases to canonical directory URLs
   if (INDEX_ALIASES.has(reqPath)) {
     const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
@@ -91,16 +101,6 @@ app.use((req, res, next) => {
       const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
       return res.redirect(301, reqPath + '.html' + qs);
     }
-  }
-
-  // Reinforce robots directives via HTTP X-Robots-Tag header
-  if (NOINDEX_SET.has(reqPath)) {
-    res.setHeader(
-      'X-Robots-Tag',
-      reqPath === '/15-Seconds-For-ALLAH/admin.html' || reqPath === '/410.html'
-        ? 'noindex, nofollow'
-        : 'noindex, follow'
-    );
   }
 
   if (reqPath === '/service-worker.js') {
