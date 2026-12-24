@@ -18,8 +18,8 @@
 
     // CALCULATORS
     { name: "Age Calculator",          desc: "Calculate exact age in days, months and years.",         icon: "🎂", category: "calculator", href: "age-calculator.html" },
-    { name: "Scientific Calculator",   desc: "Advanced mathematics calculator.",                       icon: "🧮", category: "calculator", href: "scientific-calculator.html" },
-    { name: "BMI Calculator",          desc: "Calculate Body Mass Index with health tips.",            icon: "⚖️", category: "calculator", href: "bmi-calculator.html" },
+    { name: "Scientific Calculator",   desc: "fx-991ES & 82ES style keypad with S⇔D, DEG/RAD & fractions.", icon: "🧮", category: "calculator", href: "scientific-calculator.html" },
+    { name: "BMI Calculator",          desc: "2026 metric & imperial BMI test with WHO/CDC healthy scale.",     icon: "⚖️", category: "calculator", href: "bmi-calculator.html" },
     { name: "Loan Calculator",         desc: "Calculate loan EMI, interest and repayments.",           icon: "🏦", category: "calculator", href: "loan-calculator.html" },
     { name: "Percentage Calculator",   desc: "Calculate percentages quickly and easily.",              icon: "💯", category: "calculator", href: "percentage-calculator.html" },
 
@@ -39,13 +39,13 @@
     { name: "Markdown to HTML",        desc: "Convert Markdown syntax to clean HTML instantly.",       icon: "📄", category: "text",       href: "markdown-to-html-seo.html" },
 
     // GENERATORS
-    { name: "QR Code Generator",       desc: "Create QR codes instantly. Download as PNG or SVG.",    icon: "📱", category: "generator",  href: "qr-code-generator.html" },
+    { name: "QR Code Generator",       desc: "Static QR codes that never expire — PNG & SVG export.",         icon: "📱", category: "generator",  href: "qr-code-generator.html" },
     { name: "Password Generator",      desc: "Generate strong secure passwords instantly.",            icon: "🔑", category: "generator",  href: "password-generator.html" },
     { name: "Random Number Generator", desc: "Generate random numbers in any range.",                 icon: "🎲", category: "generator",  href: "random-number-generator.html" },
     { name: "Prompt Generator",        desc: "500+ AI prompts for ChatGPT, Claude & Gemini.",         icon: "✨", category: "generator",  href: "prompt-generator.html" },
 
     // AI & VIRAL TOOLS
-    { name: "AI Text Detector",    desc: "Detect if text is AI or human written. Free & instant.",  icon: "🤖", category: "ai",        href: "ai-text-detector.html" },
+    { name: "AI Text Detector",    desc: "Scan text or PDFs locally with sentence-level highlights.",  icon: "🤖", category: "ai",        href: "ai-text-detector.html" },
     { name: "AI Image Generator",  desc: "Turn text into stunning AI images free. 9 styles.",        icon: "🎨", category: "ai",        href: "ai-image-generator.html" },
     { name: "Invoice Generator",   desc: "Create professional PDF invoices free. No signup.",        icon: "📊", category: "generator", href: "invoice-generator.html" },
     { name: "Resume / CV Builder", desc: "Build ATS-friendly resume, download as PDF. Free.",        icon: "📄", category: "generator", href: "resume-builder.html" },

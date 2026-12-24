@@ -1,4 +1,4 @@
-const CACHE_NAME = 'toolyfi-shell-v2';
+const CACHE_NAME = 'toolyfi-shell-v3';
 const APP_SHELL = [
   '/',
   '/manifest.json',
@@ -6,7 +6,15 @@ const APP_SHELL = [
   '/images/toolyfi-header-emblem.png'
 ];
 
+function isProductionHost() {
+  return self.location.hostname === 'toolyfi.com' || self.location.hostname === 'www.toolyfi.com';
+}
+
 self.addEventListener('install', (event) => {
+  if (!isProductionHost()) {
+    self.skipWaiting();
+    return;
+  }
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => cache.addAll(APP_SHELL))
@@ -15,6 +23,15 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
+  if (!isProductionHost()) {
+    event.waitUntil(
+      caches.keys()
+        .then((keys) => Promise.all(keys.map((key) => caches.delete(key))))
+        .then(() => self.registration.unregister())
+        .then(() => self.clients.claim())
+    );
+    return;
+  }
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
@@ -27,11 +44,12 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  if (!isProductionHost()) return;
   if (event.request.method !== 'GET') return;
 
   const requestUrl = new URL(event.request.url);
   if (requestUrl.origin !== self.location.origin) return;
-  if (requestUrl.pathname.endsWith('/admin.html')) return;
+  if (requestUrl.pathname.startsWith('/__') || requestUrl.pathname.endsWith('/admin.html')) return;
 
   event.respondWith(
     fetch(event.request)

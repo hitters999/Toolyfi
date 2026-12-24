@@ -4,7 +4,9 @@ const path = require('path');
 const registry = require('./scripts/url-registry.json');
 
 const app = express();
-const PORT = Number(process.env.PORT) || 3000;
+const envPort = Number(process.env.PORT);
+const nginxPort = Number(process.env.NGINX_PORT) || 8080;
+const PORT = envPort && envPort !== nginxPort ? envPort : Number(process.env.DEFAULT_APP_PORT) || 3000;
 const HOST = '0.0.0.0';
 
 const REDIRECTS = new Map(Object.entries(registry.redirects || {}));
