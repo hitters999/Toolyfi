@@ -17,7 +17,7 @@
     { name: "Image Compressor",        desc: "Reduce image size without quality loss.",                icon: "🗜️", category: "image",      href: "image-compressor.html" },
 
     // CALCULATORS
-    { name: "Age Calculator",          desc: "Calculate exact age in days, months and years.",         icon: "🎂", category: "calculator", href: "age-calculator.html" },
+    { name: "Age Calculator",          desc: "Exact Y/M/D age, date span, Feb 29 rules & milestones.", icon: "🎂", category: "calculator", href: "age-calculator.html" },
     { name: "Scientific Calculator",   desc: "fx-991ES & 82ES style keypad with S⇔D, DEG/RAD & fractions.", icon: "🧮", category: "calculator", href: "scientific-calculator.html" },
     { name: "BMI Calculator",          desc: "2026 metric & imperial BMI test with WHO/CDC healthy scale.",     icon: "⚖️", category: "calculator", href: "bmi-calculator.html" },
     { name: "Loan Calculator",         desc: "Calculate loan EMI, interest and repayments.",           icon: "🏦", category: "calculator", href: "loan-calculator.html" },
@@ -27,8 +27,8 @@
     { name: "Currency Converter",      desc: "Real-time currency conversion.",                         icon: "💱", category: "converter",  href: "currency-converter.html" },
     { name: "Temperature Converter",   desc: "Convert between Celsius, Fahrenheit, Kelvin.",           icon: "🌡️", category: "converter",  href: "temperature-converter.html" },
     { name: "Unit Converter",          desc: "Convert length, weight, volume and more.",               icon: "📏", category: "converter",  href: "unit-converter.html" },
-    { name: "Number to Words",         desc: "Convert numbers to English words instantly.",            icon: "🔢", category: "converter",  href: "number-to-words.html" },
-    { name: "CSV to JSON",             desc: "Convert CSV data to JSON format instantly.",             icon: "🔄", category: "converter",  href: "csv-to-json.html" },
+    { name: "Number to Words",         desc: "Intl & Indian Lakh/Crore, currencies, check & bulk.",    icon: "🔢", category: "converter",  href: "number-to-words.html" },
+    { name: "CSV to JSON",             desc: "Nested JSON, NDJSON, XML, YAML, SQL & table preview.",   icon: "🔄", category: "converter",  href: "csv-to-json.html" },
     { name: "Base64 Encoder",          desc: "Encode and decode Base64 strings easily.",              icon: "🔐", category: "converter",  href: "base64-encoder.html" },
 
     // TEXT TOOLS
@@ -46,7 +46,7 @@
 
     // AI & VIRAL TOOLS
     { name: "AI Text Detector",    desc: "Scan text or PDFs locally with sentence-level highlights.",  icon: "🤖", category: "ai",        href: "ai-text-detector.html" },
-    { name: "AI Image Generator",  desc: "Turn text into stunning AI images free. 9 styles.",        icon: "🎨", category: "ai",        href: "ai-image-generator.html" },
+    { name: "AI Image Generator",  desc: "Flux & Turbo text-to-image, negative prompts & seed lock.", icon: "🎨", category: "ai",        href: "ai-image-generator.html" },
     { name: "Invoice Generator",   desc: "Create professional PDF invoices free. No signup.",        icon: "📊", category: "generator", href: "invoice-generator.html" },
     { name: "Resume / CV Builder", desc: "Build ATS-friendly resume, download as PDF. Free.",        icon: "📄", category: "generator", href: "resume-builder.html" },
     { name: "Link Shortener",      desc: "Shorten any URL instantly. Custom alias, no signup.",      icon: "🔗", category: "general",   href: "link-shortener.html" },

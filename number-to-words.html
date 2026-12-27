@@ -1,637 +1,1914 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Convert any integer, decimal, or currency amount into written English words instantly in your browser for checks, invoices, and documents." />
-<meta name="keywords" content="number to words, number to words converter, convert number to words, numbers in words, cheque amount in words, number words converter">
-<meta name="author" content="Toolyfi">
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-<meta name="theme-color" content="#0f172a">
-<title>Number to Words Converter — English & Currencies | Toolyfi</title>
-<meta property="og:title" content="Number to Words Converter — English &amp; Currencies | Toolyfi" />
-<meta property="og:description" content="Convert any integer, decimal, or currency amount into written English words instantly in your browser for checks, invoices, and documents." />
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://toolyfi.com/number-to-words.html">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Number to Words Converter — English &amp; Currencies | Toolyfi" />
-<meta name="twitter:description" content="Convert any integer, decimal, or currency amount into written English words instantly in your browser for checks, invoices, and documents." />
-<link rel="canonical" href="https://toolyfi.com/number-to-words.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<!-- Google tag -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y3ETYH2QF0"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Y3ETYH2QF0');</script>
-
-<!-- AdSense -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7111939247154689" crossorigin="anonymous"></script>
-
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Toolyfi Number to Words","description":"A browser-based utility that converts supported numeric values into English words using international or Indian grouping and optional currency-style wording.","url":"https://toolyfi.com/number-to-words.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolyfi.com/"},{"@type":"ListItem","position":2,"name":"Calculator Tools","item":"https://toolyfi.com/#tools"},{"@type":"ListItem","position":3,"name":"Number to Words","item":"https://toolyfi.com/number-to-words.html"}]}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is number-to-words conversion?","acceptedAnswer":{"@type":"Answer","text":"It expresses a supported numeric value as English words."}},{"@type":"Question","name":"What is the difference between Indian and international grouping?","acceptedAnswer":{"@type":"Answer","text":"International grouping uses thousand, million, and billion while Indian grouping uses thousand, lakh, and crore."}},{"@type":"Question","name":"Can this tool include decimals?","acceptedAnswer":{"@type":"Answer","text":"Yes. Plain output reads decimal digits after point, while currency modes use two minor-unit digits."}},{"@type":"Question","name":"Does currency wording validate a cheque?","acceptedAnswer":{"@type":"Answer","text":"No. Verify the wording with the issuing bank and the final document requirements."}},{"@type":"Question","name":"Can I copy the result?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use Copy Result after reviewing the generated text."}},{"@type":"Question","name":"Does it support negative values?","acceptedAnswer":{"@type":"Answer","text":"Yes, supported negative values are prefixed with Negative."}},{"@type":"Question","name":"What numeric values are supported?","acceptedAnswer":{"@type":"Answer","text":"The page supports safe whole-number values up to 999,999,999,999,999 with optional decimals."}},{"@type":"Question","name":"Is processing browser-side?","acceptedAnswer":{"@type":"Answer","text":"The conversion runs in the open browser page; avoid entering highly sensitive financial information into general browser tools."}}]}</script>
-
-<style>
-:root{
-  --primary:#ef6c54;
-  --primary-dark:#c9523f;
-  --primary-light:#fff0eb;
-  --accent:#f4b660;
-  --dark:#172437;
-  --gray:#64748b;
-  --light:#f8fafc;
-  --border:#e2e8f0;
-  --white:#fff;
-  --shadow:0 4px 24px rgba(245,158,11,0.10);
-  --shadow-lg:0 12px 48px rgba(245,158,11,0.16);
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'Plus Jakarta Sans',sans-serif;background:#fff;color:var(--dark);overflow-x:hidden;line-height:1.6}
-
-header{background:var(--dark);padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:68px;position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(255,255,255,0.08)}
-.logo{font-weight:800;font-size:1.35rem;color:#fff;text-decoration:none}
-.logo span{color:var(--primary)}
-nav{display:flex;gap:4px}
-nav a{color:rgba(255,255,255,0.7);text-decoration:none;padding:8px 16px;border-radius:8px;font-size:.88rem;font-weight:600;transition:all .2s}
-nav a:hover{color:#fff;background:rgba(255,255,255,0.08)}
-
-.ad-top{background:var(--light);border-bottom:1px solid var(--border);padding:10px 0;text-align:center}
-.ad-label{font-size:.65rem;color:#94a3b8;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px}
-
-.hero{background:linear-gradient(135deg,#172437 0%,#243a55 68%,#ef6c54 180%);padding:72px 24px 80px;text-align:center;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 75% 44%,rgba(239,108,84,.32) 0%,transparent 54%);pointer-events:none}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#fff;padding:8px 20px;border-radius:100px;font-size:.8rem;font-weight:700;margin-bottom:28px;backdrop-filter:blur(10px)}
-.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;color:#fff;line-height:1.15;margin-bottom:20px;letter-spacing:-0.02em}
-.hero h1 em{font-family:'Fraunces',serif;font-style:italic;color:var(--primary)}
-.hero-sub{color:rgba(255,255,255,0.75);font-size:1.1rem;max-width:560px;margin:0 auto 40px;line-height:1.7}
-.trust-pills{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.trust-pill{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:#fff;padding:6px 16px;border-radius:100px;font-size:.8rem;font-weight:600}
-.trust-pill span{color:var(--primary)}
-
-.tool-section{max-width:860px;margin:-48px auto 0;padding:0 20px 80px;position:relative;z-index:10}
-.tool-card{background:#fff;border-radius:24px;box-shadow:0 24px 80px rgba(0,0,0,0.18);overflow:hidden}
-.tool-card-header{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);padding:24px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
-.tool-card-header h2{color:#fff;font-size:1.2rem;font-weight:700}
-.stat-chips{display:flex;gap:10px;flex-wrap:wrap}
-.stat-chip{background:rgba(255,255,255,0.2);color:#fff;padding:6px 14px;border-radius:8px;font-size:.78rem;font-weight:700}
-.tool-body{padding:32px}
-
-.inp-group label{display:block;font-weight:700;font-size:.82rem;color:var(--gray);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px}
-.inp-group input{width:100%;padding:16px 18px;border:2px solid var(--border);border-radius:12px;font-size:1.2rem;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;color:var(--dark);background:var(--light);transition:all .2s;margin-bottom:20px}
-.inp-group input:focus{outline:none;border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px rgba(245,158,11,0.1)}
-
-.result-box{background:linear-gradient(135deg,var(--primary-light),#fef3c7);border:2px solid var(--primary);border-radius:16px;padding:24px 28px;margin-bottom:20px;min-height:80px;display:flex;align-items:center}
-.result-box .result-text{font-size:1.3rem;font-weight:700;color:var(--primary-dark);line-height:1.5;word-break:break-word}
-.result-box .placeholder{font-size:1rem;color:#94a3b8;font-weight:600}
-
-.quick-examples{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.ex-btn{background:var(--light);border:1px solid var(--border);color:var(--gray);padding:7px 14px;border-radius:8px;font-size:.78rem;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s}
-.ex-btn:hover{border-color:var(--primary);color:var(--primary-dark);background:var(--primary-light)}
-
-.btn-row{display:flex;gap:10px}
-.btn-copy{flex:1;background:var(--primary);color:#fff;border:none;padding:14px 24px;border-radius:12px;font-size:.95rem;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:all .2s}
-.btn-copy:hover{background:var(--primary-dark);transform:translateY(-1px);box-shadow:0 8px 24px rgba(245,158,11,0.35)}
-.btn-clear{background:var(--light);border:2px solid var(--border);color:var(--gray);padding:14px 18px;border-radius:12px;font-size:.88rem;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:all .2s}
-.btn-clear:hover{border-color:var(--primary);color:var(--primary-dark)}
-
-.ad-mid{text-align:center;padding:20px;background:var(--light);border-top:1px solid var(--border);margin-top:24px;border-radius:12px}
-
-.stats-bar{background:var(--dark);padding:40px 20px}
-.stats-inner{max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
-.sbar-item .sval{font-size:2.2rem;font-weight:800;color:var(--primary);line-height:1;margin-bottom:6px}
-.sbar-item .slbl{color:rgba(255,255,255,0.55);font-size:.82rem;font-weight:600}
-
-.section{max-width:980px;margin:0 auto;padding:80px 24px}
-.section-tag{display:inline-block;background:var(--primary-light);color:var(--primary-dark);padding:6px 16px;border-radius:100px;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:16px}
-.section-title{font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:800;color:var(--dark);margin-bottom:16px;letter-spacing:-0.02em;line-height:1.2}
-.section-title em{font-family:'Instrument Serif',serif;font-style:italic;color:var(--primary)}
-.section-sub{color:var(--gray);font-size:1.05rem;max-width:600px;line-height:1.7}
-
-.more-section{background:var(--light);padding:80px 24px}
-.more-inner{max-width:980px;margin:0 auto}
-.more-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:48px}
-.more-features{display:flex;flex-direction:column;gap:12px}
-.more-feat{display:flex;align-items:flex-start;gap:14px;background:#fff;border-radius:14px;padding:16px 18px;border:1px solid var(--border);transition:all .2s}
-.more-feat:hover{border-color:var(--primary);box-shadow:var(--shadow)}
-.more-feat-ico{width:40px;height:40px;background:var(--primary-light);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
-.more-feat-text h3, .more-feat-text h4{font-size:.95rem;font-weight:700;color:var(--dark);margin-bottom:2px}
-.more-feat-text p{font-size:.85rem;color:var(--gray)}
-.num-visual{background:linear-gradient(135deg,#172437,#243a55);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px}
-.num-row{background:rgba(255,255,255,0.08);border-radius:10px;padding:14px 16px}
-.num-input{font-size:1.1rem;font-weight:800;color:var(--primary);margin-bottom:4px}
-.num-output{font-size:.82rem;color:rgba(255,255,255,0.8);font-weight:600;line-height:1.4}
-
-.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
-.feat-card{background:#fff;border:2px solid var(--border);border-radius:20px;padding:32px;transition:all .3s;position:relative;overflow:hidden}
-.feat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--primary),var(--accent));opacity:0;transition:.3s}
-.feat-card:hover{border-color:var(--primary);box-shadow:var(--shadow-lg);transform:translateY(-4px)}
-.feat-card:hover::before{opacity:1}
-.feat-icon{font-size:2.2rem;margin-bottom:16px;display:block}
-.feat-card h3{font-size:1.05rem;font-weight:700;color:var(--dark);margin-bottom:10px}
-.feat-card p{color:var(--gray);font-size:.9rem;line-height:1.7}
-
-.who-section{background:var(--dark);padding:80px 24px}
-.who-inner{max-width:980px;margin:0 auto}
-.who-section .section-title{color:#fff}
-.who-section .section-sub{color:rgba(255,255,255,0.55)}
-.who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
-.who-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px;transition:all .3s}
-.who-card:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.2);transform:translateY(-2px)}
-.who-emoji{font-size:2.4rem;margin-bottom:14px;display:block}
-.who-card h3{font-size:1rem;font-weight:700;color:#fff;margin-bottom:8px}
-.who-card p{color:rgba(255,255,255,0.5);font-size:.88rem;line-height:1.7}
-
-.faq-section{background:var(--light);padding:80px 24px}
-.faq-inner{max-width:760px;margin:0 auto}
-.faq-list{margin-top:48px;display:flex;flex-direction:column;gap:12px}
-.faq-item{background:#fff;border:2px solid var(--border);border-radius:16px;overflow:hidden;transition:all .2s}
-.faq-item.open{border-color:var(--primary)}
-.faq-q{padding:20px 24px;font-weight:700;color:var(--dark);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:.95rem}
-.faq-q .arrow{font-size:1rem;transition:transform .3s;color:var(--primary);flex-shrink:0}
-.faq-item.open .arrow{transform:rotate(180deg)}
-.faq-a{display:none;padding:0 24px 20px;color:var(--gray);line-height:1.8;font-size:.92rem}
-.faq-item.open .faq-a{display:block}
-
-
-
-.article-section{max-width:860px;margin:0 auto;padding:80px 24px}
-.article-section h2{font-size:1.85rem;font-weight:800;color:var(--dark);margin:48px 0 20px;border-left:4px solid var(--primary);padding-left:16px;line-height:1.3}
-.article-section h3{font-size:1.25rem;font-weight:700;color:var(--dark);margin:32px 0 14px}
-.article-section p{color:#374151;font-size:1rem;line-height:1.9;margin-bottom:18px}
-.article-section ul,.article-section ol{margin:16px 0 20px 28px}
-.article-section li{color:#374151;font-size:1rem;line-height:1.8;margin-bottom:10px}
-.article-section strong{color:var(--primary-dark);font-weight:700}
-.article-section a{color:var(--primary-dark);font-weight:600;text-decoration:none}
-.article-section a:hover{text-decoration:underline}
-.article-highlight{background:var(--primary-light);border-left:4px solid var(--primary);border-radius:0 12px 12px 0;padding:20px 24px;margin:24px 0}
-.article-highlight p{margin-bottom:0;color:var(--primary-dark);font-weight:600}
-.num-ref-table{width:100%;border-collapse:collapse;margin:20px 0;border-radius:12px;overflow:hidden;border:2px solid var(--border)}
-.num-ref-table th{background:var(--primary);color:#fff;padding:12px 16px;text-align:left;font-size:.85rem;font-weight:700}
-.num-ref-table td{padding:12px 16px;border-top:1px solid var(--border);font-size:.9rem;font-weight:600}
-.num-ref-table tr:nth-child(even) td{background:var(--light)}
-
-.cta-section{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);padding:80px 24px;text-align:center}
-.cta-section h2{font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:800;color:#fff;margin-bottom:16px}
-.cta-section p{color:rgba(255,255,255,0.85);font-size:1.1rem;margin-bottom:36px}
-.cta-btn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--primary-dark);padding:16px 36px;border-radius:12px;font-weight:800;font-size:1rem;text-decoration:none;transition:all .2s;box-shadow:0 8px 32px rgba(0,0,0,0.2)}
-.cta-btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(0,0,0,0.3)}
-
-.tools-footer{background:var(--light);padding:60px 24px;border-top:1px solid var(--border)}
-.tools-footer-inner{max-width:980px;margin:0 auto}
-.tools-footer h3{font-size:1.1rem;font-weight:700;color:var(--dark);margin-bottom:24px}
-.tools-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.tool-link{background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 14px;text-align:center;text-decoration:none;color:var(--gray);font-size:.8rem;font-weight:600;transition:all .2s}
-.tool-link:hover{border-color:var(--primary);color:var(--primary-dark);background:var(--primary-light)}
-
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--dark);color:#fff;padding:12px 24px;border-radius:100px;font-size:.88rem;font-weight:600;opacity:0;transition:all .3s;z-index:999;pointer-events:none}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-footer{background:var(--dark);padding:32px 24px;text-align:center}
-footer p{color:rgba(255,255,255,0.4);font-size:.85rem;margin-bottom:6px}
-footer a{color:rgba(255,255,255,0.7);text-decoration:none;font-weight:600}
-footer a:hover{color:#fff}
-
-@media(max-width:768px){
-  header{padding:0 16px}
-  .stats-inner{grid-template-columns:repeat(2,1fr)}
-  .more-grid{grid-template-columns:1fr}
-  .num-visual{display:none}
-  .feat-grid{grid-template-columns:1fr}
-  .who-grid{grid-template-columns:1fr 1fr}
-  .tools-grid{grid-template-columns:repeat(2,1fr)}
-  .tf-reactions{padding:16px 20px}
-}
-@media(max-width:480px){
-  .hero{padding:56px 16px 72px}
-  .tool-body{padding:20px}
-  .who-grid{grid-template-columns:1fr}
-  .tf-stars label{font-size:1.6rem}
-}
-</style>
-<link rel="stylesheet" href="/toolyfi-core.css" data-toolyfi-core="1">
-    <link rel="manifest" href="/manifest.json">
-    <link rel="apple-touch-icon" href="/images/pwa-icon-192.png">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Number to Words Converter — Check &amp; Currency | Toolyfi</title>
+    <meta
+      name="description"
+      content="Free online number to words converter: International and Indian (Lakh/Crore) systems, USD/INR/PKR/EUR/GBP/PHP currency & check styles, BigInt, and bulk lines."
+    />
+    <meta
+      name="keywords"
+      content="number to words converter, convert numbers to words, check writing converter, amount in words, lakh crore to words, rupees in words, dollars in words, pesos in words, bulk number to words"
+    />
+    <meta name="author" content="Toolyfi" />
+    <meta
+      name="robots"
+      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#172437" />
+    <link rel="canonical" href="https://toolyfi.com/number-to-words.html" />
+    <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Toolyfi" />
+    <meta
+      property="og:title"
+      content="Number to Words Converter — Check &amp; Currency | Toolyfi"
+    />
+    <meta
+      property="og:description"
+      content="Free online number to words converter: International and Indian (Lakh/Crore) systems, USD/INR/PKR/EUR/GBP/PHP currency & check styles, BigInt, and bulk lines."
+    />
+    <meta property="og:url" content="https://toolyfi.com/number-to-words.html" />
     <meta property="og:image" content="https://toolyfi.com/logo1.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Number to Words Converter — Check &amp; Currency | Toolyfi"
+    />
+    <meta
+      name="twitter:description"
+      content="Free online number to words converter: International and Indian (Lakh/Crore) systems, USD/INR/PKR/EUR/GBP/PHP currency & check styles, BigInt, and bulk lines."
+    />
     <meta name="twitter:image" content="https://toolyfi.com/logo1.png" />
-</head>
-<body>
 
-<header>
-  <a href="index.html" class="logo" aria-label="Toolyfi home"><img src="logo.png" alt="Toolyfi" style="width:112px;height:42px;object-fit:contain;vertical-align:middle"></a>
-  <nav>
-    <a href="index.html">Home</a>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
-    <a href="index.html#tools">All Tools</a>
-  </nav>
-</header>
+    <link rel="stylesheet" href="/toolyfi-core.css" data-toolyfi-core="1" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/images/pwa-icon-192.png" />
 
-<!-- AD TOP -->
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-badge">🔢 Number to Words — Free Online Tool</div>
-  <h1>Convert Numbers to<br><em>English Words</em> Instantly</h1>
-  <p class="hero-sub">Turn supported numeric values into English words locally, then verify the wording in the form, invoice, or document where it will be used.</p>
-  <div class="trust-pills">
-    <div class="trust-pill"><span>✓</span> Browser-side conversion</div><div class="trust-pill"><span>✓</span> Plain and currency wording</div><div class="trust-pill"><span>✓</span> Indian and international systems</div>
-  </div>
-</section>
+    <!-- Structured Data: SoftwareApplication + HowTo + FAQPage + BreadcrumbList -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Toolyfi Number to Words Converter",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "url": "https://toolyfi.com/number-to-words.html",
+        "description": "Free browser-local number to words converter supporting International (million, billion, trillion) and Indian (lakh, crore, arab, kharab) numbering systems with BigInt precision, check-writing format, multi-currency phrasing (USD, INR, PKR, EUR, GBP, PHP), letter case controls, and bulk line-by-line conversion.",
+        "featureList": [
+          "International and Indian (Lakh/Crore/Arab/Kharab) place-value systems",
+          "BigInt exact handling for very large integers without floating-point rounding",
+          "Currency and check-writing modes for USD, INR, PKR, EUR, GBP, and PHP",
+          "Negative numbers and exact decimal digit-by-digit reading",
+          "Sentence, Title, lowercase, and UPPERCASE output formatting",
+          "Optional British 'and', trailing 'Only', and hyphenated compound tens",
+          "Single-value and bulk multi-line conversion with copy and .txt download"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "creator": {
+          "@type": "Organization",
+          "name": "Toolyfi",
+          "url": "https://toolyfi.com/"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": "How to Convert Numbers to Words for Checks and Invoices",
+        "description": "Spell out numbers accurately in International or Indian numbering format with currency names, decimals, check fractions, or bulk lists.",
+        "totalTime": "PT10S",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Choose Single or Bulk mode",
+            "text": "Stay in Single Value mode to spell out one amount in large print, or switch to Bulk Multi-Line mode to convert an entire column of invoice numbers at once."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Pick numbering system and currency style",
+            "text": "Select International (thousand, million, billion) or Indian (lakh, crore, arab), then pick Plain Words, Check Style (xx/100), or a currency such as USD, INR, PKR, EUR, GBP, or PHP."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Adjust case and copy",
+            "text": "Choose Title Case, Sentence case, UPPERCASE, or lowercase, toggle 'and', hyphenation, or 'Only', and click Copy Result or Download .txt."
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I write a number in words on a bank check?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Select Check Style (xx/100) for standard US/international checks, or choose your currency mode such as USD, INR, PKR, EUR, GBP, or PHP. For example, 1250.75 becomes 'One thousand two hundred fifty and 75/100 Only' in Check Style."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between International and Indian number systems?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "After 1,000, the International system groups digits by threes (thousand, million, billion, trillion). The Indian system groups the first three digits and then groups by twos (thousand, lakh, crore, arab, kharab). For instance, 1,000,000 is 'one million' internationally and 'ten lakh' in the Indian system."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this converter lose accuracy on very large numbers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Toolyfi uses JavaScript BigInt arithmetic on integer strings directly, so integers beyond 16 digits are never rounded by standard IEEE-754 floating-point precision limits."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are decimal numbers spelled out in Plain Words vs. Currency modes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In Plain Words mode, digits after the decimal point are read individually after the word 'point' (for example, 12.05 becomes 'twelve point zero five'). In Currency modes, the first two decimal digits are converted into cents, paise, paisa, pence, or centavos."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I enter numbers with commas, spaces, or currency symbols?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Formatting commas, spaces, and common symbols like $, ₹, €, £, ₱, or PKR prefixes are stripped cleanly before parsing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I include the word 'and' (e.g., one hundred and five)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "British, Indian, Pakistani, and Commonwealth English commonly include 'and' after hundreds (one hundred and five). US math standards often omit 'and' inside whole numbers and reserve it for decimals or check fractions. Use the Include 'and' checkbox to match your local standard."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I convert negative numbers to words?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Prefix any number with a minus sign (for example, -402.50) and the output begins with 'minus' or 'negative' according to the selected mode."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I convert a whole list of numbers at once?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Switch to Bulk Multi-Line mode, paste one number per line, and every value is converted instantly with matching currency and case rules. You can copy all results or download a .txt file."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do check amounts end with the word 'Only'?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ending written check and invoice amounts with 'Only' prevents unauthorized words or higher amounts from being added after the final figure."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is any financial or invoice figure sent to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every conversion runs 100% locally in your browser using JavaScript. No numbers or bulk lists are uploaded, saved, or logged."
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolyfi.com/" },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Converters",
+            "item": "https://toolyfi.com/#directory"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Number to Words Converter",
+            "item": "https://toolyfi.com/number-to-words.html"
+          }
+        ]
+      }
+    </script>
 
-<!-- TOOL -->
-<div class="tool-section">
-  <div class="tool-card">
-    <div class="tool-card-header">
-      <h2>🔢 Number to Words Converter</h2>
-      <div class="stat-chips">
-        <div class="stat-chip">⚡ Instant</div>
-        <div class="stat-chip">🔢 Up to Trillions</div>
-        <div class="stat-chip">📋 Copy Ready</div>
-      </div>
-    </div>
-    <div class="tool-body">
-      <div class="inp-group">
-        <label>🔢 Enter Number</label>
-        <input type="text" inputmode="decimal" id="nIn" placeholder="e.g. 125000.50" oninput="convert()">
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:-6px 0 20px" class="mode-controls">
-        <label style="font-size:.78rem;font-weight:700;color:var(--gray)">System<select id="numberSystem" onchange="convert()" style="display:block;width:100%;margin-top:5px;padding:10px;border:1px solid var(--border);border-radius:9px"><option value="international">International</option><option value="indian">Indian</option></select></label>
-        <label style="font-size:.78rem;font-weight:700;color:var(--gray)">Output<select id="outputMode" onchange="convert()" style="display:block;width:100%;margin-top:5px;padding:10px;border:1px solid var(--border);border-radius:9px"><option value="plain">Plain words</option><option value="rupees">Rupees & paise</option><option value="dollars">Dollars & cents</option><option value="check">Check style</option></select></label>
-        <label style="font-size:.78rem;font-weight:700;color:var(--gray)">Letter case<select id="letterCase" onchange="convert()" style="display:block;width:100%;margin-top:5px;padding:10px;border:1px solid var(--border);border-radius:9px"><option value="sentence">Sentence case</option><option value="title">Title Case</option><option value="lower">lowercase</option><option value="upper">UPPERCASE</option></select></label>
-      </div>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y3ETYH2QF0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-Y3ETYH2QF0");
+    </script>
+    <!-- Google AdSense -->
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7111939247154689"
+      crossorigin="anonymous"
+    ></script>
 
-      <!-- QUICK EXAMPLES -->
-      <div style="font-size:.78rem;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px">Quick Examples</div>
-      <div class="quick-examples">
-        <button class="ex-btn" onclick="setNum(100)">100</button>
-        <button class="ex-btn" onclick="setNum(1000)">1,000</button>
-        <button class="ex-btn" onclick="setNum(50000)">50,000</button>
-        <button class="ex-btn" onclick="setNum(125000)">125,000</button>
-        <button class="ex-btn" onclick="setNum(1000000)">1 Million</button>
-        <button class="ex-btn" onclick="setNum(1000000000)">1 Billion</button>
-      </div>
+    <style>
+      :root {
+        --bg: #faf8f4;
+        --surface: #fffdf9;
+        --surface-muted: #f2ede5;
+        --ink: #172437;
+        --ink-soft: #3c4a5e;
+        --muted: #606d7f;
+        --line: #e2dad0;
+        --line-strong: #cfc4b6;
+        --coral: #ef6c54;
+        --coral-dark: #c9523f;
+        --coral-soft: rgba(239, 108, 84, 0.1);
+        --ok: #15803d;
+        --ok-bg: #f0fdf4;
+        --warn: #b45309;
+        --warn-bg: #fffbeb;
+        --err: #b91c1c;
+        --err-bg: #fef2f2;
+        --radius: 12px;
+        --radius-sm: 8px;
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        --font-display: "Fraunces", Georgia, serif;
+        --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
 
-      <!-- RESULT -->
-      <div class="result-box">
-        <div id="result-display"><span class="placeholder">Result will appear here...</span></div>
-      </div>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
 
-      <!-- BTNS -->
-      <div class="btn-row">
-        <button class="btn-copy" onclick="copyResult()">📋 Copy Result</button>
-        <button class="btn-clear" onclick="clearAll()">🗑️ Clear</button>
-      </div>
+      html {
+        scroll-behavior: smooth;
+      }
 
-      <!-- AD MID -->
-            </div>
-    </div>
-  </div>
-</div>
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-body);
+        font-size: 15px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
 
-<!-- STATS BAR -->
-<!-- MORE THAN JUST -->
-<div class="more-section">
-  <div class="more-inner">
-    <div class="section-tag">Beyond Basic</div>
-    <h2 class="section-title">More than just a <em>number converter</em></h2>
-    <p class="section-sub">Most tools only handle small numbers. Ours supports billions and trillions — with negative numbers, decimals, and instant copy.</p>
-    <div class="more-grid">
-      <div>
-        <div class="more-features">
-          <div class="more-feat"><div class="more-feat-ico">🔢</div><div class="more-feat-text"><h3>Up to Trillions</h3><p>Convert massive numbers — millions, billions, trillions — for financial and legal documents.</p></div></div>
-          <div class="more-feat"><div class="more-feat-ico">➖</div><div class="more-feat-text"><h3>Negative Numbers</h3><p>Handles negative values too — "Negative Five Hundred" and so on.</p></div></div>
-          <div class="more-feat"><div class="more-feat-ico">⚡</div><div class="more-feat-text"><h3>Instant as You Type</h3><p>Results appear with every keystroke — no button to press, no delays.</p></div></div>
-          <div class="more-feat"><div class="more-feat-ico">📋</div><div class="more-feat-text"><h3>One-Click Copy</h3><p>Copy the result instantly and paste it into any document, form, or app.</p></div></div>
+      a {
+        color: var(--coral-dark);
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font-family: inherit;
+      }
+
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible,
+      summary:focus-visible,
+      a:focus-visible {
+        outline: 3px solid rgba(239, 108, 84, 0.45);
+        outline-offset: 2px;
+      }
+
+      .page-shell {
+        width: min(100%, 1240px);
+        margin: 0 auto;
+        padding: 20px 24px 64px;
+      }
+
+      .breadcrumb {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 12.5px;
+        color: var(--muted);
+        margin-bottom: 18px;
+      }
+
+      .breadcrumb a {
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .breadcrumb a:hover {
+        color: var(--coral-dark);
+        text-decoration: underline;
+      }
+
+      .breadcrumb [aria-current="page"] {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .hero {
+        padding: 12px 0 28px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 24px;
+      }
+
+      .hero-eyebrow {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--coral-dark);
+        margin: 0 0 10px;
+      }
+
+      .hero h1 {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 4.2vw, 3.15rem);
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.025em;
+        margin: 0 0 14px;
+        color: var(--ink);
+        max-width: 24ch;
+        text-wrap: balance;
+      }
+
+      .hero h1 em {
+        font-style: italic;
+        color: var(--coral-dark);
+      }
+
+      .hero-sub {
+        margin: 0 0 14px;
+        max-width: 72ch;
+        font-size: 16px;
+        color: var(--ink-soft);
+        line-height: 1.65;
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .mode-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .segmented {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px;
+        padding: 4px;
+        background: var(--surface-muted);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+
+      .seg-btn {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--ink-soft);
+        font-size: 13px;
+        font-weight: 600;
+        padding: 8px 14px;
+        min-height: 38px;
+        border-radius: 7px;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .seg-btn:hover {
+        color: var(--ink);
+        background: rgba(255, 253, 249, 0.7);
+      }
+
+      .seg-btn.active {
+        background: var(--surface);
+        color: var(--ink);
+        box-shadow: 0 1px 2px rgba(23, 36, 55, 0.08);
+      }
+
+      .samples-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      .text-link-btn {
+        appearance: none;
+        border: 1px solid var(--line-strong);
+        background: var(--surface);
+        color: var(--ink-soft);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 6px 10px;
+        min-height: 34px;
+        border-radius: 7px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .text-link-btn:hover {
+        border-color: var(--ink);
+        color: var(--ink);
+        background: var(--surface-muted);
+      }
+
+      .metrics-strip {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        overflow: hidden;
+        margin-bottom: 18px;
+      }
+
+      .metric-cell {
+        padding: 14px 16px;
+        border-right: 1px solid var(--line);
+        min-width: 0;
+      }
+
+      .metric-cell:last-child {
+        border-right: 0;
+      }
+
+      .metric-label {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+
+      .metric-value {
+        font-family: var(--font-mono);
+        font-size: 19px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: var(--ink);
+        line-height: 1.2;
+      }
+
+      .metric-value.accent {
+        color: var(--coral-dark);
+      }
+
+      .metric-sub {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      .workbench {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        overflow: hidden;
+        margin-bottom: 40px;
+      }
+
+      .options-panel {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--line);
+        background: var(--surface-muted);
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 12px 18px;
+      }
+
+      .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .field-group label {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--ink-soft);
+      }
+
+      .control-select,
+      .control-input {
+        width: 100%;
+        min-height: 40px;
+        padding: 8px 12px;
+        font-size: 13.5px;
+        color: var(--ink);
+        background: var(--surface);
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius-sm);
+      }
+
+      .flags-bar {
+        padding: 12px 20px;
+        border-bottom: 1px solid var(--line);
+        background: var(--surface);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 22px;
+      }
+
+      .check-inline {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--ink);
+        cursor: pointer;
+        user-select: none;
+        min-height: 32px;
+      }
+
+      .check-inline input {
+        width: 16px;
+        height: 16px;
+        accent-color: var(--coral);
+        cursor: pointer;
+      }
+
+      .status-banner {
+        display: none;
+        align-items: center;
+        padding: 10px 20px;
+        font-size: 13px;
+        font-weight: 600;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .status-banner.show {
+        display: flex;
+      }
+
+      .status-banner.ok {
+        background: var(--ok-bg);
+        color: var(--ok);
+      }
+
+      .status-banner.warn {
+        background: var(--warn-bg);
+        color: var(--warn);
+      }
+
+      .status-banner.err {
+        background: var(--err-bg);
+        color: var(--err);
+      }
+
+      .single-body {
+        padding: 24px 22px;
+      }
+
+      .big-number-input {
+        width: 100%;
+        padding: 16px 18px;
+        font-family: var(--font-mono);
+        font-size: clamp(1.35rem, 2.8vw, 2rem);
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: var(--ink);
+        background: var(--bg);
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius-sm);
+        margin-bottom: 18px;
+      }
+
+      .big-number-input:focus {
+        border-color: var(--coral);
+        box-shadow: 0 0 0 3px var(--coral-soft);
+        outline: none;
+      }
+
+      .result-surface {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        background: #fcfaf6;
+        padding: 22px 24px;
+        margin-bottom: 18px;
+      }
+
+      .result-label {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+
+      .result-words {
+        font-family: var(--font-display);
+        font-size: clamp(1.35rem, 2.6vw, 1.95rem);
+        font-weight: 600;
+        line-height: 1.4;
+        color: var(--ink);
+        margin: 0;
+        word-break: break-word;
+      }
+
+      .action-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .btn {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 42px;
+        padding: 8px 16px;
+        border-radius: var(--radius-sm);
+        font-size: 13.5px;
+        font-weight: 600;
+        border: 1px solid var(--line-strong);
+        background: var(--surface);
+        color: var(--ink);
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .btn:hover:not(:disabled) {
+        border-color: var(--ink);
+        background: var(--surface-muted);
+      }
+
+      .btn-primary {
+        background: var(--coral);
+        border-color: var(--coral);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        background: var(--coral-dark);
+        border-color: var(--coral-dark);
+      }
+
+      /* Bulk Split */
+      .bulk-body {
+        display: none;
+      }
+
+      .bulk-body.active {
+        display: block;
+      }
+
+      .single-body.hidden {
+        display: none;
+      }
+
+      .action-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 12px 20px;
+        border-bottom: 1px solid var(--line);
+        background: var(--bg);
+      }
+
+      .editor-split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .editor-pane {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .editor-pane:first-child {
+        border-right: 1px solid var(--line);
+      }
+
+      .pane-head {
+        padding: 10px 18px;
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--ink);
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .editor-textarea {
+        width: 100%;
+        min-height: 300px;
+        padding: 16px 18px;
+        border: 0;
+        resize: vertical;
+        background: var(--surface);
+        color: var(--ink);
+        font-family: var(--font-mono);
+        font-size: 13.5px;
+        line-height: 1.65;
+      }
+
+      .editor-textarea[readonly] {
+        background: #fcfaf6;
+      }
+
+      .editor-textarea:focus {
+        outline: none;
+        box-shadow: inset 0 0 0 2px rgba(239, 108, 84, 0.35);
+      }
+
+      /* Editorial Sections */
+      .content-band {
+        padding: 44px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .content-band h2 {
+        font-family: var(--font-display);
+        font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+        font-weight: 700;
+        line-height: 1.18;
+        letter-spacing: -0.02em;
+        margin: 0 0 14px;
+        color: var(--ink);
+        text-wrap: balance;
+      }
+
+      .content-band h3 {
+        font-size: 17px;
+        font-weight: 700;
+        margin: 0 0 8px;
+        color: var(--ink);
+      }
+
+      .lead-prose {
+        max-width: 72ch;
+        color: var(--ink-soft);
+        font-size: 15.5px;
+        line-height: 1.7;
+        margin: 0 0 22px;
+      }
+
+      .quick-answer {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 22px 26px;
+        margin-bottom: 30px;
+      }
+
+      .quick-answer p {
+        margin: 0;
+        font-size: 15.5px;
+        line-height: 1.72;
+        color: var(--ink-soft);
+        max-width: 78ch;
+      }
+
+      .steps-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        margin-top: 18px;
+      }
+
+      .step-item {
+        padding-top: 16px;
+        border-top: 2px solid var(--ink);
+      }
+
+      .step-num {
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--coral-dark);
+        margin-bottom: 8px;
+      }
+
+      .step-item p {
+        margin: 0;
+        font-size: 14.5px;
+        color: var(--ink-soft);
+        line-height: 1.65;
+      }
+
+      .table-scroll {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+      }
+
+      table.compare-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 680px;
+        font-size: 14px;
+      }
+
+      .compare-table th,
+      .compare-table td {
+        padding: 13px 16px;
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+
+      .compare-table tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .compare-table thead th {
+        background: var(--surface-muted);
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .compare-table th:nth-child(2),
+      .compare-table td:nth-child(2) {
+        background: rgba(239, 108, 84, 0.045);
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .compare-table td {
+        color: var(--ink-soft);
+      }
+
+      .compare-table td.mono {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .faq-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .faq-item {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        background: var(--surface);
+        padding: 16px 18px;
+      }
+
+      .faq-item summary {
+        font-size: 14.5px;
+        font-weight: 700;
+        color: var(--ink);
+        cursor: pointer;
+        list-style-position: inside;
+      }
+
+      .faq-item p {
+        margin: 10px 0 0;
+        font-size: 14px;
+        line-height: 1.65;
+        color: var(--ink-soft);
+      }
+
+      .related-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 18px;
+      }
+
+      .related-card {
+        display: block;
+        text-decoration: none;
+        padding: 16px 18px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        transition: border-color 150ms var(--ease), transform 150ms var(--ease);
+      }
+
+      .related-card:hover {
+        border-color: var(--coral);
+        transform: translateY(-1px);
+      }
+
+      .related-card strong {
+        display: block;
+        color: var(--ink);
+        font-size: 14.5px;
+        margin-bottom: 4px;
+      }
+
+      .related-card span {
+        display: block;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .site-footer {
+        background: var(--ink);
+        color: #f2ede5;
+        padding: 36px 24px;
+        text-align: center;
+      }
+
+      .site-footer-inner {
+        width: min(100%, 1240px);
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        font-size: 13.5px;
+      }
+
+      .site-footer a {
+        color: #f6b974;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .site-footer a:hover {
+        text-decoration: underline;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+
+      @media (max-width: 1024px) {
+        .metrics-strip {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .metric-cell:nth-child(3) {
+          border-right: 0;
+        }
+
+        .metric-cell:nth-child(-n + 3) {
+          border-bottom: 1px solid var(--line);
+        }
+
+        .editor-split {
+          grid-template-columns: 1fr;
+        }
+
+        .editor-pane:first-child {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .steps-row {
+          grid-template-columns: 1fr;
+        }
+
+        .related-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 720px) {
+        .page-shell {
+          padding: 16px 16px 48px;
+        }
+
+        .metrics-strip,
+        .faq-grid,
+        .related-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .metric-cell {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .metric-cell:last-child {
+          border-bottom: 0;
+        }
+
+        .btn {
+          min-height: 44px;
+        }
+
+        .site-footer-inner {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page-shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/#directory">Converters</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Number to Words Converter</span>
+      </nav>
+
+      <header class="hero">
+        <p class="hero-eyebrow">Finance, Checks &amp; Place Value</p>
+        <h1><em>Number to Words</em> Converter — Currency &amp; Bulk</h1>
+        <p class="hero-sub">
+          Spell out any integer, decimal, or negative figure with BigInt accuracy in both
+          International (million, billion, trillion) and Indian (lakh, crore, arab) numbering
+          systems. Format for USD, INR, PKR, EUR, GBP, PHP, or bank checks, or convert whole lists
+          line-by-line.
+        </p>
+        <div class="hero-meta">
+          <span>BigInt exact precision</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>Single &amp; bulk multi-line modes</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>100% browser-local</span>
         </div>
+      </header>
+
+      <section class="mode-bar" aria-label="Converter mode and samples">
+        <div class="segmented" role="tablist" aria-label="Input mode">
+          <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-mode="single">
+            Single Value
+          </button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-mode="bulk">
+            Bulk Multi-Line
+          </button>
+        </div>
+        <div class="samples-row">
+          <span>Try:</span>
+          <button type="button" class="text-link-btn" data-sample="1250.75">1,250.75</button>
+          <button type="button" class="text-link-btn" data-sample="10000000">1 Crore</button>
+          <button type="button" class="text-link-btn" data-sample="999999999999999999">18-Digit BigInt</button>
+          <button type="button" class="text-link-btn" data-sample="-402.50">-402.50</button>
+        </div>
+      </section>
+
+      <section class="metrics-strip" aria-label="Live number summary">
+        <div class="metric-cell">
+          <div class="metric-label">Number System</div>
+          <div class="metric-value accent" id="mSys">Intl</div>
+          <div class="metric-sub" id="mSysSub">Million / Billion</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-label">Integer Digits</div>
+          <div class="metric-value" id="mIntDigits">0</div>
+          <div class="metric-sub">BigInt exact</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-label">Decimal Digits</div>
+          <div class="metric-value" id="mDecDigits">0</div>
+          <div class="metric-sub" id="mDecSub">Fractional part</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-label">Words</div>
+          <div class="metric-value" id="mWords">0</div>
+          <div class="metric-sub">Output length</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-label">Output Mode</div>
+          <div class="metric-value" id="mMode">Plain</div>
+          <div class="metric-sub" id="mCase">Title Case</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-label">Sign</div>
+          <div class="metric-value" id="mSign">+</div>
+          <div class="metric-sub" id="mSignSub">Positive</div>
+        </div>
+      </section>
+
+      <section class="workbench" aria-label="Number to words workbench">
+        <div class="options-panel">
+          <div class="field-group">
+            <label for="numberSystem">Numbering System</label>
+            <select id="numberSystem" class="control-select">
+              <option value="international">International (Thousand, Million, Billion)</option>
+              <option value="indian">Indian / South Asian (Lakh, Crore, Arab)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="outputMode">Output Format / Currency</label>
+            <select id="outputMode" class="control-select">
+              <option value="plain">Plain Words (decimals read digit-by-digit)</option>
+              <option value="check">Check Style (xx/100 fraction)</option>
+              <option value="USD">US Dollars &amp; Cents (USD)</option>
+              <option value="INR">Indian Rupees &amp; Paise (INR)</option>
+              <option value="PKR">Pakistani Rupees &amp; Paisa (PKR)</option>
+              <option value="EUR">Euros &amp; Cents (EUR)</option>
+              <option value="GBP">British Pounds &amp; Pence (GBP)</option>
+              <option value="PHP">Philippine Pesos &amp; Centavos (PHP)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="letterCase">Letter Case</label>
+            <select id="letterCase" class="control-select">
+              <option value="title">Title Case</option>
+              <option value="sentence">Sentence case</option>
+              <option value="upper">UPPERCASE</option>
+              <option value="lower">lowercase</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flags-bar">
+          <label class="check-inline">
+            <input type="checkbox" id="optAnd" />
+            Include British &ldquo;and&rdquo; (e.g., hundred and five)
+          </label>
+          <label class="check-inline">
+            <input type="checkbox" id="optOnly" />
+            Append &ldquo;Only&rdquo; (check/invoice safeguard)
+          </label>
+          <label class="check-inline">
+            <input type="checkbox" id="optHyphen" checked />
+            Hyphenate compound tens (twenty-five)
+          </label>
+        </div>
+
+        <div class="status-banner" id="statusBanner" role="status" aria-live="polite">
+          <span id="statusText"></span>
+        </div>
+
+        <!-- Single Mode -->
+        <div class="single-body" id="singleBody">
+          <label for="nIn" style="display: block; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); margin-bottom: 6px">
+            Enter a Number or Amount
+          </label>
+          <input
+            type="text"
+            id="nIn"
+            class="big-number-input"
+            inputmode="decimal"
+            value="1,250.75"
+            placeholder="e.g., 1250.75 or 10000000"
+          />
+
+          <div class="result-surface">
+            <div class="result-label">Spelled-Out Words</div>
+            <p class="result-words" id="resultDisplay" aria-live="polite"></p>
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="btn btn-primary" id="btnCopySingle">Copy Words</button>
+            <button type="button" class="btn" id="btnClearSingle">Clear</button>
+          </div>
+        </div>
+
+        <!-- Bulk Mode -->
+        <div class="bulk-body" id="bulkBody">
+          <div class="action-bar">
+            <div class="action-group">
+              <button type="button" class="btn btn-primary" id="btnCopyBulk">Copy All Results</button>
+              <button type="button" class="btn" id="btnDownloadBulk">Download .txt</button>
+            </div>
+            <button type="button" class="btn" id="btnClearBulk">Clear List</button>
+          </div>
+          <div class="editor-split">
+            <div class="editor-pane">
+              <div class="pane-head">
+                <span>Numbers (one per line)</span>
+                <span id="bulkCount">0 lines</span>
+              </div>
+              <textarea
+                id="bulkIn"
+                class="editor-textarea"
+                spellcheck="false"
+                placeholder="1250.75&#10;50000&#10;10000000"
+              ></textarea>
+            </div>
+            <div class="editor-pane">
+              <div class="pane-head">
+                <span>Words Output</span>
+                <span>Line-synced</span>
+              </div>
+              <textarea id="bulkOut" class="editor-textarea" readonly spellcheck="false"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AEO Quick Answer + How-To -->
+      <section class="content-band" aria-labelledby="quick-answer-title">
+        <div class="quick-answer">
+          <h2 id="quick-answer-title">Quick Answer: How to Convert Any Number to Words</h2>
+          <p>
+            Group the integer digits by place value (every three digits for the International
+            system: thousand, million, billion; or 3-2-2 for the Indian system: thousand, lakh,
+            crore), spell each group from left to right, and append its scale word. For checks and
+            invoices, pair the integer amount with the currency unit plus cents/paise or an
+            <code>xx/100</code> fraction, and finish with &ldquo;Only&rdquo; to prevent edits.
+          </p>
+        </div>
+
+        <h2>How to Convert Numbers or Check Amounts</h2>
+        <div class="steps-row">
+          <div class="step-item">
+            <div class="step-num">Step 01</div>
+            <h3>Paste one figure or a column</h3>
+            <p>
+              Use Single Value mode for quick check writing or switch to Bulk Multi-Line mode to
+              convert dozens of invoice rows at once. Commas and currency symbols are stripped
+              automatically.
+            </p>
+          </div>
+          <div class="step-item">
+            <div class="step-num">Step 02</div>
+            <h3>Pick system, currency, and style</h3>
+            <p>
+              Switch between International and Indian place values, choose Plain Words, Check Style,
+              or USD/INR/PKR/EUR/GBP/PHP, and toggle British &ldquo;and&rdquo;, hyphenation, or
+              trailing &ldquo;Only&rdquo;.
+            </p>
+          </div>
+          <div class="step-item">
+            <div class="step-num">Step 03</div>
+            <h3>Verify casing and export</h3>
+            <p>
+              Select Title Case, Sentence case, UPPERCASE, or lowercase, then copy the result or
+              download the bulk output as a clean <code>.txt</code> file.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reference Table: International vs Indian -->
+      <section class="content-band" aria-labelledby="systems-title">
+        <h2 id="systems-title">International vs. Indian Numbering System Reference</h2>
+        <p class="lead-prose">
+          Both systems agree through ten thousand (10,000), then diverge in comma grouping and
+          scale names starting at one hundred thousand (1 lakh).
+        </p>
+        <div class="table-scroll">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Digits / Value</th>
+                <th>International Name</th>
+                <th>Indian / South Asian Name</th>
+                <th>Indian Comma Format</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">1,000</td>
+                <td>One thousand</td>
+                <td>One thousand</td>
+                <td class="mono">1,000</td>
+              </tr>
+              <tr>
+                <td class="mono">100,000</td>
+                <td>One hundred thousand</td>
+                <td>One lakh</td>
+                <td class="mono">1,00,000</td>
+              </tr>
+              <tr>
+                <td class="mono">1,000,000</td>
+                <td>One million</td>
+                <td>Ten lakh</td>
+                <td class="mono">10,00,000</td>
+              </tr>
+              <tr>
+                <td class="mono">10,000,000</td>
+                <td>Ten million</td>
+                <td>One crore</td>
+                <td class="mono">1,00,00,000</td>
+              </tr>
+              <tr>
+                <td class="mono">1,000,000,000</td>
+                <td>One billion</td>
+                <td>One arab (100 crore)</td>
+                <td class="mono">1,00,00,00,000</td>
+              </tr>
+              <tr>
+                <td class="mono">100,000,000,000</td>
+                <td>One hundred billion</td>
+                <td>One kharab</td>
+                <td class="mono">1,00,00,00,00,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- GEO Tool Comparison -->
+      <section class="content-band" aria-labelledby="compare-title">
+        <h2 id="compare-title">Feature Comparison: Toolyfi vs. Popular Converters</h2>
+        <div class="table-scroll">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>Toolyfi Number to Words</th>
+                <th>CalculatorSoup</th>
+                <th>RapidTables</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>International &amp; Indian (Lakh/Crore)</td>
+                <td>Both built in</td>
+                <td>International only</td>
+                <td>International focused</td>
+              </tr>
+              <tr>
+                <td>Multi-currency check styles (USD/INR/PKR/EUR/GBP/PHP)</td>
+                <td>6 currencies + xx/100 check style</td>
+                <td>USD check mode</td>
+                <td>Plain words only</td>
+              </tr>
+              <tr>
+                <td>BigInt precision beyond 16 digits</td>
+                <td>Yes (exact integer strings)</td>
+                <td>High precision</td>
+                <td>Standard JS limit</td>
+              </tr>
+              <tr>
+                <td>Bulk multi-line conversion &amp; download</td>
+                <td>Built in</td>
+                <td>Single value only</td>
+                <td>Single value only</td>
+              </tr>
+              <tr>
+                <td>Optional &ldquo;and&rdquo;, &ldquo;Only&rdquo;, and hyphenation</td>
+                <td>One-click toggles</td>
+                <td>Limited</td>
+                <td>Fixed output</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="content-band" aria-labelledby="faq-title">
+        <h2 id="faq-title">Frequently Asked Questions</h2>
+        <div class="faq-grid">
+          <details class="faq-item">
+            <summary>How do I write a number in words on a bank check?</summary>
+            <p>
+              Select Check Style (xx/100) for standard US/international checks, or choose your
+              currency mode such as USD, INR, PKR, EUR, GBP, or PHP. For example, 1250.75 becomes
+              &lsquo;One thousand two hundred fifty and 75/100 Only&rsquo; in Check Style.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>What is the difference between International and Indian number systems?</summary>
+            <p>
+              After 1,000, the International system groups digits by threes (thousand, million,
+              billion, trillion). The Indian system groups the first three digits and then groups by
+              twos (thousand, lakh, crore, arab, kharab). For instance, 1,000,000 is &lsquo;one
+              million&rsquo; internationally and &lsquo;ten lakh&rsquo; in the Indian system.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Does this converter lose accuracy on very large numbers?</summary>
+            <p>
+              No. Toolyfi uses JavaScript BigInt arithmetic on integer strings directly, so integers
+              beyond 16 digits are never rounded by standard IEEE-754 floating-point precision
+              limits.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>How are decimal numbers spelled out in Plain Words vs. Currency modes?</summary>
+            <p>
+              In Plain Words mode, digits after the decimal point are read individually after the
+              word &lsquo;point&rsquo; (for example, 12.05 becomes &lsquo;twelve point zero
+              five&rsquo;). In Currency modes, the first two decimal digits are converted into
+              cents, paise, paisa, pence, or centavos.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I enter numbers with commas, spaces, or currency symbols?</summary>
+            <p>
+              Yes. Formatting commas, spaces, and common symbols like $, &#8377;, &euro;, &pound;,
+              &#8369;, or PKR prefixes are stripped cleanly before parsing.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Should I include the word &lsquo;and&rsquo; (e.g., one hundred and five)?</summary>
+            <p>
+              British, Indian, Pakistani, and Commonwealth English commonly include &lsquo;and&rsquo;
+              after hundreds (one hundred and five). US math standards often omit &lsquo;and&rsquo;
+              inside whole numbers and reserve it for decimals or check fractions. Use the Include
+              &lsquo;and&rsquo; checkbox to match your local standard.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I convert negative numbers to words?</summary>
+            <p>
+              Yes. Prefix any number with a minus sign (for example, -402.50) and the output begins
+              with &lsquo;minus&rsquo; or &lsquo;negative&rsquo; according to the selected mode.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I convert a whole list of numbers at once?</summary>
+            <p>
+              Yes. Switch to Bulk Multi-Line mode, paste one number per line, and every value is
+              converted instantly with matching currency and case rules. You can copy all results or
+              download a .txt file.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Why do check amounts end with the word &lsquo;Only&rsquo;?</summary>
+            <p>
+              Ending written check and invoice amounts with &lsquo;Only&rsquo; prevents
+              unauthorized words or higher amounts from being added after the final figure.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Is any financial or invoice figure sent to a server?</summary>
+            <p>
+              No. Every conversion runs 100% locally in your browser using JavaScript. No numbers or
+              bulk lists are uploaded, saved, or logged.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="content-band" aria-labelledby="related-title">
+        <h2 id="related-title">Related Finance &amp; Utility Tools</h2>
+        <div class="related-grid">
+          <a class="related-card" href="/invoice-generator.html">
+            <strong>Invoice Generator</strong>
+            <span>Create printable invoices with tax, totals, and client fields.</span>
+          </a>
+          <a class="related-card" href="/percentage-calculator.html">
+            <strong>Percentage Calculator</strong>
+            <span>Compute increases, discounts, ratios, and reverse percentages.</span>
+          </a>
+          <a class="related-card" href="/loan-calculator.html">
+            <strong>Loan EMI Calculator</strong>
+            <span>Estimate monthly payments, total interest, and payoff schedule.</span>
+          </a>
+          <a class="related-card" href="/scientific-calculator.html">
+            <strong>Scientific Calculator</strong>
+            <span>Trig, logs, powers, memory registers, and tape history.</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <span>&copy; 2026 Toolyfi &middot; Free browser-local utility tools</span>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="/">Home</a>
+          <a href="/#directory">All Tools</a>
+          <a href="/about.html">About</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/terms.html">Terms</a>
+          <a href="/contact.html">Contact</a>
+        </nav>
       </div>
-      <div class="num-visual">
-        <div class="num-row"><div class="num-input">1,000</div><div class="num-output">One Thousand</div></div>
-        <div class="num-row"><div class="num-input">50,000</div><div class="num-output">Fifty Thousand</div></div>
-        <div class="num-row"><div class="num-input">125,000</div><div class="num-output">One Hundred Twenty Five Thousand</div></div>
-        <div class="num-row"><div class="num-input">1,000,000</div><div class="num-output">One Million</div></div>
-        <div class="num-row"><div class="num-input">1,000,000,000</div><div class="num-output">One Billion</div></div>
-      </div>
-    </div>
-  </div>
-</div>
+    </footer>
 
-<!-- FEATURES -->
-<section class="section">
-  <div class="section-tag">Features</div>
-  <h2 class="section-title">Everything you need in<br>one <em>free tool</em></h2>
-  <p class="section-sub">Built for professionals, students, and anyone who writes numbers in documents.</p>
-  <div class="feat-grid">
-    <div class="feat-card"><span class="feat-icon">⚡</span><h3>Instant Conversion</h3><p>Results appear as you type. No delays, no button clicks needed — just type and see.</p></div>
-    <div class="feat-card"><span class="feat-icon">🔢</span><h3>Large Whole Numbers</h3><p>Converts supported whole-number values through the page’s documented safe-input limit.</p></div>
-    <div class="feat-card"><span class="feat-icon">📋</span><h3>One-Click Copy</h3><p>Copy the word result instantly. Paste directly into your cheque, invoice, or legal document.</p></div>
-    <div class="feat-card"><span class="feat-icon">➖</span><h3>Negative Numbers</h3><p>Supports negative values — useful for accounting, balance sheets, and financial reporting.</p></div>
-    <div class="feat-card"><span class="feat-icon">📱</span><h3>Works Everywhere</h3><p>Fully responsive on mobile, tablet, and desktop. Use it from anywhere, anytime.</p></div>
-    <div class="feat-card"><span class="feat-icon">🔒</span><h3>Browser-Side Conversion</h3><p>The conversion runs in the open page; avoid placing highly sensitive financial information in general browser tools.</p></div>
-  </div>
-</section>
+    <script>
+      (() => {
+        const el = (id) => document.getElementById(id);
 
-<!-- WHO BENEFITS -->
-<div class="who-section">
-  <div class="who-inner">
-    <div class="section-tag" style="background:rgba(255,255,255,0.1);color:#fff">Who Uses This</div>
-    <h2 class="section-title">Who benefits from a<br><em>number to words converter?</em></h2>
-    <p class="section-sub">From bank professionals to students — writing numbers in words is a daily requirement for many.</p>
-    <div class="who-grid">
-      <div class="who-card"><span class="who-emoji">🏦</span><h3>Document Preparers</h3><p>Prepare a word-form draft for a cheque or payment document, then verify the receiving institution’s format.</p></div>
-      <div class="who-card"><span class="who-emoji">🧾</span><h3>Accountants</h3><p>Add word representations to invoices, receipts, and financial statements instantly.</p></div>
-      <div class="who-card"><span class="who-emoji">⚖️</span><h3>Legal Professionals</h3><p>Legal contracts and deeds require monetary amounts written in both digits and words.</p></div>
-      <div class="who-card"><span class="who-emoji">📚</span><h3>Students & Teachers</h3><p>Learn and teach number names — from basic counting to large number spelling.</p></div>
-      <div class="who-card"><span class="who-emoji">💼</span><h3>Business Owners</h3><p>Create a readable amount-in-words draft for invoices and internal documents where wording is useful.</p></div>
-      <div class="who-card"><span class="who-emoji">🌍</span><h3>Non-Native English Speakers</h3><p>Quickly verify the correct English spelling of large numbers for official documents.</p></div>
-    </div>
-  </div>
-</div>
+        const ONES = [
+          "",
+          "one",
+          "two",
+          "three",
+          "four",
+          "five",
+          "six",
+          "seven",
+          "eight",
+          "nine",
+          "ten",
+          "eleven",
+          "twelve",
+          "thirteen",
+          "fourteen",
+          "fifteen",
+          "sixteen",
+          "seventeen",
+          "eighteen",
+          "nineteen",
+        ];
+        const TENS = [
+          "",
+          "",
+          "twenty",
+          "thirty",
+          "forty",
+          "fifty",
+          "sixty",
+          "seventy",
+          "eighty",
+          "ninety",
+        ];
+        const INTL_SCALES = [
+          "",
+          "thousand",
+          "million",
+          "billion",
+          "trillion",
+          "quadrillion",
+          "quintillion",
+          "sextillion",
+          "septillion",
+          "octillion",
+          "nonillion",
+          "decillion",
+        ];
+        const INDIAN_SCALES = ["", "thousand", "lakh", "crore", "arab", "kharab", "neel", "padma", "shankh"];
 
-<!-- FAQ -->
-<div class="faq-section">
-  <div class="faq-inner">
-    <div class="section-tag">FAQ</div>
-    <h2 class="section-title">Frequently asked <em>questions</em></h2>
-    <p class="section-sub">Everything you need to know about converting numbers to words.</p>
-    <div class="faq-list">
-      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How do I convert a number to words? <span class="arrow">▼</span></div><div class="faq-a">Simply type your number in the input field above. The word equivalent appears instantly as you type. Click "Copy Result" to copy it to your clipboard.</div></div>
-      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What is 125000 in words? <span class="arrow">▼</span></div><div class="faq-a">125,000 in words is "One Hundred Twenty Five Thousand." You can verify this by entering 125000 in the tool above.</div></div>
-      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How do I write a cheque amount in words? <span class="arrow">▼</span></div><div class="faq-a">Enter the cheque amount in the converter above and copy the result. For example, for a cheque of PKR 50,000, type 50000 and the tool shows "Fifty Thousand" which you write on the cheque.</div></div>
-      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What is 1 billion in words? <span class="arrow">▼</span></div><div class="faq-a">1,000,000,000 in words is "One Billion." Our tool handles numbers this large and beyond — up to trillions.</div></div>
-      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Is this number to words converter available in the browser? <span class="arrow">▼</span></div><div class="faq-a">Yes. The supported conversion runs in the open browser page, with no account field in this tool.</div></div>
-      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Does it work for negative numbers? <span class="arrow">▼</span></div><div class="faq-a">Yes. Enter a negative number like -5000 and the tool shows "Negative Five Thousand" — useful for accounting and balance sheet entries.</div></div>
-      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What is the difference between Indian and international grouping? <span class="arrow">▼</span></div><div class="faq-a">International wording uses thousand, million, and billion. Indian wording uses thousand, lakh, crore, arab, and kharab for supported whole-number values.</div></div>
-      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Should I use the result without checking a financial document? <span class="arrow">▼</span></div><div class="faq-a">No. Compare the generated words with the digits and follow the final form, bank, institution, or document requirements before submitting anything important.</div></div>
-    </div>
-  </div>
-</div>
+        const CURRENCIES = {
+          USD: { major: "dollar", majors: "dollars", minor: "cent", minors: "cents" },
+          INR: { major: "rupee", majors: "rupees", minor: "paisa", minors: "paise" },
+          PKR: { major: "rupee", majors: "rupees", minor: "paisa", minors: "paisa" },
+          EUR: { major: "euro", majors: "euros", minor: "cent", minors: "cents" },
+          GBP: { major: "pound", majors: "pounds", minor: "penny", minors: "pence" },
+          PHP: { major: "peso", majors: "pesos", minor: "centavo", minors: "centavos" },
+        };
 
-<!-- AD BEFORE ARTICLE -->
-<div style="text-align:center;padding:24px;background:#fff;border-top:1px solid var(--border)">
-  <div class="ad-label">Advertisement</div>
-  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7111939247154689" data-ad-slot="AUTO" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-</div>
+        let activeMode = "single";
 
-<!-- ARTICLE -->
-<div class="article-section">
-  <h2>Number to Words Converter — Practical Guide</h2>
-  <p>A <strong>number to words converter</strong> changes a numeric value into readable English wording so the same quantity can be reviewed in more than one form. That sounds simple, but the job becomes more useful once you need to work across different number systems, decimal styles, currency wording, cheque-style phrasing, and output casing. Toolyfi’s version is built as a browser-side utility for these practical tasks: turning a draft amount into readable words, comparing digits with words before a form submission, preparing a clear teaching example, or converting a value into a format that can be copied into another workflow.</p>
-  <p>The most important idea is that <strong>generated wording is a draft for review</strong>, not a substitute for checking the final destination. A bank form, invoice template, legal draft, classroom worksheet, or internal document may still have its own rules. Some want international wording, some want Indian grouping, some need a specific currency name, and some expect a fixed cheque-writing pattern. The converter helps you create a consistent starting point quickly, but you should still compare the text against the digits and confirm the required format where the amount will actually be used.</p>
+        function showStatus(msg, tone) {
+          const banner = el("statusBanner");
+          if (!msg) {
+            banner.className = "status-banner";
+            el("statusText").textContent = "";
+            return;
+          }
+          banner.className = `status-banner show ${tone || "ok"}`;
+          el("statusText").textContent = msg;
+        }
 
-  <h2>Why Write Numbers in Words at All?</h2>
-  <p>Writing a number only in digits is fast, but digits can be scanned too quickly or grouped differently by different readers. A long value with many zeros can be misread, especially when people are moving between thousand separators, commas, spaces, lakh/crore notation, or decimal punctuation conventions. Expressing the same value in words gives you a second view of the amount. That second view is useful because it slows the reader down just enough to confirm magnitude, unit, and context.</p>
-  <p>For example, a finance assistant may check whether <em>130014.16</em> really means <em>One Lakh Thirty Thousand Fourteen Rupees and Sixteen Paise</em>. A teacher may want a clear written example to explain place values. A business owner may need a line on a printable invoice that is easy to read aloud. A project manager may want to paste a written number into a narrative report rather than a spreadsheet. These are different use cases, yet all benefit from a fast and reviewable conversion process.</p>
-  <p>Another reason is communication. Digits are efficient for calculation, but words are often easier to discuss in prose. A sentence such as “the pilot budget increased to five million” can feel clearer in a meeting note than “the pilot budget increased to 5,000,000,” especially when the number is meant to be read aloud. Likewise, young learners often understand number names more easily when a value appears both as digits and as words.</p>
+        function spellUnder100(n, useHyphen) {
+          if (n === 0) return "";
+          if (n < 20) return ONES[n];
+          const t = Math.floor(n / 10);
+          const o = n % 10;
+          if (o === 0) return TENS[t];
+          return `${TENS[t]}${useHyphen ? "-" : " "}${ONES[o]}`;
+        }
 
-  <h2>How the Toolyfi Converter Is Structured</h2>
-  <p>This page separates the conversion problem into a few explicit choices. First, you provide a supported numeric input. Second, you choose the numbering system: <strong>International</strong> or <strong>Indian</strong>. Third, you choose the output mode: plain words, rupees and paise, dollars and cents, or a cheque-style result. Fourth, you choose the visible letter case. These controls are intentionally exposed so that the user can see the assumptions behind the output instead of receiving a single opaque result.</p>
-  <p>The page also keeps the result easy to copy. This matters because the converter is often used as one step in a larger workflow, not as the final destination. A converted amount may need to go into a PDF draft, email, invoice line, worksheet, internal report, or content management system. Fast conversion is useful only when the output is still simple to inspect and reuse.</p>
+        function spellUnder1000(n, useAnd, useHyphen) {
+          if (n === 0) return "";
+          const h = Math.floor(n / 100);
+          const rem = n % 100;
+          const parts = [];
+          if (h > 0) parts.push(`${ONES[h]} hundred`);
+          if (rem > 0) {
+            if (h > 0 && useAnd) parts.push("and");
+            parts.push(spellUnder100(rem, useHyphen));
+          }
+          return parts.join(" ");
+        }
 
-  <h2>International vs Indian Number Grouping</h2>
-  <p>One of the most common sources of confusion in amount wording is the numbering system itself. In the <strong>international system</strong>, values are grouped as thousand, million, billion, and trillion. In the <strong>Indian system</strong>, values are grouped as thousand, lakh, crore, arab, and kharab. Both systems can represent the same quantity, but they express scale differently.</p>
-  <table class="num-ref-table">
-    <thead><tr><th>Digits</th><th>International wording</th><th>Indian wording</th></tr></thead>
-    <tbody>
-      <tr><td>100,000</td><td>One Hundred Thousand</td><td>One Lakh</td></tr>
-      <tr><td>1,000,000</td><td>One Million</td><td>Ten Lakh</td></tr>
-      <tr><td>10,000,000</td><td>Ten Million</td><td>One Crore</td></tr>
-      <tr><td>100,000,000</td><td>One Hundred Million</td><td>Ten Crore</td></tr>
-      <tr><td>1,000,000,000</td><td>One Billion</td><td>One Hundred Crore</td></tr>
-    </tbody>
-  </table>
-  <p>Neither system is inherently better. The correct choice depends on the audience and document convention. If the person reading the text expects lakh and crore terminology, international wording may feel foreign even when mathematically correct. If the document follows a global or US-style reporting standard, lakh and crore wording may be less suitable. Toolyfi exposes both systems so that the wording can match the reader’s expectations.</p>
+        function integerBigIntToWords(bigVal, system, useAnd, useHyphen) {
+          if (bigVal === 0n) return "zero";
+          const str = bigVal.toString();
 
-  <h2>Plain Words, Currency Words, and Check Style</h2>
-  <p>Plain wording is best when the goal is explanation rather than payment phrasing. If you enter a decimal in plain mode, the converter spells out the digits after the decimal point one by one using a “point” pattern. This is helpful in educational, descriptive, or reporting contexts where you want to preserve the exact decimal expression without converting the fractional part into a currency unit.</p>
-  <p>Currency modes are different. <strong>Rupees and paise</strong> and <strong>dollars and cents</strong> take the decimal portion and interpret the first two decimal places as minor units. That makes them better suited to payment-style drafts. If the amount is 5075.62, the wording becomes an amount with both the main unit and the minor unit instead of a spoken decimal sequence.</p>
-  <p>The <strong>check-style</strong> option goes a step further by keeping the cents as a fraction over 100 with an “Only” ending. This pattern is common in cheque-writing examples, but the key word here is <em>draft</em>. Banks, jurisdictions, and printed cheque formats differ. Some already include the currency word, some reserve a fixed space, and some expect local wording habits. The generated check-style line should therefore be copied carefully and compared against the instructions on the actual financial instrument or template.</p>
+          if (system === "indian") {
+            const last3 = Number(str.slice(-3));
+            const rest = str.slice(0, -3);
+            const parts = [];
+            if (rest.length > 0) {
+              const groups = [];
+              for (let i = rest.length; i > 0; i -= 2) {
+                groups.push(Number(rest.slice(Math.max(0, i - 2), i)));
+              }
+              for (let idx = groups.length - 1; idx >= 0; idx--) {
+                const g = groups[idx];
+                if (g === 0) continue;
+                const scaleName = INDIAN_SCALES[idx + 1] || `10^${(idx + 1) * 2 + 1}`;
+                parts.push(`${spellUnder100(g, useHyphen)} ${scaleName}`);
+              }
+            }
+            if (last3 > 0) {
+              if (parts.length > 0 && last3 < 100 && useAnd) parts.push("and");
+              parts.push(spellUnder1000(last3, useAnd, useHyphen));
+            }
+            return parts.join(" ");
+          }
 
-  <h2>How Decimal Handling Changes by Mode</h2>
-  <p>Decimals are a frequent point of confusion because they do not mean the same thing in every context. In plain mode, a decimal means “point” followed by spoken digits. In currency mode, the first two decimal places are interpreted as minor units. That difference is intentional because a decimal used in mathematics or analytics is not always the same as a decimal used in a payment amount.</p>
-  <p>Suppose you enter <strong>42.5</strong>. In plain mode, a readable result is “Forty Two Point Five.” In rupee mode, if the same input is treated as money, the decimal becomes a minor-unit value and may be expressed as paise based on two digits. This distinction is one reason why a converter should not hide its mode choice. The user needs to know whether a decimal is being spoken as a numeric expression or interpreted as a currency fraction.</p>
-  <p>Where exact payment precision matters, always verify the final formatted amount in the receiving system. Some workflows round, some do not, and some restrict values to two decimals before the wording stage even begins. The converter gives you a clear draft; the final document still defines the accepted format.</p>
+          // International 3-digit grouping
+          const groups = [];
+          for (let i = str.length; i > 0; i -= 3) {
+            groups.push(Number(str.slice(Math.max(0, i - 3), i)));
+          }
+          const parts = [];
+          for (let idx = groups.length - 1; idx >= 0; idx--) {
+            const g = groups[idx];
+            if (g === 0) continue;
+            const scaleName = INTL_SCALES[idx] || "";
+            const chunk = spellUnder1000(g, useAnd, useHyphen);
+            parts.push(scaleName ? `${chunk} ${scaleName}` : chunk);
+          }
+          return parts.join(" ");
+        }
 
-  <h2>Letter Case Is a Presentation Choice</h2>
-  <p>Once the wording is correct, presentation still matters. This page offers sentence case, title case, lowercase, and uppercase. These do not change the numeric meaning; they only change how the text looks in the destination. Sentence case is useful for ordinary prose. Title case can suit headings or styled templates. Lowercase can blend into continuous interface text. Uppercase can be useful where a form, print style, or office habit prefers it.</p>
-  <p>Case is often treated as a minor visual preference, but it affects legibility and consistency. A template may use uppercase for every fillable entry. Another may want sentence-style wording so that the amount reads naturally in a paragraph. By exposing letter case directly, the tool removes one more manual cleanup step after the conversion itself.</p>
+        function applyCase(text, mode) {
+          if (!text) return "";
+          if (mode === "upper") return text.toUpperCase();
+          if (mode === "lower") return text.toLowerCase();
+          if (mode === "sentence") {
+            return text.charAt(0).toUpperCase() + text.slice(1);
+          }
+          // Title Case preserving small connectors except first word
+          const small = new Set(["and", "of", "point"]);
+          return text
+            .split(/\s+/)
+            .map((word, idx) => {
+              if (/^\d+\/\d+$/.test(word)) return word;
+              if (idx > 0 && small.has(word.toLowerCase())) return word.toLowerCase();
+              return word
+                .split("-")
+                .map((seg) => (seg ? seg.charAt(0).toUpperCase() + seg.slice(1) : seg))
+                .join("-");
+            })
+            .join(" ");
+        }
 
-  <h2>Supported Inputs and Safe Review Habits</h2>
-  <p>The browser-side logic on this page is designed for supported numeric input up to the documented safe whole-number threshold shown by the implementation. That is useful for common payment, reporting, and learning tasks. It also means the user should not assume the converter is a universal parser for every notation found in spreadsheets, scans, or formatted exports. Clean the numeric value before conversion if it contains unsupported symbols or formatting patterns.</p>
-  <p>Good review habits matter more than squeezing every possible notation into a single field. Remove ambiguity first. Decide whether commas are thousands separators, whether the decimal point is correct for the expected locale, whether the value should be negative, and whether the output should be plain wording or currency wording. When these choices are explicit, the result is easier to trust because you understand exactly what was asked of the converter.</p>
+        function parseRawNumber(input) {
+          const cleaned = String(input || "")
+            .trim()
+            .replace(/^(USD|INR|PKR|EUR|GBP|PHP|Rs\.?|Php)\s*/i, "")
+            .replace(/[$₹€£₱,\s_]/g, "");
+          if (!cleaned) return { empty: true };
+          if (!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(cleaned)) return { error: true };
 
-  <h2>When to Use International Wording</h2>
-  <p>International wording is useful for reports, global-facing documents, dashboards, teaching materials, and workflows where million and billion terminology is expected. It is usually the safer choice when the audience is broad or when the template itself uses international comma grouping. It is also easier to compare with many public datasets, software tools, and reporting frameworks that already describe values in thousands, millions, and billions.</p>
-  <p>If you are summarizing company figures in prose, describing user counts, or preparing a value for a global audience, international wording can reduce interpretation friction. It lets the reader move from digits to words without changing numbering conventions mentally.</p>
+          const negative = cleaned.startsWith("-");
+          const unsigned = cleaned.replace(/^[+-]/, "");
+          const [intRaw = "0", decRaw = ""] = unsigned.split(".");
+          const intNorm = intRaw.replace(/^0+/, "") || "0";
+          const bigInt = BigInt(intNorm);
+          return {
+            empty: false,
+            error: false,
+            negative,
+            intStr: intNorm,
+            decStr: decRaw,
+            bigInt,
+          };
+        }
 
-  <h2>When to Use Indian Wording</h2>
-  <p>Indian wording is useful when the audience already thinks in lakh and crore. That includes many finance, education, and everyday documentation contexts across South Asia. If the form or institution expects rupees and paise phrasing alongside lakh/crore grouping, Indian wording is often the more natural choice. The important point is not national labeling for its own sake; it is reader fit. A converter should help the writer choose wording the reader will immediately understand.</p>
-  <p>Because the same digits can be mentally grouped in more than one way, the converter’s explicit system selector prevents a common source of error. Instead of guessing what the user meant, the page asks directly.</p>
+        function convertSingleParsed(parsed, opts) {
+          if (parsed.empty) return "";
+          if (parsed.error) return "[Invalid number]";
 
-  <h2>Common Real-World Workflows</h2>
-  <h3>1. Drafting a Payment Line</h3>
-  <p>You have a numeric total in a spreadsheet and need a readable amount line for a printable document. Paste the value, choose the intended numbering system, select the currency mode, copy the output, and then compare it with the document’s own currency label and style. If the document already prints “Rupees” or “Dollars,” you may need plain words or a slightly different line structure instead of duplicating the unit.</p>
-  <h3>2. Teaching Place Values</h3>
-  <p>A teacher may want several examples that show how numeric magnitude maps to words. Quick examples such as 100, 1,000, 125,000, and 1,000,000 help learners connect digit grouping with number names. Switching between international and Indian modes also helps explain why the same magnitude can be described differently across systems.</p>
-  <h3>3. Reviewing an Entered Amount</h3>
-  <p>A second set of eyes is not always available. In those moments, seeing the amount in words can help you catch an extra zero, a misplaced decimal, or an unintended negative sign. This does not replace formal review, but it does create a useful pause between entering digits and submitting a document.</p>
-  <h3>4. Writing Narrative Reports</h3>
-  <p>In reports and summaries, words can sometimes communicate scale more naturally than digits alone. A sentence that references “two billion” or “three crore” may be easier to read in paragraph form than a raw numeral, especially when the number is part of a broader explanation rather than a table.</p>
+          const intWords = integerBigIntToWords(parsed.bigInt, opts.system, opts.useAnd, opts.useHyphen);
+          let out = "";
 
-  <h2>How to Review the Output Before Using It</h2>
-  <p>First, compare the generated words with the original digits. Second, confirm the numbering system. Third, confirm whether the decimal is being expressed as a plain spoken decimal or as a minor currency unit. Fourth, confirm the visible letter case. Fifth, paste the result into the final destination and check the full line in context. These steps take only a moment, but they prevent the tool from becoming an unreviewed black box in a sensitive workflow.</p>
-  <p>If the output is going into a structured text field or a document that also contains calculated values, it can help to validate surrounding data separately. Toolyfi’s <a href="json-formatter.html">JSON Formatter</a> can help when amounts are embedded in JSON, while <a href="text-trimmer.html">Text Trimmer</a> can clean accidental spacing in copied content before or after conversion.</p>
+          if (opts.mode === "plain") {
+            out = parsed.negative && (parsed.bigInt !== 0n || /[1-9]/.test(parsed.decStr))
+              ? `minus ${intWords}`
+              : intWords;
+            if (parsed.decStr.length > 0) {
+              const digitWords = parsed.decStr
+                .split("")
+                .map((d) => (d === "0" ? "zero" : ONES[Number(d)]))
+                .join(" ");
+              out += ` point ${digitWords}`;
+            }
+          } else if (opts.mode === "check") {
+            const centsPadded = (parsed.decStr + "00").slice(0, 2);
+            out = parsed.negative && parsed.bigInt !== 0n ? `negative ${intWords}` : intWords;
+            out += ` and ${centsPadded}/100`;
+          } else {
+            const cur = CURRENCIES[opts.mode];
+            const majorWord = parsed.bigInt === 1n ? cur.major : cur.majors;
+            out = parsed.negative && parsed.bigInt !== 0n ? `negative ${intWords} ${majorWord}` : `${intWords} ${majorWord}`;
+            if (parsed.decStr.length > 0) {
+              const centsPadded = (parsed.decStr + "00").slice(0, 2);
+              const minorNum = Number(centsPadded);
+              if (minorNum > 0) {
+                const minorWord = minorNum === 1 ? cur.minor : cur.minors;
+                out += ` and ${spellUnder100(minorNum, opts.useHyphen)} ${minorWord}`;
+              }
+            }
+          }
 
-  <h2>What This Tool Does Not Decide for You</h2>
-  <p>This page does not decide legal sufficiency, bank acceptance, tax treatment, contract wording, invoice compliance, or accounting policy. It does not know whether your receiving institution wants a slash after “Only,” whether the currency word is already printed on the form, or whether a certain style guide prefers “and” in a specific position. Those decisions belong to the destination template and the responsible reviewer.</p>
-  <p>That limitation is healthy. A narrow tool should be explicit about what it automates and what it does not. Here, the automation is numeric wording. The responsibility for final document correctness still belongs to the user and the system where the text will be submitted.</p>
+          if (opts.useOnly && out) out += " only";
+          return applyCase(out, opts.letterCase);
+        }
 
-  <h2>Related Toolyfi Workflows</h2>
-  <p>Number wording often appears beside other small but important formatting tasks. If you are preparing a report or document, <a href="word-counter.html">Word Counter</a> can help with length control. If you need to clean pasted invoice notes or imported values, <a href="text-trimmer.html">Text Trimmer</a> helps normalize whitespace. If a field includes identifiers or labels that need naming cleanup, <a href="case-converter.html">Case Converter</a> is the better fit. If you are validating text structure around programmatic data, <a href="json-formatter.html">JSON Formatter</a> can help confirm the surrounding object. These tools solve different problems, but they often appear in the same document-preparation workflow.</p>
+        function getOpts() {
+          return {
+            system: el("numberSystem").value,
+            mode: el("outputMode").value,
+            letterCase: el("letterCase").value,
+            useAnd: el("optAnd").checked,
+            useOnly: el("optOnly").checked,
+            useHyphen: el("optHyphen").checked,
+          };
+        }
 
-  <h2>Extended Reference Examples</h2>
-  <table class="num-ref-table">
-    <thead><tr><th>Input</th><th>Suggested mode</th><th>Example use</th></tr></thead>
-    <tbody>
-      <tr><td>5075.62</td><td>Check style</td><td>Draft a cheque-style amount line for review</td></tr>
-      <tr><td>130014.16</td><td>Rupees &amp; paise + Indian</td><td>South Asian payment or invoice draft</td></tr>
-      <tr><td>-42.5</td><td>Plain words</td><td>Teaching or reporting a negative decimal value</td></tr>
-      <tr><td>1000000</td><td>Plain words + International</td><td>Narrative report using million terminology</td></tr>
-      <tr><td>10000000</td><td>Plain words + Indian</td><td>Educational example using crore terminology</td></tr>
-    </tbody>
-  </table>
+        function updateSingle() {
+          const opts = getOpts();
+          const parsed = parseRawNumber(el("nIn").value);
+          el("mSys").textContent = opts.system === "indian" ? "Indian" : "Intl";
+          el("mSysSub").textContent = opts.system === "indian" ? "Lakh / Crore" : "Million / Billion";
+          el("mMode").textContent = opts.mode === "plain" ? "Plain" : opts.mode === "check" ? "Check" : opts.mode;
+          el("mCase").textContent =
+            opts.letterCase === "title"
+              ? "Title Case"
+              : opts.letterCase === "sentence"
+                ? "Sentence case"
+                : opts.letterCase === "upper"
+                  ? "UPPERCASE"
+                  : "lowercase";
 
-  <h2>FAQ: Practical Questions</h2>
-  <h3>Does the converter help with cheque writing?</h3>
-  <p>Yes, the check-style mode can generate a useful draft. You should still compare the wording against the printed cheque format and your bank’s expectations before using it in a real transaction.</p>
-  <h3>Can I use this for invoices?</h3>
-  <p>Yes, when an invoice template includes an amount-in-words line, the converter can provide a readable draft. Confirm the currency name, rounding, and wording requirements in the final template.</p>
-  <h3>Why are there separate plain and currency modes?</h3>
-  <p>Because decimals mean different things in different contexts. Plain mode reads a numeric decimal as “point” digits, while currency modes interpret the decimal as minor units such as paise or cents.</p>
-  <h3>Why does the system selector matter so much?</h3>
-  <p>Because the same digits can be expressed very differently in international and Indian wording. Choosing explicitly prevents an avoidable category of misunderstanding.</p>
+          if (parsed.empty) {
+            el("resultDisplay").textContent = "";
+            el("mIntDigits").textContent = "0";
+            el("mDecDigits").textContent = "0";
+            el("mWords").textContent = "0";
+            el("mSign").textContent = "+";
+            el("mSignSub").textContent = "Empty";
+            showStatus("");
+            return;
+          }
 
-  <h2>Final Guidance</h2>
-  <p>A good number-to-words workflow balances speed with review. Use the converter to save time, not to remove thinking. Pick the right system, pick the right mode, check the output in context, and then copy it into the final destination. When used that way, a browser-side converter becomes a practical quality-control step for documents, reports, teaching examples, and payment drafts.</p>
-  <p>Toolyfi’s approach is to keep the transformation visible and understandable. You see the numeric input, you choose the wording style, and you review the output before you use it. That makes the tool more dependable for real work than a converter that hides its assumptions behind a single unlabelled answer.</p>
+          if (parsed.error) {
+            el("resultDisplay").textContent = "";
+            showStatus("Enter a valid number (digits, optional sign, commas, and decimal point).", "err");
+            return;
+          }
 
-  <h2>Reading the Result Aloud</h2>
-  <p>One simple quality-control technique is to read the generated wording aloud while looking at the digits. This works especially well for larger values because the eye can skip over a zero while the spoken structure exposes its place value. If the input says 1,000,000 and the result says “one hundred thousand,” the mismatch becomes obvious immediately. If the input is negative, say the sign aloud too. If it has a decimal, confirm whether the output should be a spoken point value or a currency minor unit.</p>
-  <p>Reading aloud is not a formal audit, but it is an accessible review step. It can help writers, students, administrators, and reviewers catch a wrong system selection before the text is pasted into a document. When someone else is reviewing the line, show both the original digits and the generated words rather than providing only one version.</p>
+          const words = convertSingleParsed(parsed, opts);
+          el("resultDisplay").textContent = words;
+          el("mIntDigits").textContent = String(parsed.intStr.length);
+          el("mDecDigits").textContent = String(parsed.decStr.length);
+          el("mWords").textContent = String(words.trim().split(/\s+/).filter(Boolean).length);
+          el("mSign").textContent = parsed.negative ? "−" : "+";
+          el("mSignSub").textContent = parsed.negative ? "Negative" : parsed.bigInt === 0n && !/[1-9]/.test(parsed.decStr) ? "Zero" : "Positive";
+          showStatus("");
+        }
 
-  <h2>Document Context Changes the Right Answer</h2>
-  <p>The same numeric value can need several valid word forms depending on context. A finance presentation may prefer “three point five million.” A simple payment draft may prefer a currency unit and two minor digits. A school exercise may want an unadorned number name. A short interface label may need title case, while a long paragraph may read better in sentence case. The converter makes these variants available, but the surrounding document tells you which one is suitable.</p>
-  <p>Before choosing a format, ask four questions. Who will read this? Which numbering system do they expect? Is the decimal money or a mathematical value? Does the template already print a currency word or suffix? These questions take less time than repairing an amount line after the document has been shared, printed, or sent for approval.</p>
+        function updateBulk() {
+          const opts = getOpts();
+          const lines = el("bulkIn").value.split(/\r?\n/);
+          const out = lines.map((line) => {
+            if (!line.trim()) return "";
+            const parsed = parseRawNumber(line);
+            return convertSingleParsed(parsed, opts);
+          });
+          el("bulkOut").value = out.join("\n");
+          const nonEmpty = lines.filter((l) => l.trim().length > 0).length;
+          el("bulkCount").textContent = `${nonEmpty} ${nonEmpty === 1 ? "line" : "lines"}`;
+        }
 
-  <h2>Copying Into a Template</h2>
-  <p>After you copy the result, paste it into the final template and inspect the whole line. Check whether the template introduces double spaces, duplicates the currency word, converts title case automatically, or clips the text at the end of a field. If you are pasting into a spreadsheet, make sure the cell is treated as text rather than a number that will be reformatted. If you are pasting into a content management system, preview the page to confirm the line wraps well on mobile as well as desktop.</p>
-  <p>For a repeatable document process, keep a small set of approved examples. One can cover an international whole number, one an Indian currency value with paise, one a negative plain value, and one a cheque-style amount. These examples create a shared reference for the team and make future checks quicker.</p>
+        function update() {
+          updateSingle();
+          updateBulk();
+        }
 
-  <h2>Handling Unusual Values</h2>
-  <p>The converter is intended for ordinary supported numeric entries. Avoid using it as a way to interpret ambiguous source text such as “1.234,56,” values with embedded currency symbols, scientific notation, fractions, expressions, or a number copied from a low-quality scan. Normalize the value first and confirm the intended decimal separator. If the source itself is uncertain, converting it into words only makes the uncertainty more readable; it does not solve the source-data problem.</p>
-  <p>Likewise, a converter cannot determine whether a rounded value is acceptable. If a report says 2.49 but a policy requires rounding to the nearest whole number, make that rounding decision before conversion. The tool reflects the numeric input you provide. It should not silently make an accounting, reporting, or policy judgment for you.</p>
+        function switchMode(mode) {
+          activeMode = mode;
+          document.querySelectorAll(".seg-btn").forEach((b) => {
+            const on = b.dataset.mode === mode;
+            b.classList.toggle("active", on);
+            b.setAttribute("aria-selected", on ? "true" : "false");
+          });
+          el("singleBody").classList.toggle("hidden", mode !== "single");
+          el("bulkBody").classList.toggle("active", mode === "bulk");
+          update();
+        }
 
-  <h2>Privacy and Sensitive Information</h2>
-  <p>The conversion happens in the active browser page, but browser-side processing does not remove every privacy consideration. Avoid entering passwords, banking credentials, account numbers, private keys, confidential contracts, or personally identifying information into a general web utility. A number-to-words converter needs only the numeric value itself. Keep the surrounding sensitive context in an approved private workflow.</p>
-  <p>When working with a draft payment amount, separate the amount from details such as account numbers, addresses, customer names, and reference identifiers. The converter’s role is narrow: turn a supported numeric value into words. Keeping that boundary clear makes the workflow safer and easier to audit.</p>
+        document.querySelectorAll(".seg-btn").forEach((btn) => {
+          btn.addEventListener("click", () => switchMode(btn.dataset.mode));
+        });
 
-  <h2>Final Review Checklist</h2>
-  <ul>
-    <li>Confirm that the digits are the value you intend to describe.</li>
-    <li>Select international or Indian grouping deliberately.</li>
-    <li>Choose plain wording for numeric narration or a currency mode for an amount draft.</li>
-    <li>Check the decimal treatment and any minor-unit wording.</li>
-    <li>Use the required letter case for the final template.</li>
-    <li>Compare the generated text with the digits before copying it.</li>
-    <li>Check the result in the actual destination before submitting or printing.</li>
-  </ul>
-  <p>This small checklist turns the converter from a convenience button into a reliable preparation step. It keeps the automation transparent, respects the document’s own rules, and makes it less likely that a reader will misinterpret the value later.</p>
-</div>
+        document.querySelectorAll("[data-sample]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const val = btn.dataset.sample;
+            if (val === "10000000") el("numberSystem").value = "indian";
+            el("nIn").value = val;
+            switchMode("single");
+          });
+        });
 
-<!-- CTA -->
-<div class="cta-section">
-  <h2>Explore more Toolyfi tools</h2>
-  <p>Use focused browser utilities for text, developer, image, and calculator workflows.</p>
-  <a href="index.html#tools" class="cta-btn">🛠️ Explore All Tools</a>
-</div>
+        ["nIn", "bulkIn", "numberSystem", "outputMode", "letterCase", "optAnd", "optOnly", "optHyphen"].forEach(
+          (id) => {
+            el(id).addEventListener("input", update);
+            el(id).addEventListener("change", update);
+          },
+        );
 
-<!-- TOOLS GRID -->
-<div class="tools-footer">
-  <div class="tools-footer-inner">
-    <h3>More Free Tools on Toolyfi</h3>
-    <div class="tools-grid">
-      <a href="percentage-calculator.html" class="tool-link">💱 Currency Converter</a>
-      <a href="word-counter.html" class="tool-link">🧾 Invoice Generator</a>
-      <a href="text-trimmer.html" class="tool-link">🏦 Loan Calculator</a>
-      <a href="case-converter.html" class="tool-link">% Percentage Calc</a>
-      <a href="base64-encoder.html" class="tool-link">📝 Word Counter</a>
-      <a href="https://toolyfi.com/age-calculator.html" class="tool-link">🎂 Age Calculator</a>
-      <a href="https://toolyfi.com/bmi-calculator.html" class="tool-link">⚖️ BMI Calculator</a>
-      <a href="https://toolyfi.com/tip-calculator.html" class="tool-link">💰 Tip Calculator</a>
-      <a href="https://toolyfi.com/salary-to-hourly.html" class="tool-link">💼 Salary Converter</a>
-      <a href="https://toolyfi.com/compound-interest-calculator.html" class="tool-link">📈 Compound Interest</a>
-      <a href="https://toolyfi.com/qr-code-generator.html" class="tool-link">📱 QR Generator</a>
-      <a href="https://toolyfi.com/password-generator.html" class="tool-link">🔐 Password Generator</a>
-      <a href="https://toolyfi.com/json-formatter.html" class="tool-link">🖥️ JSON Formatter</a>
-      <a href="https://toolyfi.com/base64-encoder.html" class="tool-link">🔐 Base64 Encoder</a>
-      <a href="https://toolyfi.com/resume-builder.html" class="tool-link">📄 Resume Builder</a>
-    </div>
-  </div>
-</div>
+        el("btnCopySingle").addEventListener("click", async () => {
+          const val = el("resultDisplay").textContent;
+          if (!val) return;
+          try {
+            await navigator.clipboard.writeText(val);
+            showStatus("Copied words to clipboard.", "ok");
+          } catch (e) {
+            showStatus("Clipboard blocked — please select and copy manually.", "warn");
+          }
+        });
 
-<footer>
-  <p>🛠️ By <a href="index.html">Toolyfi</a></p>
-  <p>© 2026 Toolyfi. All rights reserved. Made with ❤️ for everyone.</p>
-</footer>
+        el("btnCopyBulk").addEventListener("click", async () => {
+          const val = el("bulkOut").value;
+          if (!val) return;
+          try {
+            await navigator.clipboard.writeText(val);
+            showStatus("Copied all converted lines to clipboard.", "ok");
+          } catch (e) {
+            showStatus("Clipboard blocked — please select and copy manually.", "warn");
+          }
+        });
 
-<div class="toast" id="toast"></div>
+        el("btnDownloadBulk").addEventListener("click", () => {
+          const val = el("bulkOut").value;
+          if (!val) {
+            showStatus("Nothing to download yet.", "warn");
+            return;
+          }
+          const blob = new Blob([val], { type: "text/plain;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "numbers-in-words.txt";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showStatus("Downloaded numbers-in-words.txt.", "ok");
+        });
 
-<script>
-// ── NUMBER TO WORDS LOGIC ──
-const ones=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
-const tens=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
-function toW(n){
-  n=Math.floor(n);
-  if(n===0)return'Zero';
-  if(n<0)return'Negative '+toW(-n);
-  if(n<20)return ones[n];
-  if(n<100)return tens[Math.floor(n/10)]+(n%10?' '+ones[n%10]:'');
-  if(n<1000)return ones[Math.floor(n/100)]+' Hundred'+(n%100?' '+toW(n%100):'');
-  if(n<1e6)return toW(Math.floor(n/1000))+' Thousand'+(n%1000?' '+toW(n%1000):'');
-  if(n<1e9)return toW(Math.floor(n/1e6))+' Million'+(n%1e6?' '+toW(n%1e6):'');
-  if(n<1e12)return toW(Math.floor(n/1e9))+' Billion'+(n%1e9?' '+toW(n%1e9):'');
-  return toW(Math.floor(n/1e12))+' Trillion'+(n%1e12?' '+toW(n%1e12):'');
-}
-function toIndian(n){
-  n=Math.floor(n); if(n===0)return 'Zero'; if(n<0)return 'Negative '+toIndian(-n);
-  const groups=[[1e11,'Kharab'],[1e9,'Arab'],[1e7,'Crore'],[1e5,'Lakh'],[1e3,'Thousand']]; let out='';
-  for(const [value,label] of groups){if(n>=value){out+=toW(Math.floor(n/value))+' '+label+' ';n%=value;}}
-  return (out+(n?toW(n):'')).trim();
-}
-function applyCase(value, choice){if(choice==='upper')return value.toUpperCase();if(choice==='lower')return value.toLowerCase();if(choice==='title')return value.replace(/\b\w/g,c=>c.toUpperCase());return value.charAt(0).toUpperCase()+value.slice(1).toLowerCase();}
+        el("btnClearSingle").addEventListener("click", () => {
+          el("nIn").value = "";
+          update();
+        });
 
-let lastResult = '';
-function convert(){
-  const v = document.getElementById('nIn').value;
-  const disp = document.getElementById('result-display');
-  if(v===''){disp.innerHTML='<span class="placeholder">Result will appear here...</span>';lastResult='';return;}
-  const normalized=v.replace(/,/g,'').trim();
-  if(!/^-?\d+(\.\d+)?$/.test(normalized)){disp.innerHTML='<span style="color:#dc2626;font-weight:700">Enter a supported numeric value</span>';lastResult='';return;}
-  const [wholeRaw, decimalRaw=''] = normalized.replace('-','').split('.');
-  const whole=Number(wholeRaw); if(!Number.isSafeInteger(whole) || whole>999999999999999){disp.innerHTML='<span style="color:#dc2626;font-weight:700">Use a whole-number value up to 999,999,999,999,999</span>';lastResult='';return;}
-  const system=document.getElementById('numberSystem').value; const mode=document.getElementById('outputMode').value;
-  let words=(normalized.startsWith('-')?'Negative ':'')+(system==='indian'?toIndian(whole):toW(whole));
-  const minor=decimalRaw.slice(0,2).padEnd(2,'0');
-  if(mode==='rupees') words += ` Rupees${decimalRaw?` and ${toW(Number(minor))} Paise`:''}`;
-  else if(mode==='dollars') words += ` Dollars${decimalRaw?` and ${toW(Number(minor))} Cents`:''}`;
-  else if(mode==='check') words += ` and ${minor}/100 Only`;
-  else if(decimalRaw) words += ' point '+decimalRaw.split('').map(d=>ones[Number(d)]).join(' ');
-  words=applyCase(words,document.getElementById('letterCase').value);
-  lastResult = words; disp.textContent=words; disp.className='result-box';
-}
+        el("btnClearBulk").addEventListener("click", () => {
+          el("bulkIn").value = "";
+          update();
+        });
 
-function setNum(n){
-  document.getElementById('nIn').value=n;
-  convert();
-}
+        el("bulkIn").value = "1250.75\n50000\n10000000\n-402.50";
+        update();
+      })();
+    </script>
 
-function copyResult(){
-  if(!lastResult){showToast('⚠️ Enter a number first');return;}
-  navigator.clipboard.writeText(lastResult).then(()=>showToast('📋 Copied!'));
-}
-
-function clearAll(){
-  document.getElementById('nIn').value='';
-  document.getElementById('result-display').innerHTML='<span class="placeholder">Result will appear here...</span>';
-  lastResult='';
-}
-
-function showToast(msg){
-  const t=document.getElementById('toast');
-  t.textContent=msg;t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),2500);
-}
-
-function toggleFaq(el){
-  const item=el.parentElement;
-  const isOpen=item.classList.contains('open');
-  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
-  if(!isOpen)item.classList.add('open');
-}
-
-
-</script>
-<script src="/toolyfi-brand.js" defer data-toolyfi-brand="1"></script>
+    <script src="/toolyfi-brand.js" defer data-toolyfi-brand="1"></script>
     <script src="/pwa-register.js" defer></script>
-
-<section class="seo-guide seo-guide-text-security" id="number-to-words-guide">
-  <h2>How to convert numbers into English words</h2>
-  <p>Enter a number and review its written English form. This is useful for invoices, checks, teaching materials, document templates, accessibility-friendly explanations, and forms that require both numeric and written values.</p>
-  <h3>Review formatting before using the result</h3>
-  <p>Large numbers, decimals, negative values, and currency-style wording can follow different conventions in different countries and organizations. Confirm whether your document requires commas, “and,” a currency name, or a specific spelling style. Treat the generated wording as a draft and compare it with your organization’s style guide before submitting a legal, financial, or official document.</p>
-  <h3>Common use cases</h3>
-  <p>Teachers can demonstrate place value, developers can generate test labels, and writers can turn numeric examples into readable prose. For percentage calculations or changes, use the <a href="percentage-calculator.html">Percentage Calculator</a> first, then convert the relevant result into words if your document needs it.</p>
-  <h3>Related Toolyfi utilities</h3>
-  <p>Pair this tool with the <a href="word-counter.html">Word Counter</a> for document limits, the <a href="text-trimmer.html">Text Trimmer</a> for cleanup, or the <a href="number-to-words.html">current converter</a> again when testing multiple formats.</p>
-</section>
-</body>
+  </body>
 </html>
