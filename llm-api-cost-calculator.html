@@ -1,52 +1,121 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LLM API Cost &amp; Token Calculator (2026) | Toolyfi</title>
-  <meta name="description" content="Estimate OpenAI, Claude, Gemini, and DeepSeek API token costs locally. Compare input, output, reasoning tokens, prompt caching, and batch pricing." />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://toolyfi.com/llm-api-cost-calculator.html" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Toolyfi" />
-  <meta property="og:title" content="LLM API Cost &amp; Token Calculator (2026) | Toolyfi" />
-  <meta property="og:description" content="Compare OpenAI, Claude, Gemini, and DeepSeek API token costs locally with reasoning tokens, prompt caching, and batch API discounts." />
-  <meta property="og:url" content="https://toolyfi.com/llm-api-cost-calculator.html" />
-  <meta property="og:image" content="https://toolyfi.com/logo1.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="LLM API Cost &amp; Token Calculator (2026) | Toolyfi" />
-  <meta name="twitter:description" content="Estimate AI token counts and compare monthly LLM API costs across OpenAI, Anthropic, Google, and DeepSeek in your browser." />
-  <meta name="twitter:image" content="https://toolyfi.com/logo1.png" />
-  <meta name="theme-color" content="#172437" />
-  <link rel="manifest" href="/manifest.json" />
-  <link rel="apple-touch-icon" href="/images/pwa-icon-192.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LLM API Cost &amp; Token Calculator (2026) | Toolyfi</title>
+    <meta
+      name="description"
+      content="Free LLM API cost & token calculator: compare OpenAI, Claude, Gemini, and DeepSeek pricing with reasoning tokens, prompt caching, batch 50% off, and CSV export."
+    />
+    <meta
+      name="keywords"
+      content="llm api cost calculator, openai api pricing calculator, claude api cost, gemini token cost calculator, deepseek api cost, token estimator, reasoning token cost, prompt caching calculator"
+    />
+    <meta name="author" content="Toolyfi" />
+    <meta
+      name="robots"
+      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#172437" />
+    <link rel="canonical" href="https://toolyfi.com/llm-api-cost-calculator.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Toolyfi" />
+    <meta
+      property="og:title"
+      content="LLM API Cost &amp; Token Calculator (2026) | Toolyfi"
+    />
+    <meta
+      property="og:description"
+      content="Free LLM API cost & token calculator: compare OpenAI, Claude, Gemini, and DeepSeek pricing with reasoning tokens, prompt caching, batch 50% off, and CSV export."
+    />
+    <meta property="og:url" content="https://toolyfi.com/llm-api-cost-calculator.html" />
+    <meta property="og:image" content="https://toolyfi.com/logo1.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="LLM API Cost &amp; Token Calculator (2026) | Toolyfi"
+    />
+    <meta
+      name="twitter:description"
+      content="Free LLM API cost & token calculator: compare OpenAI, Claude, Gemini, and DeepSeek pricing with reasoning tokens, prompt caching, batch 50% off, and CSV export."
+    />
+    <meta name="twitter:image" content="https://toolyfi.com/logo1.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/toolyfi-core.css" data-toolyfi-core="1" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/images/pwa-icon-192.png" />
+
+    <!-- Structured Data: SoftwareApplication + HowTo + FAQPage + BreadcrumbList -->
+    <script type="application/ld+json">
       {
-        "@type": "WebApplication",
-        "@id": "https://toolyfi.com/llm-api-cost-calculator.html#app",
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
         "name": "Toolyfi LLM API Cost & Token Calculator",
-        "url": "https://toolyfi.com/llm-api-cost-calculator.html",
-        "description": "Browser-local AI token estimator and multi-provider LLM API cost comparison calculator supporting input, output, reasoning tokens, prompt caching, and batch discounts.",
         "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Web",
-        "inLanguage": "en",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "publisher": { "@type": "Organization", "name": "Toolyfi", "url": "https://toolyfi.com/" }
-      },
+        "operatingSystem": "Any",
+        "url": "https://toolyfi.com/llm-api-cost-calculator.html",
+        "description": "Free browser-local AI token estimator and multi-provider LLM API cost calculator comparing OpenAI, Anthropic Claude, Google Gemini, and DeepSeek with reasoning tokens, prompt caching, batch discounts, custom enterprise rates, and CSV export.",
+        "featureList": [
+          "Compare OpenAI, Anthropic Claude, Google Gemini, and DeepSeek editable reference rates",
+          "Separate input, visible output, and internal reasoning/thinking token billing",
+          "Prompt cache hit percentage slider and asynchronous Batch API 50% discount toggle",
+          "Local prompt token estimator supporting English prose and code heuristics",
+          "Custom enterprise $/1M token rate override inputs",
+          "Annualized cost projection, per-request and per-1K-request breakdown",
+          "One-click Markdown summary copy and downloadable CSV comparison matrix"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "creator": {
+          "@type": "Organization",
+          "name": "Toolyfi",
+          "url": "https://toolyfi.com/"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
       {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolyfi.com/" },
-          { "@type": "ListItem", "position": 2, "name": "LLM API Cost Calculator", "item": "https://toolyfi.com/llm-api-cost-calculator.html" }
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": "How to Estimate Monthly LLM API Costs",
+        "description": "Model token usage, reasoning overhead, prompt caching, and batch discounts across major LLM API providers directly in your browser.",
+        "totalTime": "PT20S",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Load a workload preset or paste a prompt",
+            "text": "Choose a preset like Support Chatbot, RAG Docs QA, Coding Agent, or Batch Summarizer—or paste a sample prompt into the local estimator and click Apply to Input."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Set tokens, cache hit rate, and batch mode",
+            "text": "Adjust input, visible output, and reasoning tokens per request, set daily request volume, configure expected prompt cache hit percentage, and toggle the 50% async batch discount if applicable."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Compare models, override rates, and export",
+            "text": "Sort the comparison table by monthly cost, filter by provider, click any row to inspect or override $/1M token rates, and export a CSV matrix or copy a summary."
+          }
         ]
-      },
+      }
+    </script>
+    <script type="application/ld+json">
       {
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -54,7 +123,7 @@
             "name": "How does the LLM API cost calculator estimate token counts?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "When you paste text into the prompt estimator, the calculator estimates tokens locally using character, word, and punctuation heuristics (roughly 4 characters per token in English). Exact BPE token counts vary slightly across OpenAI, Anthropic, and Google tokenizers."
+              "text": "The prompt paste box uses a fast browser-local heuristic based on character count, words, and code punctuation (roughly 4 characters per token for English prose, denser for code and JSON). Exact BPE token counts vary slightly across OpenAI, Anthropic, Google, and DeepSeek tokenizers."
             }
           },
           {
@@ -62,225 +131,98 @@
             "name": "Why are reasoning or thinking tokens billed separately from visible output?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Reasoning models generate internal chain-of-thought tokens before writing the final answer. Most API providers bill these hidden thinking tokens at the output token rate, which can multiply per-request costs if not budgeted."
+              "text": "Reasoning models generate internal chain-of-thought tokens before emitting the final visible reply. Most API providers bill those hidden thinking tokens at the output token rate, which can multiply per-request spend if left unbudgeted."
             }
           },
           {
             "@type": "Question",
-            "name": "How much can prompt caching and batch APIs reduce LLM costs?",
+            "name": "How much can prompt caching reduce LLM API costs?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Prompt caching lowers the cost of repeated system prompts or RAG context by roughly 50% to 90% depending on the provider, while asynchronous batch endpoints commonly discount standard token pricing by about 50%."
+              "text": "When repeated system prompts, tool schemas, or RAG context hit a provider's cache, cached input tokens are commonly discounted by 50% to 90% compared to fresh input tokens."
             }
           },
           {
             "@type": "Question",
-            "name": "Does this tool send my prompts or cost estimates to an API?",
+            "name": "When should I turn on the Batch API 50% discount toggle?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Token estimation, rate overrides, and monthly cost modeling run entirely inside your browser."
+              "text": "Enable Batch API for asynchronous offline jobs—such as document classification, nightly summaries, or dataset labeling—that can tolerate a completion window of up to 24 hours instead of real-time streaming responses."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are the model prices guaranteed to match my current billing invoice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Treat built-in values as editable reference planning rates in USD per 1 million tokens. Providers update pricing, cache write surcharges, and long-context tiers frequently, so always verify live rates in your provider console."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I enter custom or negotiated enterprise token rates?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Use the Custom Rate Override inputs for input, cached input, and output $/1M token rates to calculate exact per-request, monthly, and annual costs for any model or enterprise contract."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is output cost usually much higher than input cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Generating output tokens is autoregressive and compute-bound per token, whereas input prompt tokens are processed in parallel. As a result, output tokens typically cost 3x to 8x more than input tokens."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I shrink prompt tokens without losing accuracy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Minify JSON schemas, trim redundant instructions, keep stable system prompts first to maximize cache hits, and route routine classification requests to smaller models before escalating hard queries to frontier reasoning models."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I export the cost comparison table for a client or budget deck?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Click Download CSV to export every model's context window, $/1M rates, cost per 1,000 requests, and monthly estimate, or click Copy Summary for a quick plain-text breakdown."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my pasted prompts or traffic estimates sent to any server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Token heuristics, rate overrides, monthly projections, and CSV exports run 100% locally inside your browser with zero remote API calls."
             }
           }
         ]
       }
-    ]
-  }
-  </script>
-  <style>
-    :root {
-      --ivory: #faf8f4;
-      --paper: #ffffff;
-      --ink: #172437;
-      --muted: #5b6779;
-      --coral: #ef6c54;
-      --line: #e4ddd3;
-      --soft: #f2ece3;
-      --navy-panel: #172437;
-      --sage: #e4efe8;
-      --green: #166534;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --ivory: #0f172a;
-        --paper: #172236;
-        --ink: #f1ede6;
-        --muted: #a6b2c4;
-        --line: #29364f;
-        --soft: #1d2a42;
-        --sage: #1a2d2b;
-        --green: #86efac;
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolyfi.com/" },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "AI Tools",
+            "item": "https://toolyfi.com/#directory"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "LLM API Cost Calculator",
+            "item": "https://toolyfi.com/llm-api-cost-calculator.html"
+          }
+        ]
       }
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--ivory);
-      color: var(--ink);
-      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-      line-height: 1.6;
-    }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
-    .serif { font-family: Fraunces, Georgia, serif; font-weight: 700; letter-spacing: -0.025em; }
-    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
-    em { font-style: italic; color: var(--coral); }
+    </script>
 
-    header { border-bottom: 1px solid var(--line); background: var(--ivory); }
-    header .wrap { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-size: 1.45rem; white-space: nowrap; flex-shrink: 0; }
-    .brand img { width: 34px; height: 34px; object-fit: contain; display: block; }
-    nav { display: flex; align-items: center; gap: 18px; }
-    nav a { font-size: 0.88rem; font-weight: 600; text-decoration: none; color: var(--ink); white-space: nowrap; }
-    nav a:hover { text-decoration: underline; }
-    .nav-cta { background: var(--coral); color: #fff; font-weight: 700; font-size: 0.85rem; padding: 8px 16px; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
-    .nav-cta:hover { background: #dc5841; }
-
-    .hero { padding: 38px 0 28px; }
-    .crumb { font-size: 0.8rem; color: var(--muted); margin-bottom: 14px; }
-    .crumb a { color: var(--ink); text-decoration: none; }
-    .crumb a:hover { text-decoration: underline; }
-    .hero h1 { font-size: clamp(2.15rem, 4.8vw, 3.6rem); line-height: 1.06; margin: 0 0 14px; max-width: 17ch; text-wrap: balance; }
-    .hero p { max-width: 64ch; color: var(--muted); margin: 0 0 16px; }
-    .meta-strip { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.82rem; color: var(--muted); }
-
-    .notice { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper); padding: 13px 0; font-size: 0.84rem; color: var(--muted); }
-    .notice strong { color: var(--ink); }
-
-    .workspace { background: var(--navy-panel); color: #f4f1eb; padding: 40px 0 56px; }
-    .workspace-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
-    .workspace-head h2 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); margin: 0 0 6px; color: #fff; }
-    .workspace-head p { margin: 0; color: #b8c4d4; max-width: 56ch; font-size: 0.94rem; }
-
-    .grid-layout { display: grid; grid-template-columns: 1fr; gap: 20px; }
-    @media (min-width: 960px) { .grid-layout { grid-template-columns: 1.05fr 0.95fr; align-items: stretch; } }
-
-    .panel { background: var(--paper); color: var(--ink); border: 1px solid var(--line); padding: 24px; display: flex; flex-direction: column; }
-    .panel h3 { margin: 0 0 14px; font-size: 1.25rem; }
-
-    .field-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 580px) { .field-grid { grid-template-columns: repeat(2, 1fr); } }
-    label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
-    input[type="number"], input[type="text"], textarea, select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--line);
-      background: var(--ivory);
-      color: var(--ink);
-      font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 0.92rem;
-      border-radius: 0;
-    }
-    textarea { min-height: 112px; resize: vertical; font-family: "Plus Jakarta Sans", sans-serif; font-size: 0.9rem; }
-    input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible, summary:focus-visible {
-      outline: 3px solid var(--coral);
-      outline-offset: 2px;
-    }
-
-    .preset-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .preset-btn {
-      border: 1px solid var(--line);
-      background: var(--soft);
-      color: var(--ink);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 7px 11px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .preset-btn:hover, .preset-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
-
-    .toggle-row { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 0.85rem; font-weight: 600; }
-    .toggle-row label { display: inline-flex; align-items: center; gap: 8px; margin: 0; color: var(--ink); cursor: pointer; font-size: 0.85rem; }
-    .toggle-row input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--coral); }
-
-    .token-box { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
-    .token-stats { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 0.82rem; color: var(--muted); }
-    .btn-inline {
-      border: 1px solid var(--ink);
-      background: var(--ink);
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.78rem;
-      padding: 7px 12px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .btn-inline:hover { background: var(--coral); border-color: var(--coral); }
-
-    .summary-panel { background: var(--sage); color: var(--ink); border: 1px solid var(--line); padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
-    .kpi-label { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
-    .kpi-hero { font-size: clamp(2.4rem, 5.5vw, 3.8rem); line-height: 1.04; margin: 6px 0 4px; }
-    .kpi-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 18px; }
-    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: 18px; }
-    .kpi-cell { background: var(--paper); padding: 12px 14px; }
-    .kpi-cell small { display: block; font-size: 0.74rem; color: var(--muted); }
-    .kpi-cell strong { font-size: 1.08rem; display: block; margin-top: 2px; }
-
-    .custom-rate-box { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 4px; }
-    .custom-rate-box h4 { margin: 0 0 10px; font-size: 0.9rem; }
-    .custom-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-
-    .matrix-card { background: var(--paper); color: var(--ink); border: 1px solid var(--line); padding: 24px; margin-top: 22px; }
-    .matrix-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
-    .filter-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-    .filter-tabs button {
-      border: 1px solid var(--line);
-      background: var(--ivory);
-      color: var(--ink);
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 7px 12px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .filter-tabs button[aria-selected="true"] { background: var(--coral); color: #fff; border-color: var(--coral); }
-    .action-btns { display: flex; flex-wrap: wrap; gap: 8px; }
-    .btn-outline {
-      border: 1px solid var(--ink);
-      background: transparent;
-      color: var(--ink);
-      font-weight: 700;
-      font-size: 0.8rem;
-      padding: 8px 13px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .btn-outline:hover { background: var(--soft); }
-
-    .table-scroll { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th, td { padding: 11px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
-    th { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
-    td.num, th.num { text-align: right; font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
-    tbody tr { cursor: pointer; }
-    tbody tr:hover { background: var(--soft); }
-    tbody tr.selected-row { background: var(--sage); }
-    .saving-text { color: var(--green); font-weight: 600; }
-
-    .article-sec { padding: 52px 0; }
-    .article-sec h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); margin: 0 0 14px; }
-    .article-sec h3 { font-size: 1.28rem; margin: 28px 0 8px; }
-    .article-sec p, .article-sec li { color: var(--muted); max-width: 68ch; }
-    .article-sec ul { padding-left: 20px; }
-    .related-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 18px; }
-    @media (min-width: 680px) { .related-grid { grid-template-columns: repeat(3, 1fr); } }
-    .related-card { display: block; border: 1px solid var(--line); background: var(--paper); padding: 16px; text-decoration: none; color: var(--ink); }
-    .related-card:hover { border-color: var(--coral); }
-    .related-card strong { display: block; font-size: 0.96rem; margin-bottom: 4px; }
-    .related-card span { font-size: 0.83rem; color: var(--muted); }
-
-    details { border-top: 1px solid var(--line); padding: 14px 0; max-width: 72ch; }
-    details:last-of-type { border-bottom: 1px solid var(--line); }
-    summary { cursor: pointer; font-weight: 700; }
-    details p { margin: 10px 0 0; }
-
-    footer { border-top: 1px solid var(--line); padding: 26px 0; font-size: 0.84rem; color: var(--muted); }
-    footer .wrap { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
-    .footer-links a { color: var(--ink); text-decoration: none; }
-    .footer-links a:hover { text-decoration: underline; }
-    @media (max-width: 680px) { nav a.hide-sm { display: none; } }
-  </style>
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y3ETYH2QF0"></script>
     <script>
@@ -297,173 +239,1066 @@
       src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7111939247154689"
       crossorigin="anonymous"
     ></script>
-</head>
-<body>
-<header>
-  <div class="wrap">
-    <a class="brand serif" href="https://toolyfi.com/" aria-label="Toolyfi Home">
-      <img src="logo.png" alt="Toolyfi" />
-      <span>Tooly<em>fi</em></span>
-    </a>
-    <nav aria-label="Primary Navigation">
-      <a href="#calculator">Calculator</a>
-      <a class="hide-sm" href="prompt-generator.html">Prompt Generator</a>
-      <a class="hide-sm" href="ai-tool-finder.html">AI Tool Finder</a>
-      <a class="nav-cta" href="#faq">FAQ</a>
-    </nav>
-  </div>
-</header>
 
-<main>
-  <section class="hero">
-    <div class="wrap">
-      <div class="crumb"><a href="index.html">Home</a> / <a href="index.html#directory">AI Tools</a> / LLM API Cost Calculator</div>
-      <h1 class="serif">LLM API Cost &amp; <em>Token Calculator</em></h1>
-      <p>Estimate prompt tokens locally and compare API expenses across OpenAI, Anthropic Claude, Google Gemini, and DeepSeek—including reasoning tokens, prompt caching, and batch discounts.</p>
-      <div class="meta-strip">
-        <span>Browser-local calculator</span>
-        <span aria-hidden="true">·</span>
-        <span>Editable model rates</span>
-        <span aria-hidden="true">·</span>
-        <span>Prompt caching &amp; batch math</span>
-        <span aria-hidden="true">·</span>
-        <span>CSV export</span>
-      </div>
-    </div>
-  </section>
+    <style>
+      :root {
+        --bg: #faf8f4;
+        --surface: #fffdf9;
+        --surface-muted: #f2ede5;
+        --ink: #172437;
+        --ink-soft: #3c4a5e;
+        --muted: #606d7f;
+        --line: #e2dad0;
+        --line-strong: #cfc4b6;
+        --coral: #ef6c54;
+        --coral-dark: #c9523f;
+        --coral-soft: rgba(239, 108, 84, 0.1);
+        --ok: #15803d;
+        --ok-bg: #f0fdf4;
+        --warn: #b45309;
+        --radius: 12px;
+        --radius-sm: 8px;
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        --font-display: "Fraunces", Georgia, serif;
+        --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
 
-  <div class="notice">
-    <div class="wrap">
-      <strong>Pricing transparency:</strong> AI provider rates change frequently across tiers and regions. The preset USD rates per 1M tokens below are editable reference defaults—click any model row or enter custom $/1M rates to match your current provider billing tier.
-    </div>
-  </div>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
 
-  <section class="workspace" id="calculator">
-    <div class="wrap">
-      <div class="workspace-head">
-        <div>
-          <h2 class="serif">Workload &amp; Token Budget</h2>
-          <p>Paste a real prompt to estimate input tokens, or enter your expected traffic volume to compare monthly API costs side by side.</p>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-body);
+        font-size: 15px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      a {
+        color: var(--coral-dark);
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font-family: inherit;
+      }
+
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible,
+      summary:focus-visible,
+      a:focus-visible {
+        outline: 3px solid rgba(239, 108, 84, 0.45);
+        outline-offset: 2px;
+      }
+
+      .page-shell {
+        width: min(100%, 1240px);
+        margin: 0 auto;
+        padding: 20px 24px 64px;
+      }
+
+      .breadcrumb {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 12.5px;
+        color: var(--muted);
+        margin-bottom: 18px;
+      }
+
+      .breadcrumb a {
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .breadcrumb a:hover {
+        color: var(--coral-dark);
+        text-decoration: underline;
+      }
+
+      .breadcrumb [aria-current="page"] {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .hero {
+        padding: 12px 0 28px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 24px;
+      }
+
+      .hero-eyebrow {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--coral-dark);
+        margin: 0 0 10px;
+      }
+
+      .hero h1 {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 4.2vw, 3.15rem);
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.025em;
+        margin: 0 0 14px;
+        color: var(--ink);
+        max-width: 24ch;
+        text-wrap: balance;
+      }
+
+      .hero h1 em {
+        font-style: italic;
+        color: var(--coral-dark);
+      }
+
+      .hero-sub {
+        margin: 0 0 14px;
+        max-width: 72ch;
+        font-size: 16px;
+        color: var(--ink-soft);
+        line-height: 1.65;
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      /* Presets Bar */
+      .preset-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .segmented {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px;
+        padding: 4px;
+        background: var(--surface-muted);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+
+      .seg-btn {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--ink-soft);
+        font-size: 13px;
+        font-weight: 600;
+        padding: 8px 13px;
+        min-height: 36px;
+        border-radius: 7px;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .seg-btn:hover {
+        color: var(--ink);
+        background: rgba(255, 253, 249, 0.7);
+      }
+
+      .seg-btn.active {
+        background: var(--surface);
+        color: var(--ink);
+        box-shadow: 0 1px 2px rgba(23, 36, 55, 0.08);
+      }
+
+      /* Metrics Strip */
+      .metrics-strip {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        overflow: hidden;
+        margin-bottom: 18px;
+      }
+
+      .metric-cell {
+        padding: 14px 16px;
+        border-right: 1px solid var(--line);
+        min-width: 0;
+      }
+
+      .metric-cell:last-child {
+        border-right: 0;
+      }
+
+      .metric-label {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+
+      .metric-value {
+        font-family: var(--font-mono);
+        font-size: 19px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: var(--ink);
+        line-height: 1.2;
+      }
+
+      .metric-value.accent {
+        color: var(--coral-dark);
+      }
+
+      .metric-value.ok {
+        color: var(--ok);
+      }
+
+      .metric-sub {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      /* Workbench */
+      .workbench {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        overflow: hidden;
+        margin-bottom: 26px;
+      }
+
+      .wb-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+
+      .wb-inputs {
+        padding: 22px;
+        border-right: 1px solid var(--line);
+        background: var(--bg);
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .wb-summary {
+        padding: 22px;
+        background: var(--surface);
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .field-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 14px;
+      }
+
+      .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .field-group label {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--ink-soft);
+      }
+
+      .control-input,
+      .control-select,
+      .prompt-box {
+        width: 100%;
+        min-height: 40px;
+        padding: 8px 11px;
+        font-size: 13.5px;
+        color: var(--ink);
+        background: var(--surface);
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius-sm);
+      }
+
+      .control-input.mono {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .prompt-box {
+        min-height: 92px;
+        resize: vertical;
+        line-height: 1.5;
+      }
+
+      .check-inline {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink);
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .check-inline input {
+        width: 16px;
+        height: 16px;
+        accent-color: var(--coral);
+      }
+
+      .token-estimator {
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .token-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--muted);
+        font-family: var(--font-mono);
+      }
+
+      .mini-btn {
+        appearance: none;
+        border: 1px solid var(--ink);
+        background: var(--ink);
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 6px 11px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      .mini-btn:hover {
+        background: var(--coral-dark);
+        border-color: var(--coral-dark);
+      }
+
+      /* Cost Bar */
+      .bar-wrap {
+        padding: 14px 16px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        background: var(--bg);
+      }
+
+      .bar-head {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      .bar-track {
+        height: 12px;
+        background: var(--surface-muted);
+        border-radius: 6px;
+        display: flex;
+        overflow: hidden;
+      }
+
+      .seg-in {
+        background: var(--ink);
+        height: 100%;
+      }
+
+      .seg-out {
+        background: var(--coral);
+        height: 100%;
+      }
+
+      .seg-reason {
+        background: #d97706;
+        height: 100%;
+      }
+
+      .bar-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 8px;
+        font-size: 12px;
+        color: var(--ink-soft);
+        font-family: var(--font-mono);
+      }
+
+      .dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        margin-right: 5px;
+      }
+
+      .override-box {
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+      }
+
+      .override-box h2 {
+        font-size: 13px;
+        font-weight: 700;
+        margin: 0 0 10px;
+        color: var(--ink);
+      }
+
+      .three-col {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .action-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: auto;
+      }
+
+      .btn {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 40px;
+        padding: 8px 15px;
+        border-radius: var(--radius-sm);
+        font-size: 13px;
+        font-weight: 600;
+        border: 1px solid var(--line-strong);
+        background: var(--surface);
+        color: var(--ink);
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .btn:hover {
+        border-color: var(--ink);
+        background: var(--surface-muted);
+      }
+
+      .btn-primary {
+        background: var(--coral);
+        border-color: var(--coral);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover {
+        background: var(--coral-dark);
+        border-color: var(--coral-dark);
+      }
+
+      /* Matrix Table */
+      .matrix-panel {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        overflow: hidden;
+        margin-bottom: 40px;
+      }
+
+      .matrix-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--line);
+        background: var(--surface-muted);
+      }
+
+      .table-scroll {
+        overflow-x: auto;
+      }
+
+      table.matrix-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 720px;
+        font-size: 13.5px;
+      }
+
+      .matrix-table th,
+      .matrix-table td {
+        padding: 12px 15px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        white-space: nowrap;
+      }
+
+      .matrix-table tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .matrix-table thead th {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--muted);
+        background: var(--bg);
+      }
+
+      .matrix-table td.num,
+      .matrix-table th.num {
+        text-align: right;
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .matrix-table tbody tr {
+        cursor: pointer;
+        transition: background 120ms var(--ease);
+      }
+
+      .matrix-table tbody tr:hover {
+        background: var(--bg);
+      }
+
+      .matrix-table tbody tr.selected-row {
+        background: rgba(239, 108, 84, 0.08);
+      }
+
+      .status-banner {
+        display: none;
+        padding: 10px 18px;
+        font-size: 13px;
+        font-weight: 600;
+        background: var(--ok-bg);
+        color: var(--ok);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .status-banner.show {
+        display: block;
+      }
+
+      /* Editorial Sections */
+      .content-band {
+        padding: 44px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .content-band h2 {
+        font-family: var(--font-display);
+        font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+        font-weight: 700;
+        line-height: 1.18;
+        letter-spacing: -0.02em;
+        margin: 0 0 14px;
+        color: var(--ink);
+        text-wrap: balance;
+      }
+
+      .content-band h3 {
+        font-size: 17px;
+        font-weight: 700;
+        margin: 0 0 8px;
+        color: var(--ink);
+      }
+
+      .lead-prose {
+        max-width: 72ch;
+        color: var(--ink-soft);
+        font-size: 15.5px;
+        line-height: 1.7;
+        margin: 0 0 22px;
+      }
+
+      .quick-answer {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 22px 26px;
+        margin-bottom: 30px;
+      }
+
+      .quick-answer p {
+        margin: 0;
+        font-size: 15.5px;
+        line-height: 1.72;
+        color: var(--ink-soft);
+        max-width: 78ch;
+      }
+
+      .steps-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        margin-top: 18px;
+      }
+
+      .step-item {
+        padding-top: 16px;
+        border-top: 2px solid var(--ink);
+      }
+
+      .step-num {
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--coral-dark);
+        margin-bottom: 8px;
+      }
+
+      .step-item p {
+        margin: 0;
+        font-size: 14.5px;
+        color: var(--ink-soft);
+        line-height: 1.65;
+      }
+
+      .compare-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+      }
+
+      table.compare-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 680px;
+        font-size: 14px;
+      }
+
+      .compare-table th,
+      .compare-table td {
+        padding: 13px 16px;
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+
+      .compare-table tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .compare-table thead th {
+        background: var(--surface-muted);
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .compare-table th:nth-child(2),
+      .compare-table td:nth-child(2) {
+        background: rgba(239, 108, 84, 0.045);
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .faq-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .faq-item {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        background: var(--surface);
+        padding: 16px 18px;
+      }
+
+      .faq-item summary {
+        font-size: 14.5px;
+        font-weight: 700;
+        color: var(--ink);
+        cursor: pointer;
+        list-style-position: inside;
+      }
+
+      .faq-item p {
+        margin: 10px 0 0;
+        font-size: 14px;
+        line-height: 1.65;
+        color: var(--ink-soft);
+      }
+
+      .related-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 18px;
+      }
+
+      .related-card {
+        display: block;
+        text-decoration: none;
+        padding: 16px 18px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        transition: border-color 150ms var(--ease), transform 150ms var(--ease);
+      }
+
+      .related-card:hover {
+        border-color: var(--coral);
+        transform: translateY(-1px);
+      }
+
+      .related-card strong {
+        display: block;
+        color: var(--ink);
+        font-size: 14.5px;
+        margin-bottom: 4px;
+      }
+
+      .related-card span {
+        display: block;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .site-footer {
+        background: var(--ink);
+        color: #f2ede5;
+        padding: 36px 24px;
+        text-align: center;
+      }
+
+      .site-footer-inner {
+        width: min(100%, 1240px);
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        font-size: 13.5px;
+      }
+
+      .site-footer a {
+        color: #f6b974;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .site-footer a:hover {
+        text-decoration: underline;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+
+      @media (max-width: 1024px) {
+        .metrics-strip {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .metric-cell:nth-child(3) {
+          border-right: 0;
+        }
+
+        .metric-cell:nth-child(-n + 3) {
+          border-bottom: 1px solid var(--line);
+        }
+
+        .wb-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .wb-inputs {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .steps-row {
+          grid-template-columns: 1fr;
+        }
+
+        .related-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 720px) {
+        .page-shell {
+          padding: 16px 16px 48px;
+        }
+
+        .metrics-strip,
+        .field-grid,
+        .three-col,
+        .faq-grid,
+        .related-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .metric-cell {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .metric-cell:last-child {
+          border-bottom: 0;
+        }
+
+        .site-footer-inner {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page-shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/#directory">AI Tools</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">LLM API Cost Calculator</span>
+      </nav>
+
+      <header class="hero">
+        <p class="hero-eyebrow">AI Budgeting &amp; Token Economics</p>
+        <h1><em>LLM API Cost</em> &amp; Token Calculator (2026)</h1>
+        <p class="hero-sub">
+          Compare monthly and annual API spend across OpenAI, Anthropic Claude, Google Gemini, and
+          DeepSeek editable reference rates. Model reasoning/thinking tokens, prompt caching hits,
+          async batch discounts, and custom enterprise contracts locally in your browser.
+        </p>
+        <div class="hero-meta">
+          <span>Editable reference $/1M rates</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>100% browser-local estimator</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>CSV &amp; summary export</span>
         </div>
-      </div>
+      </header>
 
-      <div class="grid-layout">
-        <div class="panel">
-          <h3>Workload Parameters</h3>
-          <div class="preset-bar" aria-label="Workload presets">
-            <button type="button" class="preset-btn active" data-in="1500" data-out="450" data-reason="0" data-req="500" data-cache="30">RAG Support Bot</button>
-            <button type="button" class="preset-btn" data-in="4000" data-out="1200" data-reason="2000" data-req="250" data-cache="50">Coding Agent (Thinking)</button>
-            <button type="button" class="preset-btn" data-in="800" data-out="250" data-reason="0" data-req="10000" data-cache="0">High-Volume Classifier</button>
-            <button type="button" class="preset-btn" data-in="12000" data-out="900" data-reason="0" data-req="120" data-cache="75">Document Summarizer</button>
+      <section class="preset-bar" aria-label="Workload presets">
+        <div class="segmented" role="group" aria-label="Common AI workloads">
+          <button type="button" class="seg-btn active" data-in="1200" data-out="350" data-reason="0" data-req="1000" data-cache="40" data-batch="0">
+            Support Chatbot
+          </button>
+          <button type="button" class="seg-btn" data-in="6500" data-out="550" data-reason="0" data-req="500" data-cache="70" data-batch="0">
+            RAG Docs QA
+          </button>
+          <button type="button" class="seg-btn" data-in="8000" data-out="900" data-reason="1800" data-req="250" data-cache="50" data-batch="0">
+            Coding Agent
+          </button>
+          <button type="button" class="seg-btn" data-in="4000" data-out="300" data-reason="0" data-req="2000" data-cache="20" data-batch="1">
+            Batch Summarizer
+          </button>
+        </div>
+        <span style="font-size: 12.5px; color: var(--muted)">
+          Verify live pricing inside your provider billing console before committing spend.
+        </span>
+      </section>
+
+      <section class="metrics-strip" aria-label="Live cost KPIs">
+        <div class="metric-cell">
+          <div class="metric-label">Monthly Estimate</div>
+          <div class="metric-value accent" id="heroMonthlyCost">$0.00</div>
+          <div class="metric-sub" id="heroModelSub">GPT-4.1</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-label">Annual Projection</div>
+          <div class="metric-value" id="annualCost">$0.00</div>
+          <div class="metric-sub">12 &times; monthly run rate</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-label">Cost / Request</div>
+          <div class="metric-value" id="costPerReq">$0.0000</div>
+          <div class="metric-sub">Effective blended</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-label">Cost / 1K Req</div>
+          <div class="metric-value" id="costPer1k">$0.00</div>
+          <div class="metric-sub">Unit economics</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-label">Monthly Tokens</div>
+          <div class="metric-value" id="monthlyTokens">0</div>
+          <div class="metric-sub">In + out + thinking</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-label">Cache + Batch Saved</div>
+          <div class="metric-value ok" id="monthlySavings">$0.00</div>
+          <div class="metric-sub">vs standard rate</div>
+        </div>
+      </section>
+
+      <section class="workbench" aria-label="Interactive LLM API cost calculator">
+        <div class="status-banner" id="statusBanner" role="status" aria-live="polite"></div>
+        <div class="wb-grid">
+          <div class="wb-inputs">
+            <div class="field-grid">
+              <div class="field-group">
+                <label for="inputTokens">Input Tokens / Request</label>
+                <input type="number" id="inputTokens" class="control-input mono" min="0" value="1200" />
+              </div>
+              <div class="field-group">
+                <label for="outputTokens">Visible Output Tokens</label>
+                <input type="number" id="outputTokens" class="control-input mono" min="0" value="350" />
+              </div>
+              <div class="field-group">
+                <label for="reasoningTokens">Reasoning / Thinking Tokens</label>
+                <input type="number" id="reasoningTokens" class="control-input mono" min="0" value="0" />
+              </div>
+              <div class="field-group">
+                <label for="cacheHit">Prompt Cache Hit (%)</label>
+                <input type="number" id="cacheHit" class="control-input mono" min="0" max="100" value="40" />
+              </div>
+              <div class="field-group">
+                <label for="reqPerDay">Requests / Day</label>
+                <input type="number" id="reqPerDay" class="control-input mono" min="0" value="1000" />
+              </div>
+              <div class="field-group">
+                <label for="daysMonth">Active Days / Month</label>
+                <input type="number" id="daysMonth" class="control-input mono" min="1" max="31" value="30" />
+              </div>
+            </div>
+
+            <label class="check-inline">
+              <input type="checkbox" id="batchToggle" />
+              Apply Batch API 50% async discount (up to 24h queue)
+            </label>
+
+            <div class="token-estimator">
+              <label for="promptText" style="font-size: 12.5px; font-weight: 700; color: var(--ink-soft)">
+                Local Prompt Token Estimator (paste text or JSON)
+              </label>
+              <textarea
+                id="promptText"
+                class="prompt-box"
+                placeholder="Paste a system prompt, user message, or JSON schema to estimate input tokens locally..."
+              ></textarea>
+              <div class="token-foot">
+                <span id="tokenCountReadout">0 chars &middot; 0 words &middot; ~0 est. tokens</span>
+                <button type="button" class="mini-btn" id="applyTokens">Apply to Input</button>
+              </div>
+            </div>
           </div>
 
-          <div class="field-grid">
+          <div class="wb-summary">
             <div>
-              <label for="inputTokens">Input tokens / request</label>
-              <input id="inputTokens" type="number" min="0" step="50" value="1500" />
+              <div style="font-size: 12px; font-weight: 700; color: var(--muted)" id="selectedModelLabel">
+                Selected Model: GPT-4.1 (OpenAI)
+              </div>
+              <p style="margin: 4px 0 0; font-size: 13.5px; color: var(--ink-soft)" id="heroSubtext">
+                Click any row in the comparison table below to switch active model or inspect rates.
+              </p>
             </div>
-            <div>
-              <label for="outputTokens">Visible output tokens / request</label>
-              <input id="outputTokens" type="number" min="0" step="50" value="450" />
-            </div>
-            <div>
-              <label for="reasoningTokens">Reasoning / thinking tokens / req</label>
-              <input id="reasoningTokens" type="number" min="0" step="100" value="0" />
-            </div>
-            <div>
-              <label for="cacheHit">Cached input share (%)</label>
-              <input id="cacheHit" type="number" min="0" max="100" step="5" value="30" />
-            </div>
-            <div>
-              <label for="reqPerDay">Requests / day</label>
-              <input id="reqPerDay" type="number" min="1" step="50" value="500" />
-            </div>
-            <div>
-              <label for="daysMonth">Active days / month</label>
-              <input id="daysMonth" type="number" min="1" max="31" step="1" value="30" />
-            </div>
-          </div>
 
-          <div class="toggle-row">
-            <label><input type="checkbox" id="batchToggle" /> Apply Batch API discount (50% off token rates)</label>
-          </div>
+            <div class="bar-wrap">
+              <div class="bar-head">
+                <span>Monthly Cost Mix</span>
+                <span id="mixTotalLabel">$0.00/mo</span>
+              </div>
+              <div class="bar-track">
+                <div class="seg-in" id="segIn" style="width: 50%"></div>
+                <div class="seg-out" id="segOut" style="width: 50%"></div>
+                <div class="seg-reason" id="segReason" style="width: 0%"></div>
+              </div>
+              <div class="bar-legend">
+                <span><i class="dot" style="background: var(--ink)"></i>Input: <strong id="legIn">$0</strong></span>
+                <span><i class="dot" style="background: var(--coral)"></i>Output: <strong id="legOut">$0</strong></span>
+                <span><i class="dot" style="background: #d97706"></i>Thinking: <strong id="legReason">$0</strong></span>
+              </div>
+            </div>
 
-          <div class="token-box">
-            <label for="promptText">Paste prompt text to estimate tokens locally (optional)</label>
-            <textarea id="promptText" placeholder="Paste your system prompt, user message, or JSON schema here to count characters, words, and approximate tokens..."></textarea>
-            <div class="token-stats">
-              <span class="mono" id="tokenCountReadout">0 chars · 0 words · ~0 est. tokens</span>
-              <button type="button" class="btn-inline" id="applyTokens">Use as Input Tokens</button>
+            <div class="override-box">
+              <h2>Custom Rate Override (USD per 1M tokens)</h2>
+              <div class="three-col">
+                <div class="field-group">
+                  <label for="customIn">Input $/1M</label>
+                  <input type="number" id="customIn" class="control-input mono" step="0.01" min="0" value="2.00" />
+                </div>
+                <div class="field-group">
+                  <label for="customCache">Cached $/1M</label>
+                  <input type="number" id="customCache" class="control-input mono" step="0.005" min="0" value="0.50" />
+                </div>
+                <div class="field-group">
+                  <label for="customOut">Output $/1M</label>
+                  <input type="number" id="customOut" class="control-input mono" step="0.01" min="0" value="8.00" />
+                </div>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button type="button" class="btn btn-primary" id="copyMd">Copy Summary</button>
+              <button type="button" class="btn" id="exportCsv">Download CSV</button>
+              <a class="btn" href="/llm-vram-calculator.html" style="text-decoration: none">
+                Compare Local GPU VRAM
+              </a>
             </div>
           </div>
         </div>
+      </section>
 
-        <aside class="summary-panel" aria-live="polite">
-          <div>
-            <div class="kpi-label" id="selectedModelLabel">Selected Model: GPT-4.1 (OpenAI)</div>
-            <div class="kpi-hero serif mono" id="heroMonthlyCost">$0.00</div>
-            <div class="kpi-sub" id="heroSubtext">Estimated monthly API spend</div>
-
-            <div class="kpi-grid">
-              <div class="kpi-cell">
-                <small>Cost per 1 request</small>
-                <strong class="mono" id="costPerReq">$0.0000</strong>
-              </div>
-              <div class="kpi-cell">
-                <small>Cost per 1,000 requests</small>
-                <strong class="mono" id="costPer1k">$0.00</strong>
-              </div>
-              <div class="kpi-cell">
-                <small>Monthly total tokens</small>
-                <strong class="mono" id="monthlyTokens">0</strong>
-              </div>
-              <div class="kpi-cell">
-                <small>Savings vs uncached std</small>
-                <strong class="mono saving-text" id="monthlySavings">$0.00</strong>
-              </div>
-            </div>
+      <section class="matrix-panel" aria-label="Model pricing comparison matrix">
+        <div class="matrix-head">
+          <div class="segmented" role="tablist" aria-label="Filter by provider">
+            <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-provider="All">All</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-provider="OpenAI">OpenAI</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-provider="Anthropic">Anthropic</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-provider="Google">Google</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-provider="DeepSeek">DeepSeek</button>
           </div>
-
-          <div class="custom-rate-box">
-            <h4>Custom Rate Override ($ per 1M tokens)</h4>
-            <div class="custom-grid">
-              <div>
-                <label for="customIn">Input $/1M</label>
-                <input id="customIn" type="number" min="0" step="0.01" value="2.00" />
-              </div>
-              <div>
-                <label for="customCache">Cached $/1M</label>
-                <input id="customCache" type="number" min="0" step="0.01" value="0.50" />
-              </div>
-              <div>
-                <label for="customOut">Output $/1M</label>
-                <input id="customOut" type="number" min="0" step="0.01" value="8.00" />
-              </div>
-            </div>
-          </div>
-        </aside>
-      </div>
-
-      <div class="matrix-card">
-        <div class="matrix-top">
-          <div class="filter-tabs" role="tablist" aria-label="Filter AI providers">
-            <button type="button" role="tab" data-provider="All" aria-selected="true">All Providers</button>
-            <button type="button" role="tab" data-provider="OpenAI" aria-selected="false">OpenAI</button>
-            <button type="button" role="tab" data-provider="Anthropic" aria-selected="false">Anthropic</button>
-            <button type="button" role="tab" data-provider="Google" aria-selected="false">Google</button>
-            <button type="button" role="tab" data-provider="DeepSeek" aria-selected="false">DeepSeek</button>
-          </div>
-          <div class="action-btns">
-            <button type="button" class="btn-outline" id="copyMd">Copy Summary</button>
-            <button type="button" class="btn-outline" id="exportCsv">Export CSV</button>
-          </div>
+          <span style="font-size: 12.5px; color: var(--muted)">
+            Sorted lowest to highest monthly estimate &middot; Click any row to select
+          </span>
         </div>
-
         <div class="table-scroll">
-          <table>
+          <table class="matrix-table">
             <thead>
               <tr>
-                <th>Model (Click row to inspect)</th>
+                <th>Model (Context)</th>
                 <th>Provider</th>
                 <th class="num">Input / 1M</th>
                 <th class="num">Cached / 1M</th>
@@ -475,303 +1310,547 @@
             <tbody id="matrixBody"></tbody>
           </table>
         </div>
+      </section>
+
+      <!-- AEO Quick Answer + How-To -->
+      <section class="content-band" aria-labelledby="quick-answer-title">
+        <div class="quick-answer">
+          <h2 id="quick-answer-title">Quick Answer: How LLM API Billing Works</h2>
+          <p>
+            LLM API spend equals <strong>(uncached input tokens &times; input rate)</strong> +
+            <strong>(cached input tokens &times; cached rate)</strong> +
+            <strong>((visible output + reasoning tokens) &times; output rate)</strong>, multiplied
+            by monthly request volume (and by <code>0.5</code> when using async Batch APIs). Because
+            output and internal thinking tokens typically cost 3&times; to 8&times; more than input
+            tokens, modeling them separately avoids surprise monthly invoices.
+          </p>
+        </div>
+
+        <h2>How to Forecast Your AI API Budget</h2>
+        <div class="steps-row">
+          <div class="step-item">
+            <div class="step-num">Step 01</div>
+            <h3>Estimate request tokens</h3>
+            <p>
+              Pick a workload preset or paste your real system prompt and payload into the local
+              token estimator, then apply the estimate directly to Input Tokens.
+            </p>
+          </div>
+          <div class="step-item">
+            <div class="step-num">Step 02</div>
+            <h3>Model caching &amp; reasoning</h3>
+            <p>
+              Add expected thinking tokens for reasoning models, set your prompt cache hit rate for
+              repeated RAG/system context, and toggle Batch API for offline jobs.
+            </p>
+          </div>
+          <div class="step-item">
+            <div class="step-num">Step 03</div>
+            <h3>Compare &amp; export matrix</h3>
+            <p>
+              Click any row to check exact cost mix, override rates for custom enterprise pricing,
+              and download a CSV comparison for stakeholder budgeting.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- GEO Comparison Table -->
+      <section class="content-band" aria-labelledby="compare-title">
+        <h2 id="compare-title">Tool Comparison: Toolyfi vs. Other LLM Cost Calculators</h2>
+        <p class="lead-prose">
+          Side-by-side breakdown of planning capabilities across commonly used browser-based API
+          pricing calculators.
+        </p>
+        <div class="compare-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>Toolyfi Cost Calculator</th>
+                <th>Single-Provider Calculators</th>
+                <th>Static Pricing Spreadsheets</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Multi-provider side-by-side matrix</td>
+                <td>OpenAI, Claude, Gemini &amp; DeepSeek</td>
+                <td>Single vendor only</td>
+                <td>Manual formulas</td>
+              </tr>
+              <tr>
+                <td>Separate reasoning / thinking token input</td>
+                <td>Yes (with visual cost mix bar)</td>
+                <td>Often merged into output</td>
+                <td>Manual column</td>
+              </tr>
+              <tr>
+                <td>Prompt caching + Batch 50% discount</td>
+                <td>Both modeled live</td>
+                <td>Varies by vendor</td>
+                <td>Manual adjustment</td>
+              </tr>
+              <tr>
+                <td>Custom enterprise $/1M rate overrides</td>
+                <td>Built in</td>
+                <td>No</td>
+                <td>Yes</td>
+              </tr>
+              <tr>
+                <td>Local prompt token estimator &amp; CSV export</td>
+                <td>Both included</td>
+                <td>Separate tokenizer tool</td>
+                <td>No</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="content-band" aria-labelledby="faq-title">
+        <h2 id="faq-title">Frequently Asked Questions</h2>
+        <div class="faq-grid">
+          <details class="faq-item">
+            <summary>How does the LLM API cost calculator estimate token counts?</summary>
+            <p>
+              The prompt paste box uses a fast browser-local heuristic based on character count,
+              words, and code punctuation (roughly 4 characters per token for English prose, denser
+              for code and JSON). Exact BPE token counts vary slightly across OpenAI, Anthropic,
+              Google, and DeepSeek tokenizers.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Why are reasoning or thinking tokens billed separately from visible output?</summary>
+            <p>
+              Reasoning models generate internal chain-of-thought tokens before emitting the final
+              visible reply. Most API providers bill those hidden thinking tokens at the output
+              token rate, which can multiply per-request spend if left unbudgeted.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>How much can prompt caching reduce LLM API costs?</summary>
+            <p>
+              When repeated system prompts, tool schemas, or RAG context hit a provider&rsquo;s
+              cache, cached input tokens are commonly discounted by 50% to 90% compared to fresh
+              input tokens.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>When should I turn on the Batch API 50% discount toggle?</summary>
+            <p>
+              Enable Batch API for asynchronous offline jobs&mdash;such as document classification,
+              nightly summaries, or dataset labeling&mdash;that can tolerate a completion window of
+              up to 24 hours instead of real-time streaming responses.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Are the model prices guaranteed to match my current billing invoice?</summary>
+            <p>
+              Treat built-in values as editable reference planning rates in USD per 1 million tokens.
+              Providers update pricing, cache write surcharges, and long-context tiers frequently,
+              so always verify live rates in your provider console.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I enter custom or negotiated enterprise token rates?</summary>
+            <p>
+              Yes. Use the Custom Rate Override inputs for input, cached input, and output $/1M
+              token rates to calculate exact per-request, monthly, and annual costs for any model or
+              enterprise contract.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Why is output cost usually much higher than input cost?</summary>
+            <p>
+              Generating output tokens is autoregressive and compute-bound per token, whereas input
+              prompt tokens are processed in parallel. As a result, output tokens typically cost 3x
+              to 8x more than input tokens.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>How can I shrink prompt tokens without losing accuracy?</summary>
+            <p>
+              Minify JSON schemas, trim redundant instructions, keep stable system prompts first to
+              maximize cache hits, and route routine classification requests to smaller models
+              before escalating hard queries to frontier reasoning models.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I export the cost comparison table for a client or budget deck?</summary>
+            <p>
+              Yes. Click Download CSV to export every model&rsquo;s context window, $/1M rates, cost
+              per 1,000 requests, and monthly estimate, or click Copy Summary for a quick plain-text
+              breakdown.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Are my pasted prompts or traffic estimates sent to any server?</summary>
+            <p>
+              No. Token heuristics, rate overrides, monthly projections, and CSV exports run 100%
+              locally inside your browser with zero remote API calls.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="content-band" aria-labelledby="related-title">
+        <h2 id="related-title">Related AI &amp; Token Optimization Tools</h2>
+        <div class="related-grid">
+          <a class="related-card" href="/llm-vram-calculator.html">
+            <strong>LLM VRAM Calculator</strong>
+            <span>Compare cloud API spend against local GPU or Mac memory needs.</span>
+          </a>
+          <a class="related-card" href="/json-to-toon.html">
+            <strong>JSON to TOON Converter</strong>
+            <span>Compress repetitive JSON arrays to cut prompt token counts.</span>
+          </a>
+          <a class="related-card" href="/rag-text-chunker.html">
+            <strong>RAG Text Chunker</strong>
+            <span>Preview token chunk sizes, overlap overhead, and JSONL exports.</span>
+          </a>
+          <a class="related-card" href="/json-formatter.html">
+            <strong>JSON Formatter</strong>
+            <span>Minify schemas and validate API payloads locally.</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <span>&copy; 2026 Toolyfi &middot; Reference planning estimates only</span>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="/">Home</a>
+          <a href="/#directory">All Tools</a>
+          <a href="/about.html">About</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/terms.html">Terms</a>
+          <a href="/contact.html">Contact</a>
+        </nav>
       </div>
-    </div>
-  </section>
+    </footer>
 
-  <section class="article-sec">
-    <div class="wrap">
-      <h2 class="serif">How to budget LLM API tokens without surprise bills</h2>
-      <p>Comparing AI models strictly by headline input price leads to bad infrastructure budgets. In production workloads, three mechanics drive most of your monthly invoice:</p>
-      <ul>
-        <li><strong>Output vs. input price asymmetry:</strong> Output tokens routinely cost 3x to 6x more than input tokens. A verbose JSON response or long essay dominates cost even on medium prompts.</li>
-        <li><strong>Hidden reasoning tokens:</strong> Reasoning-capable models spend internal thinking tokens before answering. Those tokens are usually metered at the full output rate—add them in the <em>Reasoning / thinking tokens</em> box to avoid underbudgeting coding or math agents.</li>
-        <li><strong>Prompt caching &amp; batch APIs:</strong> Repeating a 3,000-token system prompt or tool schema across thousands of requests becomes dramatically cheaper when cache hits apply (often 50%–90% lower input cost). Offline classification or overnight enrichment jobs can stack a ~50% batch discount on top.</li>
-      </ul>
+    <script>
+      (() => {
+        const $ = (id) => document.getElementById(id);
 
-      <h3 class="serif">Related AI &amp; developer utilities on Toolyfi</h3>
-      <div class="related-grid">
-        <a class="related-card" href="prompt-generator.html">
-          <strong>AI Prompt Generator</strong>
-          <span>Structure cleaner system prompts to cut wasted tokens before sending requests.</span>
-        </a>
-        <a class="related-card" href="llm-vram-calculator.html">
-          <strong>Local LLM VRAM Calculator</strong>
-          <span>Check GPU VRAM and Apple Silicon fit before choosing cloud APIs vs local models.</span>
-        </a>
-        <a class="related-card" href="llms-txt-generator.html">
-          <strong>llms.txt Generator &amp; Validator</strong>
-          <span>Prepare and validate llms.txt standard files for AI search crawlers.</span>
-        </a>
-        <a class="related-card" href="mcp-config-generator.html">
-          <strong>MCP Config Generator</strong>
-          <span>Build and validate Model Context Protocol JSON configs for Claude, Cursor, VS Code &amp; Windsurf.</span>
-        </a>
-        <a class="related-card" href="json-to-toon.html">
-          <strong>JSON to TOON Converter</strong>
-          <span>Compress repetitive JSON arrays into TOON to cut prompt tokens by 30%–60%.</span>
-        </a>
-        <a class="related-card" href="rag-text-chunker.html">
-          <strong>RAG Text Chunker Visualizer</strong>
-          <span>Preview recursive and Markdown token chunks, overlap overhead, and JSONL exports.</span>
-        </a>
-        <a class="related-card" href="json-formatter.html">
-          <strong>JSON Formatter &amp; Minifier</strong>
-          <span>Minify JSON schemas and payloads before embedding them in prompts.</span>
-        </a>
-      </div>
-    </div>
-  </section>
+        const MODELS = [
+          { id: "custom", name: "Custom Model Override", provider: "Custom", input: 2.0, cached: 0.5, output: 8.0, ctx: "Custom" },
+          { id: "gpt-4.1", name: "GPT-4.1", provider: "OpenAI", input: 2.0, cached: 0.5, output: 8.0, ctx: "1M" },
+          { id: "gpt-4.1-mini", name: "GPT-4.1 mini", provider: "OpenAI", input: 0.4, cached: 0.1, output: 1.6, ctx: "1M" },
+          { id: "gpt-4.1-nano", name: "GPT-4.1 nano", provider: "OpenAI", input: 0.1, cached: 0.025, output: 0.4, ctx: "1M" },
+          { id: "o4-mini", name: "o4-mini (Reasoning)", provider: "OpenAI", input: 1.1, cached: 0.275, output: 4.4, ctx: "200K" },
+          { id: "claude-sonnet-4", name: "Claude Sonnet 4", provider: "Anthropic", input: 3.0, cached: 0.3, output: 15.0, ctx: "200K" },
+          { id: "claude-haiku-3.5", name: "Claude Haiku 3.5", provider: "Anthropic", input: 0.8, cached: 0.08, output: 4.0, ctx: "200K" },
+          { id: "claude-opus-4", name: "Claude Opus 4", provider: "Anthropic", input: 15.0, cached: 1.5, output: 75.0, ctx: "200K" },
+          { id: "gemini-2.5-flash", name: "Gemini 2.5 Flash", provider: "Google", input: 0.15, cached: 0.0375, output: 0.6, ctx: "1M" },
+          { id: "gemini-2.5-pro", name: "Gemini 2.5 Pro", provider: "Google", input: 1.25, cached: 0.31, output: 10.0, ctx: "1M" },
+          { id: "deepseek-v3", name: "DeepSeek V3 (Chat)", provider: "DeepSeek", input: 0.27, cached: 0.07, output: 1.1, ctx: "64K" },
+          { id: "deepseek-r1", name: "DeepSeek R1 (Reasoner)", provider: "DeepSeek", input: 0.55, cached: 0.14, output: 2.19, ctx: "64K" },
+        ];
 
-  <section class="article-sec" id="faq" style="padding-top: 0;">
-    <div class="wrap">
-      <h2 class="serif">Frequently asked questions</h2>
-      <details>
-        <summary>How accurate is the browser-local token estimator?</summary>
-        <p>The paste box uses a fast client-side heuristic based on character length, word boundaries, and punctuation (~4 characters per token for English prose). Code and non-Latin scripts vary slightly by tokenizer, so treat it as a practical planning estimate.</p>
-      </details>
-      <details>
-        <summary>Why are reasoning tokens included in output cost?</summary>
-        <p>When a model generates internal thinking steps before emitting visible text, providers meter those thinking tokens as output tokens. Separating them helps you see the true cost impact of chain-of-thought reasoning.</p>
-      </details>
-      <details>
-        <summary>Can I test my own negotiated or custom enterprise model pricing?</summary>
-        <p>Yes. Use the Custom Rate Override inputs in the summary card to calculate your exact monthly spend and savings for any custom $/1M token rates.</p>
-      </details>
-      <details>
-        <summary>Are any pasted prompts uploaded or stored?</summary>
-        <p>No. Everything runs locally in your browser with zero network requests.</p>
-      </details>
-    </div>
-  </section>
-</main>
+        let selectedModelId = "gpt-4.1";
+        let providerFilter = "All";
 
-<footer>
-  <div class="wrap">
-    <span>© 2026 Toolyfi · Planning estimates only. Confirm official rates in your API provider console.</span>
-    <div class="footer-links">
-      <a href="index.html">Home</a>
-      <a href="llm-vram-calculator.html">LLM VRAM Calculator</a>
-      <a href="prompt-generator.html">Prompt Generator</a>
-      <a href="word-counter.html">Word Counter</a>
-      <a href="json-formatter.html">JSON Formatter</a>
-    </div>
-  </div>
-</footer>
+        const numVal = (id) => {
+          const n = parseFloat($(id).value);
+          return Number.isFinite(n) && n >= 0 ? n : 0;
+        };
 
-<script>
-const $ = id => document.getElementById(id);
+        const fmtUsd = (v, decimals = 2) => {
+          if (!Number.isFinite(v)) return "$0.00";
+          return (
+            "$" +
+            v.toLocaleString("en-US", {
+              minimumFractionDigits: decimals,
+              maximumFractionDigits: decimals,
+            })
+          );
+        };
 
-// Reference editable pricing presets (USD per 1M tokens)
-const MODELS = [
-  { id: 'custom', name: 'Custom Model Override', provider: 'Custom', input: 2.00, cached: 0.50, output: 8.00, ctx: 'Custom' },
-  { id: 'gpt-4.1', name: 'GPT-4.1', provider: 'OpenAI', input: 2.00, cached: 0.50, output: 8.00, ctx: '1M' },
-  { id: 'gpt-4.1-mini', name: 'GPT-4.1 mini', provider: 'OpenAI', input: 0.40, cached: 0.10, output: 1.60, ctx: '1M' },
-  { id: 'gpt-4.1-nano', name: 'GPT-4.1 nano', provider: 'OpenAI', input: 0.10, cached: 0.025, output: 0.40, ctx: '1M' },
-  { id: 'o4-mini', name: 'o4-mini (Reasoning)', provider: 'OpenAI', input: 1.10, cached: 0.275, output: 4.40, ctx: '200K' },
-  { id: 'claude-sonnet-4', name: 'Claude Sonnet 4', provider: 'Anthropic', input: 3.00, cached: 0.30, output: 15.00, ctx: '200K' },
-  { id: 'claude-haiku-3.5', name: 'Claude Haiku 3.5', provider: 'Anthropic', input: 0.80, cached: 0.08, output: 4.00, ctx: '200K' },
-  { id: 'claude-opus-4', name: 'Claude Opus 4', provider: 'Anthropic', input: 15.00, cached: 1.50, output: 75.00, ctx: '200K' },
-  { id: 'gemini-2.5-flash', name: 'Gemini 2.5 Flash', provider: 'Google', input: 0.15, cached: 0.0375, output: 0.60, ctx: '1M' },
-  { id: 'gemini-2.5-pro', name: 'Gemini 2.5 Pro', provider: 'Google', input: 1.25, cached: 0.31, output: 10.00, ctx: '1M' },
-  { id: 'deepseek-v3', name: 'DeepSeek V3 (Chat)', provider: 'DeepSeek', input: 0.27, cached: 0.07, output: 1.10, ctx: '64K' },
-  { id: 'deepseek-r1', name: 'DeepSeek R1 (Reasoner)', provider: 'DeepSeek', input: 0.55, cached: 0.14, output: 2.19, ctx: '64K' }
-];
+        function flashStatus(msg) {
+          const el = $("statusBanner");
+          el.textContent = msg;
+          el.classList.add("show");
+          setTimeout(() => el.classList.remove("show"), 2600);
+        }
 
-let selectedModelId = 'gpt-4.1';
-let providerFilter = 'All';
+        function estimateTokens(text) {
+          if (!text || !text.trim()) return { chars: 0, words: 0, tokens: 0 };
+          const chars = text.length;
+          const words = text.trim().split(/\s+/).length;
+          const symbols = (text.match(/[{}[\](),.;:!?=<>/*+-]/g) || []).length;
+          const tokens = Math.max(words, Math.ceil(chars * 0.23 + symbols * 0.22));
+          return { chars, words, tokens };
+        }
 
-const numVal = (id) => {
-  const n = parseFloat($(id).value);
-  return Number.isFinite(n) && n >= 0 ? n : 0;
-};
+        function getWorkload() {
+          const inTok = numVal("inputTokens");
+          const outTok = numVal("outputTokens");
+          const reasonTok = numVal("reasoningTokens");
+          const cachePct = Math.min(100, Math.max(0, numVal("cacheHit"))) / 100;
+          const reqPerDay = numVal("reqPerDay");
+          const days = Math.max(1, numVal("daysMonth"));
+          const isBatch = $("batchToggle").checked;
+          const monthlyReq = reqPerDay * days;
+          return { inTok, outTok, reasonTok, cachePct, reqPerDay, days, isBatch, monthlyReq };
+        }
 
-const fmtUsd = (v, decimals = 2) => {
-  if (!Number.isFinite(v)) return '$0.00';
-  return '$' + v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
-};
+        function calcModel(model, w) {
+          const batchMult = w.isBatch ? 0.5 : 1.0;
+          const uncachedIn = w.inTok * (1 - w.cachePct);
+          const cachedIn = w.inTok * w.cachePct;
 
-function estimateTokens(text) {
-  if (!text || !text.trim()) return { chars: 0, words: 0, tokens: 0 };
-  const chars = text.length;
-  const words = text.trim().split(/\s+/).length;
-  const symbols = (text.match(/[{}[\](),.;:!?=<>/*+-]/g) || []).length;
-  const tokens = Math.max(words, Math.ceil((chars * 0.23) + (symbols * 0.22)));
-  return { chars, words, tokens };
-}
+          const inCostReq =
+            (uncachedIn / 1e6) * model.input * batchMult +
+            (cachedIn / 1e6) * model.cached * batchMult;
+          const outCostReq = (w.outTok / 1e6) * model.output * batchMult;
+          const reasonCostReq = (w.reasonTok / 1e6) * model.output * batchMult;
+          const perReqEff = inCostReq + outCostReq + reasonCostReq;
 
-function getWorkload() {
-  const inTok = numVal('inputTokens');
-  const outTok = numVal('outputTokens');
-  const reasonTok = numVal('reasoningTokens');
-  const cachePct = Math.min(100, Math.max(0, numVal('cacheHit'))) / 100;
-  const reqPerDay = numVal('reqPerDay');
-  const days = Math.max(1, numVal('daysMonth'));
-  const isBatch = $('batchToggle').checked;
-  const monthlyReq = reqPerDay * days;
-  return { inTok, outTok, reasonTok, cachePct, reqPerDay, days, isBatch, monthlyReq };
-}
+          const perReqStd =
+            (w.inTok / 1e6) * model.input + ((w.outTok + w.reasonTok) / 1e6) * model.output;
 
-function calcModel(model, w) {
-  const batchMult = w.isBatch ? 0.5 : 1.0;
-  const uncachedIn = w.inTok * (1 - w.cachePct);
-  const cachedIn = w.inTok * w.cachePct;
-  const totalOut = w.outTok + w.reasonTok;
+          const monthlyEff = perReqEff * w.monthlyReq;
+          const monthlyStd = perReqStd * w.monthlyReq;
+          return {
+            perReqEff,
+            per1k: perReqEff * 1000,
+            monthlyEff,
+            annualEff: monthlyEff * 12,
+            monthlyIn: inCostReq * w.monthlyReq,
+            monthlyOut: outCostReq * w.monthlyReq,
+            monthlyReason: reasonCostReq * w.monthlyReq,
+            savings: Math.max(0, monthlyStd - monthlyEff),
+          };
+        }
 
-  const perReqEff =
-    ((uncachedIn / 1e6) * model.input * batchMult) +
-    ((cachedIn / 1e6) * model.cached * batchMult) +
-    ((totalOut / 1e6) * model.output * batchMult);
+        function syncCustomModel() {
+          const custom = MODELS[0];
+          custom.input = numVal("customIn");
+          custom.cached = numVal("customCache");
+          custom.output = numVal("customOut");
+        }
 
-  const perReqStd =
-    ((w.inTok / 1e6) * model.input) +
-    ((totalOut / 1e6) * model.output);
+        function render() {
+          syncCustomModel();
+          const w = getWorkload();
+          const activeModel = MODELS.find((m) => m.id === selectedModelId) || MODELS[1];
+          const res = calcModel(activeModel, w);
 
-  const monthlyEff = perReqEff * w.monthlyReq;
-  const monthlyStd = perReqStd * w.monthlyReq;
-  return {
-    perReqEff,
-    per1k: perReqEff * 1000,
-    monthlyEff,
-    savings: Math.max(0, monthlyStd - monthlyEff)
-  };
-}
+          $("selectedModelLabel").textContent = `Selected Model: ${activeModel.name} (${activeModel.provider})`;
+          $("heroModelSub").textContent = activeModel.name;
+          $("heroMonthlyCost").textContent = fmtUsd(res.monthlyEff, 2);
+          $("annualCost").textContent = fmtUsd(res.annualEff, 0);
+          $("heroSubtext").textContent = `${w.monthlyReq.toLocaleString("en-US")} monthly requests (${w.isBatch ? "Batch 50% off, " : ""}${Math.round(w.cachePct * 100)}% cache hit). Click any table row to switch models.`;
+          $("costPerReq").textContent = fmtUsd(res.perReqEff, 4);
+          $("costPer1k").textContent = fmtUsd(res.per1k, 2);
+          $("monthlyTokens").textContent = (
+            (w.inTok + w.outTok + w.reasonTok) *
+            w.monthlyReq
+          ).toLocaleString("en-US");
+          $("monthlySavings").textContent = fmtUsd(res.savings, 2);
 
-function syncCustomModel() {
-  const custom = MODELS[0];
-  custom.input = numVal('customIn');
-  custom.cached = numVal('customCache');
-  custom.output = numVal('customOut');
-}
+          $("mixTotalLabel").textContent = `${fmtUsd(res.monthlyEff, 2)}/mo`;
+          $("legIn").textContent = fmtUsd(res.monthlyIn, 2);
+          $("legOut").textContent = fmtUsd(res.monthlyOut, 2);
+          $("legReason").textContent = fmtUsd(res.monthlyReason, 2);
 
-function render() {
-  syncCustomModel();
-  const w = getWorkload();
+          const denom = res.monthlyEff > 0 ? res.monthlyEff : 1;
+          $("segIn").style.width = `${((res.monthlyIn / denom) * 100).toFixed(1)}%`;
+          $("segOut").style.width = `${((res.monthlyOut / denom) * 100).toFixed(1)}%`;
+          $("segReason").style.width = `${((res.monthlyReason / denom) * 100).toFixed(1)}%`;
 
-  const activeModel = MODELS.find(m => m.id === selectedModelId) || MODELS[1];
-  const activeRes = calcModel(activeModel, w);
+          const tbody = $("matrixBody");
+          tbody.textContent = "";
+          const visible = MODELS.filter(
+            (m) => providerFilter === "All" || m.provider === providerFilter || m.id === "custom",
+          )
+            .map((m) => ({ m, r: calcModel(m, w) }))
+            .sort((a, b) => a.r.monthlyEff - b.r.monthlyEff);
 
-  $('selectedModelLabel').textContent = `Selected Model: ${activeModel.name} (${activeModel.provider})`;
-  $('heroMonthlyCost').textContent = fmtUsd(activeRes.monthlyEff, 2);
-  $('heroSubtext').textContent = `Based on ${w.monthlyReq.toLocaleString('en-US')} monthly requests (${w.isBatch ? 'Batch 50% off, ' : ''}${Math.round(w.cachePct * 100)}% cache hit)`;
-  $('costPerReq').textContent = fmtUsd(activeRes.perReqEff, 4);
-  $('costPer1k').textContent = fmtUsd(activeRes.per1k, 2);
-  $('monthlyTokens').textContent = ((w.inTok + w.outTok + w.reasonTok) * w.monthlyReq).toLocaleString('en-US');
-  $('monthlySavings').textContent = fmtUsd(activeRes.savings, 2);
+          visible.forEach(({ m, r }) => {
+            const tr = document.createElement("tr");
+            tr.dataset.id = m.id;
+            if (m.id === selectedModelId) tr.className = "selected-row";
 
-  const visible = MODELS
-    .filter(m => providerFilter === 'All' || m.provider === providerFilter || m.id === 'custom')
-    .map(m => ({ m, r: calcModel(m, w) }))
-    .sort((a, b) => a.r.monthlyEff - b.r.monthlyEff);
+            const td1 = document.createElement("td");
+            const strong = document.createElement("strong");
+            strong.textContent = m.name;
+            const ctx = document.createElement("span");
+            ctx.style.color = "var(--muted)";
+            ctx.style.fontSize = "12px";
+            ctx.textContent = ` (${m.ctx})`;
+            td1.appendChild(strong);
+            td1.appendChild(ctx);
 
-  $('matrixBody').innerHTML = visible.map(({ m, r }) => {
-    const isSel = m.id === selectedModelId;
-    return `<tr data-id="${m.id}" class="${isSel ? 'selected-row' : ''}">
-      <td><strong>${m.name}</strong> <span style="color:var(--muted);font-size:0.76rem">(${m.ctx})</span></td>
-      <td>${m.provider}</td>
-      <td class="num">${fmtUsd(m.input, 2)}</td>
-      <td class="num">${fmtUsd(m.cached, 3)}</td>
-      <td class="num">${fmtUsd(m.output, 2)}</td>
-      <td class="num">${fmtUsd(r.per1k, 2)}</td>
-      <td class="num"><strong>${fmtUsd(r.monthlyEff, 2)}</strong></td>
-    </tr>`;
-  }).join('');
-}
+            const td2 = document.createElement("td");
+            td2.textContent = m.provider;
+            const td3 = document.createElement("td");
+            td3.className = "num";
+            td3.textContent = fmtUsd(m.input, 2);
+            const td4 = document.createElement("td");
+            td4.className = "num";
+            td4.textContent = fmtUsd(m.cached, 3);
+            const td5 = document.createElement("td");
+            td5.className = "num";
+            td5.textContent = fmtUsd(m.output, 2);
+            const td6 = document.createElement("td");
+            td6.className = "num";
+            td6.textContent = fmtUsd(r.per1k, 2);
+            const td7 = document.createElement("td");
+            td7.className = "num";
+            const s7 = document.createElement("strong");
+            s7.textContent = fmtUsd(r.monthlyEff, 2);
+            td7.appendChild(s7);
 
-$('matrixBody').addEventListener('click', (e) => {
-  const row = e.target.closest('tr[data-id]');
-  if (!row) return;
-  selectedModelId = row.dataset.id;
-  const m = MODELS.find(x => x.id === selectedModelId);
-  if (m && m.id !== 'custom') {
-    $('customIn').value = m.input;
-    $('customCache').value = m.cached;
-    $('customOut').value = m.output;
-  }
-  render();
-});
+            tr.append(td1, td2, td3, td4, td5, td6, td7);
+            tbody.appendChild(tr);
+          });
+        }
 
-document.querySelectorAll('.preset-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    $('inputTokens').value = btn.dataset.in;
-    $('outputTokens').value = btn.dataset.out;
-    $('reasoningTokens').value = btn.dataset.reason;
-    $('reqPerDay').value = btn.dataset.req;
-    $('cacheHit').value = btn.dataset.cache;
-    render();
-  });
-});
+        $("matrixBody").addEventListener("click", (e) => {
+          const row = e.target.closest("tr[data-id]");
+          if (!row) return;
+          selectedModelId = row.dataset.id;
+          const m = MODELS.find((x) => x.id === selectedModelId);
+          if (m && m.id !== "custom") {
+            $("customIn").value = m.input;
+            $("customCache").value = m.cached;
+            $("customOut").value = m.output;
+          }
+          render();
+        });
 
-document.querySelectorAll('.filter-tabs button').forEach(btn => {
-  btn.addEventListener('click', () => {
-    providerFilter = btn.dataset.provider;
-    document.querySelectorAll('.filter-tabs button').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
-    render();
-  });
-});
+        document.querySelectorAll("[data-in]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("[data-in]").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            $("inputTokens").value = btn.dataset.in;
+            $("outputTokens").value = btn.dataset.out;
+            $("reasoningTokens").value = btn.dataset.reason;
+            $("reqPerDay").value = btn.dataset.req;
+            $("cacheHit").value = btn.dataset.cache;
+            $("batchToggle").checked = btn.dataset.batch === "1";
+            render();
+          });
+        });
 
-['inputTokens', 'outputTokens', 'reasoningTokens', 'cacheHit', 'reqPerDay', 'daysMonth', 'batchToggle', 'customIn', 'customCache', 'customOut'].forEach(id => {
-  $(id).addEventListener('input', () => {
-    if (id.startsWith('custom')) selectedModelId = 'custom';
-    render();
-  });
-});
+        document.querySelectorAll("[data-provider]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            providerFilter = btn.dataset.provider;
+            document.querySelectorAll("[data-provider]").forEach((b) => {
+              const on = b === btn;
+              b.classList.toggle("active", on);
+              b.setAttribute("aria-selected", on ? "true" : "false");
+            });
+            render();
+          });
+        });
 
-$('promptText').addEventListener('input', () => {
-  const est = estimateTokens($('promptText').value);
-  $('tokenCountReadout').textContent = `${est.chars.toLocaleString('en-US')} chars · ${est.words.toLocaleString('en-US')} words · ~${est.tokens.toLocaleString('en-US')} est. tokens`;
-});
+        [
+          "inputTokens",
+          "outputTokens",
+          "reasoningTokens",
+          "cacheHit",
+          "reqPerDay",
+          "daysMonth",
+          "batchToggle",
+          "customIn",
+          "customCache",
+          "customOut",
+        ].forEach((id) => {
+          $(id).addEventListener("input", () => {
+            if (id.startsWith("custom")) selectedModelId = "custom";
+            render();
+          });
+          $(id).addEventListener("change", render);
+        });
 
-$('applyTokens').addEventListener('click', () => {
-  const est = estimateTokens($('promptText').value);
-  if (est.tokens > 0) {
-    $('inputTokens').value = est.tokens;
-    render();
-  }
-});
+        $("promptText").addEventListener("input", () => {
+          const est = estimateTokens($("promptText").value);
+          $("tokenCountReadout").textContent = `${est.chars.toLocaleString("en-US")} chars · ${est.words.toLocaleString("en-US")} words · ~${est.tokens.toLocaleString("en-US")} est. tokens`;
+        });
 
-$('copyMd').addEventListener('click', async () => {
-  syncCustomModel();
-  const w = getWorkload();
-  const lines = [
-    `Toolyfi LLM API Cost Estimate (${w.monthlyReq.toLocaleString('en-US')} req/mo | ${w.inTok} in / ${w.outTok + w.reasonTok} out tokens)`,
-    ...MODELS.filter(m => m.id !== 'custom').map(m => {
-      const r = calcModel(m, w);
-      return `- ${m.name} (${m.provider}): ${fmtUsd(r.monthlyEff, 2)}/mo (${fmtUsd(r.per1k, 2)} per 1k req)`;
-    })
-  ].join('\n');
-  try {
-    await navigator.clipboard.writeText(lines);
-    $('copyMd').textContent = 'Copied';
-  } catch (e) {
-    $('copyMd').textContent = 'Copy manually';
-  }
-  setTimeout(() => { $('copyMd').textContent = 'Copy Summary'; }, 1800);
-});
+        $("applyTokens").addEventListener("click", () => {
+          const est = estimateTokens($("promptText").value);
+          if (est.tokens > 0) {
+            $("inputTokens").value = est.tokens;
+            render();
+            flashStatus(`Applied ~${est.tokens.toLocaleString("en-US")} estimated tokens to Input.`);
+          }
+        });
 
-$('exportCsv').addEventListener('click', () => {
-  syncCustomModel();
-  const w = getWorkload();
-  const rows = [
-    ['Model', 'Provider', 'Context', 'Input_USD_1M', 'Cached_USD_1M', 'Output_USD_1M', 'Cost_Per_1K_Req_USD', 'Monthly_USD']
-  ];
-  for (const m of MODELS) {
-    const r = calcModel(m, w);
-    rows.push([m.name, m.provider, m.ctx, m.input, m.cached, m.output, r.per1k.toFixed(4), r.monthlyEff.toFixed(2)]);
-  }
-  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'toolyfi-llm-api-cost-estimate.csv';
-  a.click();
-  URL.revokeObjectURL(url);
-});
+        $("copyMd").addEventListener("click", async () => {
+          syncCustomModel();
+          const w = getWorkload();
+          const lines = [
+            `Toolyfi LLM API Cost Estimate (${w.monthlyReq.toLocaleString("en-US")} req/mo | ${w.inTok} in / ${w.outTok + w.reasonTok} out tokens)`,
+            ...MODELS.filter((m) => m.id !== "custom").map((m) => {
+              const r = calcModel(m, w);
+              return `- ${m.name} (${m.provider}): ${fmtUsd(r.monthlyEff, 2)}/mo (${fmtUsd(r.per1k, 2)} per 1k req)`;
+            }),
+          ].join("\n");
+          try {
+            await navigator.clipboard.writeText(lines);
+            flashStatus("Copied comparison summary to clipboard.");
+          } catch (e) {
+            flashStatus("Clipboard blocked — please copy manually.");
+          }
+        });
 
-render();
-</script>
-</body>
+        $("exportCsv").addEventListener("click", () => {
+          syncCustomModel();
+          const w = getWorkload();
+          const rows = [
+            [
+              "Model",
+              "Provider",
+              "Context",
+              "Input_USD_1M",
+              "Cached_USD_1M",
+              "Output_USD_1M",
+              "Cost_Per_1K_Req_USD",
+              "Monthly_USD",
+              "Annual_USD",
+            ],
+          ];
+          for (const m of MODELS) {
+            const r = calcModel(m, w);
+            rows.push([
+              m.name,
+              m.provider,
+              m.ctx,
+              m.input,
+              m.cached,
+              m.output,
+              r.per1k.toFixed(4),
+              r.monthlyEff.toFixed(2),
+              r.annualEff.toFixed(2),
+            ]);
+          }
+          const csv = rows
+            .map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(","))
+            .join("\n");
+          const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "toolyfi-llm-api-cost-estimate.csv";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          flashStatus("Downloaded toolyfi-llm-api-cost-estimate.csv.");
+        });
+
+        render();
+      })();
+    </script>
+
+    <script src="/toolyfi-brand.js" defer data-toolyfi-brand="1"></script>
+    <script src="/pwa-register.js" defer></script>
+  </body>
 </html>
