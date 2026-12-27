@@ -32,7 +32,7 @@
     { name: "Base64 Encoder",          desc: "Encode and decode Base64 strings easily.",              icon: "🔐", category: "converter",  href: "base64-encoder.html" },
 
     // TEXT TOOLS
-    { name: "Text Trimmer",            desc: "Remove extra spaces and format text.",                   icon: "✂️", category: "text",       href: "text-trimmer.html" },
+    { name: "Text Trimmer",            desc: "Remove spaces, fix PDF breaks, dedupe & strip HTML.",    icon: "✂️", category: "text",       href: "text-trimmer.html" },
     { name: "JSON Formatter",          desc: "Format and validate JSON instantly.",                    icon: "📊", category: "text",       href: "json-formatter.html" },
     { name: "Word Counter",            desc: "Count words, characters and sentences.",                 icon: "📝", category: "text",       href: "word-counter.html" },
     { name: "Case Converter",          desc: "Convert text to UPPER, lower, Title Case.",             icon: "🔡", category: "text",       href: "case-converter.html" },
