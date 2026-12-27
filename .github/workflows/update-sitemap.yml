@@ -1,0 +1,52 @@
+name: Auto Update Sitemap
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "**/*.html"
+      - "scripts/url-registry.json"
+      - "scripts/generate-sitemaps.js"
+      - "sitemap.js"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-update-sitemap
+  cancel-in-progress: false
+
+jobs:
+  update-sitemap:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository with full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Regenerate sitemap.xml from Git history
+        run: node sitemap.js --use-git
+
+      - name: Run SEO validation checks
+        run: node scripts/seo-check.js
+
+      - name: Commit updated sitemap if changed
+        run: |
+          if [ -n "$(git status --porcelain sitemap.xml 15-Seconds-For-ALLAH/sitemap.xml scripts/sitemap-cache.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add sitemap.xml 15-Seconds-For-ALLAH/sitemap.xml scripts/sitemap-cache.json
+            git commit -m "chore(seo): auto-update sitemap.xml lastmod [skip ci]"
+            git push
+          else
+            echo "Sitemap already up to date."
+          fi
