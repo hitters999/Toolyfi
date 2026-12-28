@@ -161,12 +161,14 @@ function generate(options = {}) {
   const today = new Date().toISOString().slice(0, 10);
 
   const existingMain = readExistingLastmod(path.join(ROOT, 'sitemap.xml'));
+  const existingPtbr = readExistingLastmod(path.join(ROOT, 'pt-br', 'sitemap.xml'));
   const existingSub = readExistingLastmod(path.join(ROOT, '15-Seconds-For-ALLAH', 'sitemap.xml'));
   const prevCache = readCache();
   const nextCache = {};
 
   const htmlFiles = walkHtml(ROOT).sort();
   const mainUrls = [];
+  const ptbrUrls = [];
   const subUrls = [];
   let updatedCount = 0;
 
@@ -198,7 +200,11 @@ function generate(options = {}) {
 
     const currentHash = hashContent(html);
     const prevEntry = prevCache[expectedLoc];
-    const existingDate = existingMain.get(expectedLoc) || existingSub.get(expectedLoc) || null;
+    const existingDate =
+      existingMain.get(expectedLoc) ||
+      existingPtbr.get(expectedLoc) ||
+      existingSub.get(expectedLoc) ||
+      null;
     const isForcedTouch = touchSet.has(rel) || touchSet.has(urlPath.replace(/^\//, ''));
 
     let lastmod;
@@ -241,15 +247,24 @@ function generate(options = {}) {
     nextCache[expectedLoc] = { hash: currentHash, lastmod };
 
     const item = { loc: expectedLoc, lastmod, urlPath };
-    mainUrls.push(item);
-    if (urlPath.startsWith('/15-Seconds-For-ALLAH/')) {
-      subUrls.push(item);
+    if (urlPath.startsWith('/pt-br/')) {
+      ptbrUrls.push(item);
+    } else {
+      mainUrls.push(item);
+      if (urlPath.startsWith('/15-Seconds-For-ALLAH/')) {
+        subUrls.push(item);
+      }
     }
   }
 
   mainUrls.sort((a, b) => {
     if (a.urlPath === '/') return -1;
     if (b.urlPath === '/') return 1;
+    return a.loc.localeCompare(b.loc);
+  });
+  ptbrUrls.sort((a, b) => {
+    if (a.urlPath === '/pt-br/') return -1;
+    if (b.urlPath === '/pt-br/') return 1;
     return a.loc.localeCompare(b.loc);
   });
   subUrls.sort((a, b) => {
@@ -270,14 +285,16 @@ function generate(options = {}) {
       ''
     ].join('\n');
 
+  fs.mkdirSync(path.join(ROOT, 'pt-br'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), renderXml(mainUrls), 'utf8');
+  fs.writeFileSync(path.join(ROOT, 'pt-br', 'sitemap.xml'), renderXml(ptbrUrls), 'utf8');
   fs.writeFileSync(path.join(ROOT, '15-Seconds-For-ALLAH', 'sitemap.xml'), renderXml(subUrls), 'utf8');
   writeCache(nextCache);
 
   console.log(
-    `Generated sitemap.xml (${mainUrls.length} URLs, ${updatedCount} new/updated lastmod) and 15-Seconds-For-ALLAH/sitemap.xml (${subUrls.length} URLs).`
+    `Generated sitemap.xml (${mainUrls.length} EN URLs), pt-br/sitemap.xml (${ptbrUrls.length} PT-BR URLs), and 15-Seconds-For-ALLAH/sitemap.xml (${subUrls.length} URLs) — ${updatedCount} new/updated lastmod.`
   );
-  return { total: mainUrls.length, updated: updatedCount, subTotal: subUrls.length };
+  return { total: mainUrls.length + ptbrUrls.length, mainTotal: mainUrls.length, ptbrTotal: ptbrUrls.length, updated: updatedCount, subTotal: subUrls.length };
 }
 
 if (require.main === module) {

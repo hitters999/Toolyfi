@@ -1046,7 +1046,25 @@
         }
       }
     </style>
-  </head>
+  <style id="tf-ai-cluster-style">
+.tf-ai-cluster{width:min(1160px,calc(100% - 32px));margin:48px auto 32px;padding:24px;background:#fffdf9;border:1px solid #e2dad0;border-radius:10px;color:#172437;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-sizing:border-box}
+.tf-ai-cluster *{box-sizing:border-box}
+.tf-ai-cluster-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #ebe3d9}
+.tf-ai-cluster-head h2{margin:0;font-size:1.15rem;line-height:1.3;font-weight:700;letter-spacing:-0.015em;color:#172437}
+.tf-ai-cluster-head p{margin:4px 0 0;font-size:0.875rem;color:#55606e}
+.tf-ai-cluster-hub{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid #172437;border-radius:6px;color:#172437;font-size:0.84rem;font-weight:600;text-decoration:none;white-space:nowrap;transition:background-color .15s ease,color .15s ease}
+.tf-ai-cluster-hub:hover{background:#172437;color:#fffdf9}
+.tf-ai-cluster-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
+.tf-ai-cluster-link{display:flex;flex-direction:column;justify-content:center;min-height:54px;padding:10px 12px;background:#faf8f4;border:1px solid #e8e0d6;border-radius:6px;text-decoration:none;color:#172437;transition:border-color .15s ease,background-color .15s ease}
+.tf-ai-cluster-link strong{font-size:0.875rem;font-weight:600;line-height:1.25;color:#172437}
+.tf-ai-cluster-link span{font-size:0.78rem;line-height:1.3;color:#5c6673;margin-top:2px}
+.tf-ai-cluster-link:hover{border-color:#c9503b;background:#fffaf7}
+.tf-ai-cluster-link[aria-current="page"]{background:#fdf1ee;border-color:#c9503b}
+.tf-ai-cluster-link[aria-current="page"] strong{color:#a93c28}
+@media (max-width:600px){.tf-ai-cluster{width:calc(100% - 24px);padding:18px 16px;margin:36px auto 24px}.tf-ai-cluster-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tf-ai-cluster-link{padding:9px 10px}}
+@media (max-width:420px){.tf-ai-cluster-grid{grid-template-columns:1fr}}
+</style>
+</head>
   <body>
     <main class="page-shell">
       <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -1545,7 +1563,32 @@
       </section>
     </main>
 
-    <footer class="site-footer">
+    
+<nav class="tf-ai-cluster" id="tf-ai-cluster-nav" aria-label="AI and LLM workflow cluster">
+  <div class="tf-ai-cluster-head">
+    <div>
+      <h2>AI, LLM &amp; Agent Workflow Cluster</h2>
+      <p>Browser-local tools designed to work together across pricing, hardware sizing, configs, and RAG prep.</p>
+    </div>
+    <a class="tf-ai-cluster-hub" href="/">AI &amp; Dev Hub →</a>
+  </div>
+  <div class="tf-ai-cluster-grid">
+    <a class="tf-ai-cluster-link" href="/llm-api-cost-calculator.html"><strong>LLM API Cost Calculator</strong><span>Token, caching & batch pricing</span></a>
+    <a class="tf-ai-cluster-link" href="/llm-vram-calculator.html" aria-current="page"><strong>LLM VRAM Calculator</strong><span>GPU & Mac memory for GGUF</span></a>
+    <a class="tf-ai-cluster-link" href="/llms-txt-generator.html"><strong>llms.txt Generator</strong><span>AI crawler index builder</span></a>
+    <a class="tf-ai-cluster-link" href="/mcp-config-generator.html"><strong>MCP Config Generator</strong><span>Claude, Cursor & VS Code JSON</span></a>
+    <a class="tf-ai-cluster-link" href="/agents-md-generator.html"><strong>AGENTS.md Generator</strong><span>Repo specs & .mdc rules</span></a>
+    <a class="tf-ai-cluster-link" href="/json-to-toon.html"><strong>JSON to TOON Converter</strong><span>Compact LLM token format</span></a>
+    <a class="tf-ai-cluster-link" href="/rag-text-chunker.html"><strong>RAG Text Chunker</strong><span>Recursive & Markdown splits</span></a>
+    <a class="tf-ai-cluster-link" href="/pdf-to-markdown-converter.html"><strong>PDF to Markdown</strong><span>Structured docs for LLMs</span></a>
+    <a class="tf-ai-cluster-link" href="/prompt-generator.html"><strong>Prompt Generator</strong><span>Structured prompt builder</span></a>
+    <a class="tf-ai-cluster-link" href="/ai-assistant.html"><strong>AI Assistant</strong><span>Draft copy & SEO outlines</span></a>
+    <a class="tf-ai-cluster-link" href="/ai-image-generator.html"><strong>AI Image Generator</strong><span>Flux & Turbo visual studio</span></a>
+    <a class="tf-ai-cluster-link" href="/ai-text-detector.html"><strong>AI Text Detector</strong><span>Sentence-level text scan</span></a>
+    <a class="tf-ai-cluster-link" href="/ai-tool-finder.html"><strong>AI Tool Finder</strong><span>Match tasks to AI workflows</span></a>
+  </div>
+</nav>
+<footer class="site-footer">
       <div class="footer-inner">
         <span>© 2026 Toolyfi — Reference estimator for Ollama, llama.cpp, and vLLM.</span>
         <div class="footer-links">

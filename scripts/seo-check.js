@@ -116,6 +116,9 @@ async function main() {
   if (!robotsTxt.includes('Sitemap: https://toolyfi.com/sitemap.xml')) {
     fail('robots.txt missing main sitemap declaration');
   }
+  if (!robotsTxt.includes('Sitemap: https://toolyfi.com/pt-br/sitemap.xml')) {
+    fail('robots.txt missing PT-BR sitemap declaration');
+  }
 
   // 3. Scan HTML files
   const htmlFiles = walkHtml(ROOT).sort();
@@ -220,8 +223,17 @@ async function main() {
   const redirectKeys = new Set(Object.keys(REDIRECTS));
   const goneKeys = new Set(GONE_LIST);
   const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const ptbrHubPath = path.join(ROOT, 'pt-br', 'index.html');
+  const ptbrHubHtml = fs.existsSync(ptbrHubPath) ? fs.readFileSync(ptbrHubPath, 'utf8') : '';
   for (const { rel, urlPath, html } of indexablePages) {
-    if (urlPath !== '/' && !urlPath.startsWith('/15-Seconds-For-ALLAH/')) {
+    if (urlPath.startsWith('/pt-br/')) {
+      if (urlPath !== '/pt-br/') {
+        const ptRel = urlPath.replace(/^\/pt-br\//, '');
+        if (!ptbrHubHtml.includes(urlPath) && !ptbrHubHtml.includes(ptRel)) {
+          fail(`Orphan risk: pt-br/index.html does not link to PT-BR page ${rel}`);
+        }
+      }
+    } else if (urlPath !== '/' && !urlPath.startsWith('/15-Seconds-For-ALLAH/')) {
       const relUrlPath = urlPath.replace(/^\//, '');
       if (!indexHtml.includes(rel) && !indexHtml.includes(urlPath) && !indexHtml.includes(relUrlPath)) {
         fail(`Orphan risk: index.html does not link to indexable page ${rel}`);
@@ -267,17 +279,36 @@ async function main() {
     if (jsTxt.includes('bg.toolyfi.com')) fail(`Dead bg.toolyfi.com reference in ${jsFile}`);
   }
 
-  // 6. Verify sitemap.xml and 15-Seconds-For-ALLAH/sitemap.xml exact match
+  // 6. Verify sitemap.xml (English), pt-br/sitemap.xml, and 15-Seconds-For-ALLAH/sitemap.xml exact match
   const mainXml = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
   const mainLocs = [...mainXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1].trim());
   if (new Set(mainLocs).size !== mainLocs.length) fail('Duplicate <loc> entries in sitemap.xml');
   const mainLocSet = new Set(mainLocs);
-  for (const p of indexableUrlPaths) {
-    if (!mainLocSet.has(`${ORIGIN}${p}`)) fail(`Indexable page missing from sitemap.xml: ${ORIGIN}${p}`);
+  const expectedMain = [...indexableUrlPaths].filter((p) => !p.startsWith('/pt-br/'));
+  for (const p of expectedMain) {
+    if (!mainLocSet.has(`${ORIGIN}${p}`)) fail(`Indexable EN page missing from sitemap.xml: ${ORIGIN}${p}`);
   }
   for (const loc of mainLocs) {
     const p = loc.replace(ORIGIN, '');
+    if (p.startsWith('/pt-br/')) fail(`PT-BR URL should live in pt-br/sitemap.xml, not sitemap.xml: ${loc}`);
     if (!indexableUrlPaths.has(p)) fail(`Non-indexable/invalid URL present in sitemap.xml: ${loc}`);
+  }
+
+  const ptbrSitemapPath = path.join(ROOT, 'pt-br', 'sitemap.xml');
+  if (!fs.existsSync(ptbrSitemapPath)) fail('Missing /pt-br/sitemap.xml');
+  const ptbrXml = fs.existsSync(ptbrSitemapPath) ? fs.readFileSync(ptbrSitemapPath, 'utf8') : '';
+  const ptbrLocs = [...ptbrXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1].trim());
+  if (new Set(ptbrLocs).size !== ptbrLocs.length) fail('Duplicate <loc> entries in pt-br/sitemap.xml');
+  const ptbrLocSet = new Set(ptbrLocs);
+  const expectedPtbr = [...indexableUrlPaths].filter((p) => p.startsWith('/pt-br/'));
+  for (const p of expectedPtbr) {
+    if (!ptbrLocSet.has(`${ORIGIN}${p}`)) fail(`Indexable PT-BR page missing from pt-br/sitemap.xml: ${ORIGIN}${p}`);
+  }
+  for (const loc of ptbrLocs) {
+    const p = loc.replace(ORIGIN, '');
+    if (!p.startsWith('/pt-br/') || !indexableUrlPaths.has(p)) {
+      fail(`Non-PT-BR or invalid URL present in pt-br/sitemap.xml: ${loc}`);
+    }
   }
 
   const subXml = fs.readFileSync(path.join(ROOT, '15-Seconds-For-ALLAH', 'sitemap.xml'), 'utf8');
@@ -305,8 +336,8 @@ async function main() {
   try {
     const port = server.address().port;
 
-    // Test every sitemap URL returns 200
-    for (const loc of mainLocs) {
+    // Test every EN & PT-BR sitemap URL returns 200
+    for (const loc of [...mainLocs, ...ptbrLocs]) {
       const p = loc.replace(ORIGIN, '') || '/';
       const res = await httpRequest(port, p);
       if (res.status !== 200) fail(`Live HTTP ${res.status} (expected 200) for sitemap URL ${p}`);
