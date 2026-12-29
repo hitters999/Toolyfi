@@ -3,18 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Sales Tax Calculator 2026 | US Tax Rates & Totals</title>
+    <title>Sales Tax Calculator – Add, Remove and Reverse Sales Tax</title>
     <meta
       name="description"
-      content="Calculate US sales tax, add tax to a price, or reverse a tax-inclusive total with this free 2026 calculator. Get a clear breakdown in seconds. Try it."
+      content="Free US sales tax calculator: add tax to a price, remove included tax (reverse sales tax), or find a tax rate with worked USD examples in your browser."
     />
     <link rel="canonical" href="https://toolyfi.com/sales-tax-calculator.html" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Toolyfi" />
-    <meta property="og:title" content="Sales Tax Calculator: Add, Reverse & Find Rate | Toolyfi" />
+    <meta property="og:title" content="Sales Tax Calculator – Add, Remove and Reverse Sales Tax" />
     <meta
       property="og:description"
-      content="Use your confirmed rate with clear pre-tax and tax-inclusive modes."
+      content="Add tax to a pre-tax price, remove included sales tax (reverse tax), or find a rate from known amounts with worked USD examples."
     />
     <meta property="og:url" content="https://toolyfi.com/sales-tax-calculator.html" />
     <meta
@@ -270,6 +270,74 @@
         font-size: 0.64rem;
         font-weight: 800;
       }
+      .mode-overview {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 8px;
+      }
+      .mode-card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        padding: 18px 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 8px;
+        text-align: left;
+        color: var(--ink);
+        font: inherit;
+        cursor: pointer;
+        transition: border-color 140ms ease, transform 140ms ease;
+      }
+      .mode-card:hover {
+        border-color: var(--coral);
+        transform: translateY(-2px);
+      }
+      .mode-card .mode-kicker {
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--coral);
+      }
+      .mode-card strong {
+        font: 700 1.15rem/1.2 Fraunces, serif;
+        color: var(--ink);
+      }
+      .mode-card .mode-desc {
+        margin: 0;
+        font-size: 0.84rem;
+        color: var(--muted);
+      }
+      .mode-card .mode-example {
+        margin-top: 4px;
+        padding-top: 10px;
+        border-top: 1px solid var(--line);
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .result-actions {
+        margin-top: 12px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .copy-btn {
+        border: 1px solid var(--ink);
+        background: #fff;
+        color: var(--ink);
+        padding: 9px 14px;
+        font: 800 0.76rem inherit;
+        cursor: pointer;
+      }
+      .copy-btn.copied {
+        background: #166534;
+        border-color: #166534;
+        color: #fff;
+      }
       .calc-wrap {
         background: var(--deep);
         color: #fff;
@@ -519,6 +587,9 @@
         letter-spacing: 0.08em;
       }
       @media (max-width: 800px) {
+        .mode-overview {
+          grid-template-columns: 1fr;
+        }
         .page {
           padding: 26px 18px 62px;
         }
@@ -555,8 +626,8 @@
     <link rel="apple-touch-icon" href="/images/pwa-icon-192.png">
   <link rel="stylesheet" href="/cross-marked-theme.css">
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Sales Tax Calculator 2026 | US Tax Rates &amp; Totals" />
-    <meta name="twitter:description" content="Calculate US sales tax, add tax to a price, or reverse a tax-inclusive total with this free 2026 calculator. Get a clear breakdown in seconds. Try it." />
+    <meta name="twitter:title" content="Sales Tax Calculator – Add, Remove and Reverse Sales Tax" />
+    <meta name="twitter:description" content="Add tax to a pre-tax price, remove included sales tax (reverse tax), or find a rate from known amounts with worked USD examples." />
     <meta name="twitter:image" content="https://toolyfi.com/images/toolyfi-sales-tax-calculator-hero.webp" />
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y3ETYH2QF0"></script>
@@ -584,18 +655,19 @@
       <section class="hero">
         <div>
           <div class="eyebrow">Tax arithmetic, made inspectable</div>
-          <h1>Free US Sales Tax Calculator 2026</h1>
+          <h1>Sales Tax Calculator: <em>Add, Remove &amp; Reverse</em></h1>
           <p>
-            Add tax to a pre-tax price, reverse a tax-inclusive total, or find a rate from amounts
-            you enter. Toolyfi shows the calculation and never guesses your rate.
+            Add sales tax to a pre-tax price, remove included tax from a total (reverse sales tax),
+            or find the rate from known USD amounts. Enter your confirmed rate—Toolyfi shows the
+            exact formula in your browser.
           </p>
           <div class="buttons">
             <a class="button primary" href="#calculator">Open calculator</a
             ><a class="button" href="#guide">Read the formulas</a>
           </div>
           <div class="facts">
-            <span>Runs in your browser</span><span>Your rate, your input</span
-            ><span>Formula shown</span>
+            <span>Runs in your browser</span><span>Your confirmed rate</span
+            ><span>3 modes + formula shown</span>
           </div>
         </div>
         <figure class="hero-art">
@@ -608,6 +680,38 @@
           />
           <figcaption>Inclusive is not exclusive</figcaption>
         </figure>
+        <div class="mode-overview" aria-label="Supported sales tax modes and worked USD examples">
+          <button class="mode-card" type="button" data-quick-mode="add">
+            <span class="mode-kicker">Mode 1 · Add Tax</span>
+            <strong>Add tax to a pre-tax price</strong>
+            <p class="mode-desc">
+              Start with a tax-exclusive price and apply your confirmed sales tax percentage.
+            </p>
+            <div class="mode-example">
+              Example: $70.00 + 6.5% tax = $4.55 tax → <strong>$74.55 total</strong>
+            </div>
+          </button>
+          <button class="mode-card" type="button" data-quick-mode="reverse">
+            <span class="mode-kicker">Mode 2 · Remove / Reverse Tax</span>
+            <strong>Remove included tax from a total</strong>
+            <p class="mode-desc">
+              Divide a tax-inclusive receipt total by (1 + rate) to separate pre-tax price and tax.
+            </p>
+            <div class="mode-example">
+              Example: $108.00 total ÷ 1.08 (8%) = <strong>$100.00 pre-tax</strong> ($8.00 tax)
+            </div>
+          </button>
+          <button class="mode-card" type="button" data-quick-mode="rate">
+            <span class="mode-kicker">Mode 3 · Find Rate</span>
+            <strong>Calculate rate from known tax</strong>
+            <p class="mode-desc">
+              Enter a pre-tax price and known USD tax amount to derive the implied tax percentage.
+            </p>
+            <div class="mode-example">
+              Example: $4.55 tax ÷ $70.00 price × 100 = <strong>6.5% rate</strong> ($74.55 total)
+            </div>
+          </button>
+        </div>
       </section>
     </main>
     <section class="calc-wrap" id="calculator">
@@ -682,6 +786,9 @@
             <div><span>Rate</span><b id="rate-result">—</b></div>
           </div>
           <div id="formula" class="formula">Enter values to see the arithmetic method.</div>
+          <div class="result-actions">
+            <button type="button" class="copy-btn" id="copy-result">Copy calculation</button>
+          </div>
         </section>
       </div>
     </section>
@@ -1178,24 +1285,88 @@
           $("formula").textContent =
             `${money(amount)} ÷ (1 + ${decimal}) = ${money(pretax)}; ${money(amount)} − ${money(pretax)} = ${money(tax)} tax.`;
         }
+        const trackEvent = (name, params) => {
+          if (typeof window.gtag === "function") {
+            window.gtag("event", name, params);
+          }
+        };
+        let runTimer = 0;
+        const scheduleToolRun = (trigger) => {
+          clearTimeout(runTimer);
+          runTimer = setTimeout(() => {
+            trackEvent("tool_run", {
+              tool_name: "sales_tax_calculator",
+              calc_mode: mode,
+              trigger: trigger || "input",
+            });
+          }, 800);
+        };
+        const switchMode = (nextMode, shouldScroll) => {
+          mode = nextMode;
+          document
+            .querySelectorAll(".mode")
+            .forEach((item) => item.classList.toggle("active", item.dataset.mode === mode));
+          const f = fields[mode];
+          $("amount-label").textContent = f.label;
+          $("amount-hint").textContent = f.hint;
+          $("amount").value = f.amount;
+          $("rate-field").hidden = mode === "rate";
+          $("tax-field").hidden = mode !== "rate";
+          if (mode === "rate") $("known-tax").value = f.tax;
+          else $("rate").value = f.rate;
+          calculate();
+          if (shouldScroll) {
+            const target = $("calculator");
+            if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        };
         document.querySelectorAll(".mode").forEach((button) =>
           button.addEventListener("click", () => {
-            mode = button.dataset.mode;
-            document
-              .querySelectorAll(".mode")
-              .forEach((item) => item.classList.toggle("active", item === button));
-            const f = fields[mode];
-            $("amount-label").textContent = f.label;
-            $("amount-hint").textContent = f.hint;
-            $("amount").value = f.amount;
-            $("rate-field").hidden = mode === "rate";
-            $("tax-field").hidden = mode !== "rate";
-            if (mode === "rate") $("known-tax").value = f.tax;
-            else $("rate").value = f.rate;
-            calculate();
+            switchMode(button.dataset.mode, false);
+            scheduleToolRun("mode_tab");
           }),
         );
-        ["amount", "rate", "known-tax"].forEach((id) => $(id).addEventListener("input", calculate));
+        document.querySelectorAll("[data-quick-mode]").forEach((card) =>
+          card.addEventListener("click", () => {
+            switchMode(card.dataset.quickMode, true);
+            trackEvent("tool_run", {
+              tool_name: "sales_tax_calculator",
+              calc_mode: mode,
+              trigger: "worked_example",
+            });
+          }),
+        );
+        ["amount", "rate", "known-tax"].forEach((id) =>
+          $(id).addEventListener("input", () => {
+            calculate();
+            scheduleToolRun("input");
+          }),
+        );
+        $("copy-result").addEventListener("click", async () => {
+          const text = [
+            "Toolyfi Sales Tax Calculator (" + mode + ")",
+            "Pre-tax price: " + $("pretax").textContent,
+            "Tax amount: " + $("tax").textContent,
+            "Tax-inclusive total: " + $("total").textContent,
+            "Rate: " + $("rate-result").textContent,
+            "Formula: " + $("formula").textContent,
+          ].join("\n");
+          try {
+            await navigator.clipboard.writeText(text);
+            $("copy-result").textContent = "Copied";
+            $("copy-result").classList.add("copied");
+            trackEvent("copy_result", {
+              tool_name: "sales_tax_calculator",
+              calc_mode: mode,
+            });
+          } catch (e) {
+            $("copy-result").textContent = "Copy failed";
+          }
+          setTimeout(() => {
+            $("copy-result").textContent = "Copy calculation";
+            $("copy-result").classList.remove("copied");
+          }, 1800);
+        });
         calculate();
       })();
     </script>

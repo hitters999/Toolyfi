@@ -40,7 +40,7 @@
       "operatingSystem": "Any",
       "inLanguage": "pt-BR",
       "image": "https://toolyfi.com/images/toolyfi-enjoei-taxas-hero.webp",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-29",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
       "publisher": { "@type": "Organization", "name": "Toolyfi", "url": "https://toolyfi.com/" }
     },
@@ -382,11 +382,11 @@ html.js-anim .reveal.delay-3{transition-delay:.21s}
       <h1 class="serif">Taxa <em>Enjoei 2026</em>: tabela completa e calculadora de lucro</h1>
       <p>Compare na hora as <strong>9 faixas oficiais de tarifa fixa</strong> do Enjoei nos modos <strong>Grátis (0%)</strong>, <strong>Clássico (12%)</strong> e <strong>Turbinado (18%)</strong>, inclua o <strong>Envio Protegido</strong> e a taxa de saque do Enjugrana e descubra o preço ideal para vender sem prejuízo.</p>
       <div class="meta-line">
-        <span>Atualizado em dezembro de 2026</span>
+        <span>Atualizado em 29/12/2026</span>
+        <span aria-hidden="true">·</span>
+        <span>Fonte: Central de Ajuda Enjoei</span>
         <span aria-hidden="true">·</span>
         <span>9 faixas oficiais</span>
-        <span aria-hidden="true">·</span>
-        <span>Calculadora reversa</span>
         <span aria-hidden="true">·</span>
         <span>100% no navegador</span>
       </div>
@@ -425,7 +425,7 @@ html.js-anim .reveal.delay-3{transition-delay:.21s}
 
   <div class="note">
     <div class="wrap">
-      <b>Transparência sobre tarifas:</b> as 9 faixas pré-carregadas seguem a estrutura de referência pública do Enjoei para Clássico, Turbinado e Modo Grátis. Como percentuais podem variar por campanha, categoria ou conta, <b>todos os campos continuam editáveis</b>.
+      <b>Regras conferidas em 29/12/2026 (Central de Ajuda Enjoei):</b> as 9 faixas pré-carregadas seguem a estrutura pública do Enjoei para Clássico, Turbinado e Modo Grátis. Como percentuais podem variar por campanha, categoria ou conta, <b>todos os campos continuam editáveis</b>.
     </div>
   </div>
 
@@ -708,12 +708,24 @@ html.js-anim .reveal.delay-3{transition-delay:.21s}
       <h3 class="serif" style="margin-top:34px">Ferramentas gratuitas para brechós e lojistas</h3>
       <div class="related-links">
         <a class="related-card" href="../calculadora-shopee/">
-          <strong>Calculadora Shopee 2026</strong>
-          <span>Compare comissão padrão, Frete Grátis e lucro líquido.</span>
+          <strong>Calculadora de Taxas da Shopee</strong>
+          <span>Compare comissão 14%–20%, tarifa fixa e lucro líquido.</span>
+        </a>
+        <a class="related-card" href="../calculadora-amazon/">
+          <strong>Calculadora de Tarifas Amazon</strong>
+          <span>Simule FBA, DBA, envio próprio e ACOS máximo.</span>
+        </a>
+        <a class="related-card" href="../calculadora-ifood/">
+          <strong>Calculadora de Taxas iFood</strong>
+          <span>Compare Plano Básico (12%) vs Entrega (23%) e markup divisor.</span>
         </a>
         <a class="related-card" href="../calculadora-shein/">
           <strong>Calculadora Shein Brasil</strong>
           <span>Simule comissão de moda e frete SFS por peso.</span>
+        </a>
+        <a class="related-card" href="../calculadora-mercado-livre/">
+          <strong>Calculadora Mercado Livre</strong>
+          <span>Simule tarifas Clássico, Premium e frete grátis.</span>
         </a>
         <a class="related-card" href="../gerador-tabela-medidas/">
           <strong>Gerador de Tabela de Medidas</strong>
@@ -726,18 +738,6 @@ html.js-anim .reveal.delay-3{transition-delay:.21s}
         <a class="related-card" href="../cortador-etiqueta-envio/">
           <strong>Cortador de Etiqueta PDF</strong>
           <span>Recorte e organize etiquetas térmicas e A4 grátis.</span>
-        </a>
-        <a class="related-card" href="../calculadora-mercado-livre/">
-          <strong>Calculadora Mercado Livre</strong>
-          <span>Simule tarifas Clássico, Premium e frete grátis.</span>
-        </a>
-        <a class="related-card" href="../foto-mercado-livre-1200x1200/">
-          <strong>Foto 1200×1200 Fundo Branco</strong>
-          <span>Ajuste fotos de peças no formato ideal de marketplace.</span>
-        </a>
-        <a class="related-card" href="../gerador-recibo-mei/">
-          <strong>Gerador de Recibo MEI</strong>
-          <span>Emita recibos profissionais em PDF com valor por extenso.</span>
         </a>
       </div>
     </div>
@@ -1134,6 +1134,23 @@ function initScrollEffects() {
   targets.forEach(el => io.observe(el));
 }
 
+function trackEvent(name, params) {
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', name, params);
+  }
+}
+let runTimer = 0;
+function scheduleToolRun(trigger) {
+  clearTimeout(runTimer);
+  runTimer = setTimeout(() => {
+    trackEvent('tool_run', {
+      tool_name: 'calculadora_enjoei_2026',
+      calc_mode: activeMode,
+      trigger: trigger || 'input'
+    });
+  }, 800);
+}
+
 document.querySelectorAll('.tabs button').forEach(btn => {
   btn.addEventListener('click', () => {
     activeMode = btn.dataset.mode;
@@ -1144,26 +1161,40 @@ document.querySelectorAll('.tabs button').forEach(btn => {
       $('fixedFee').value = fmtInput(getOfficialFixed(val('price'), activeMode));
     }
     render();
+    scheduleToolRun('mode_tab');
   });
 });
 
 window.addEventListener('resize', updateTabThumb, { passive: true });
 
 ['price','cost','other','tax','targetMargin'].forEach(id => {
-  $(id).addEventListener('input', render);
+  $(id).addEventListener('input', () => {
+    render();
+    scheduleToolRun('input');
+  });
 });
 ['commRate','fixedFee'].forEach(id => {
   $(id).addEventListener('input', () => {
     $('autoTier').checked = false;
     render();
+    scheduleToolRun('manual_override');
   });
 });
 ['autoTier','envioProtegido','taxaSaque'].forEach(id => {
-  $(id).addEventListener('change', render);
+  $(id).addEventListener('change', () => {
+    render();
+    scheduleToolRun('option_toggle');
+  });
 });
 ['desiredAmount','desiredBase','desiredEnvio'].forEach(id => {
-  $(id).addEventListener('input', renderReverse);
-  $(id).addEventListener('change', renderReverse);
+  $(id).addEventListener('input', () => {
+    renderReverse();
+    scheduleToolRun('reverse_calc');
+  });
+  $(id).addEventListener('change', () => {
+    renderReverse();
+    scheduleToolRun('reverse_calc');
+  });
 });
 
 $('copy').addEventListener('click', async () => {
@@ -1181,6 +1212,10 @@ $('copy').addEventListener('click', async () => {
     await navigator.clipboard.writeText(summary);
     $('copy').textContent = 'Resumo copiado ✓';
     $('copy').classList.add('copied');
+    trackEvent('copy_result', {
+      tool_name: 'calculadora_enjoei_2026',
+      calc_mode: activeMode
+    });
   } catch (e) {
     $('copy').textContent = 'Copie manualmente';
   }
@@ -1190,7 +1225,14 @@ $('copy').addEventListener('click', async () => {
   }, 1800);
 });
 
-$('print').addEventListener('click', () => window.print());
+$('print').addEventListener('click', () => {
+  trackEvent('file_download', {
+    tool_name: 'calculadora_enjoei_2026',
+    file_extension: 'pdf',
+    method: 'print_dialog'
+  });
+  window.print();
+});
 
 $('reset').addEventListener('click', () => {
   activeMode = 'classico';

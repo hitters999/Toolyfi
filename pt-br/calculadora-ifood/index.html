@@ -217,9 +217,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-con
       <h1 class="serif">Calculadora de <em>taxas iFood 2026</em>: preço ideal e lucro</h1>
       <p>Simule a comissão do Plano Básico (12%) ou Plano Entrega (23%), taxa de pagamento online (3,2%), antecipação e custo de embalagem para descobrir exatamente por quanto vender seu prato sem perder margem.</p>
       <div class="meta-line">
-        <span>Grátis e sem cadastro</span>
+        <span>Atualizado em 29/12/2026</span>
         <span aria-hidden="true">·</span>
-        <span>Markup divisor real</span>
+        <span>Fonte: Portal do Parceiro iFood</span>
         <span aria-hidden="true">·</span>
         <span>Básico vs Entrega Parceira</span>
         <span aria-hidden="true">·</span>
@@ -230,7 +230,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-con
 
   <div class="note">
     <div class="wrap">
-      <b>Transparência de cálculo:</b> a comissão do iFood incide sobre o valor total cobrado no aplicativo, não sobre o preço de balcão. Os percentuais iniciais seguem a tabela pública padrão e são totalmente editáveis conforme seu contrato no Portal do Parceiro.
+      <b>Regras conferidas em 29/12/2026 (Portal do Parceiro iFood):</b> a comissão do iFood incide sobre o valor total cobrado no aplicativo, não sobre o preço de balcão. Os percentuais iniciais seguem os planos públicos padrão (12% Básico / 23% Entrega + 3,2% pagamento online) e são totalmente editáveis conforme seu contrato.
     </div>
   </div>
 
@@ -318,19 +318,45 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-con
         <li><strong>Fórmula exata:</strong> <code>Preço iFood = (Valor Balcão + Embalagem + Subsídio + Cupom) ÷ (1 − Soma das Taxas%)</code>.</li>
       </ul>
 
+      <h3 class="serif">Exemplo prático em R$: prato de R$ 40,00 no balcão + R$ 2,50 de embalagem</h3>
+      <p>Para empatar os <strong>R$ 42,50</strong> antes de impostos e CMV usando o markup divisor <code>Base ÷ (1 − Taxas%)</code> com pagamento online de 3,2%:</p>
+      <div class="scroll" style="margin:14px 0 22px">
+        <table>
+          <thead>
+            <tr><th>Plano iFood</th><th>Taxas totais no app</th><th>Preço ideal no iFood</th><th>Taxa retida</th><th>Repasse líquido</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Plano Básico (12% + 3,2%)</strong></td><td>15,2%</td><td><strong>R$ 50,12</strong></td><td>R$ 7,62</td><td>R$ 42,50</td></tr>
+            <tr><td><strong>Plano Entrega (23% + 3,2%)</strong></td><td>26,2%</td><td><strong>R$ 57,59</strong></td><td>R$ 15,09</td><td>R$ 42,50</td></tr>
+          </tbody>
+        </table>
+      </div>
+
       <h3 class="serif">Outras calculadoras de vendas no Toolyfi</h3>
       <div class="related-links">
+        <a class="related-card" href="../calculadora-shopee/">
+          <strong>Calculadora de Taxas da Shopee</strong>
+          <span>Calcule comissão 14%–20%, tarifa fixa por faixa e efeito degrau.</span>
+        </a>
+        <a class="related-card" href="../calculadora-amazon/">
+          <strong>Calculadora de Tarifas Amazon</strong>
+          <span>Compare FBA, DBA, envio próprio e ACOS de equilíbrio.</span>
+        </a>
+        <a class="related-card" href="../calculadora-enjoei/">
+          <strong>Calculadora de Taxas Enjoei</strong>
+          <span>Simule Clássico vs Turbinado nas 9 faixas e Envio Protegido.</span>
+        </a>
         <a class="related-card" href="../calculadora-magalu/">
           <strong>Calculadora Magalu 2026</strong>
           <span>Simule comissão por categoria, Magalu Entregas e antecipação.</span>
         </a>
-        <a class="related-card" href="../calculadora-shopee/">
-          <strong>Calculadora Shopee 2026</strong>
-          <span>Calcule comissão padrão, Frete Grátis e margem líquida.</span>
+        <a class="related-card" href="../calculadora-mercado-livre/">
+          <strong>Calculadora Mercado Livre</strong>
+          <span>Compare Anúncio Clássico vs Premium e tarifa dos R$ 79.</span>
         </a>
-        <a class="related-card" href="../calculadora-enjoei/">
-          <strong>Calculadora Enjoei 2026</strong>
-          <span>Simule Clássico vs Turbinado, tarifa fixa e Envio Protegido.</span>
+        <a class="related-card" href="../gerador-recibo-mei/">
+          <strong>Gerador de Recibo MEI</strong>
+          <span>Emita comprovantes em PDF direto no navegador.</span>
         </a>
       </div>
     </div>
@@ -466,12 +492,30 @@ function render() {
   ).join('');
 }
 
+function trackEvent(name, params) {
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', name, params);
+  }
+}
+let runTimer = 0;
+function scheduleToolRun(trigger) {
+  clearTimeout(runTimer);
+  runTimer = setTimeout(() => {
+    trackEvent('tool_run', {
+      tool_name: 'calculadora_ifood_2026',
+      calc_mode: activeMode,
+      trigger: trigger || 'input'
+    });
+  }, 800);
+}
+
 document.querySelectorAll('.tabs button').forEach(btn => {
   btn.addEventListener('click', () => {
     activeMode = btn.dataset.mode;
     document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
     $('commRate').value = activeMode === 'basico' ? '12' : '23';
     render();
+    scheduleToolRun('mode_tab');
   });
 });
 
@@ -480,11 +524,15 @@ document.querySelectorAll('.presets button[data-pay]').forEach(btn => {
     $('payFee').value = btn.dataset.pay.replace('.', ',');
     $('antFee').value = btn.dataset.ant.replace('.', ',');
     render();
+    scheduleToolRun('preset');
   });
 });
 
 ['balcao','commRate','payFee','antFee','packaging','deliverySub','coupon','cmv','tax'].forEach(id => {
-  $(id).addEventListener('input', render);
+  $(id).addEventListener('input', () => {
+    render();
+    scheduleToolRun('input');
+  });
 });
 
 $('copy').addEventListener('click', async () => {
@@ -499,6 +547,10 @@ $('copy').addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(summary);
     $('copy').textContent = 'Cálculo copiado';
+    trackEvent('copy_result', {
+      tool_name: 'calculadora_ifood_2026',
+      calc_mode: activeMode
+    });
   } catch (e) {
     $('copy').textContent = 'Copie manualmente';
   }
