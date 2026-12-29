@@ -3,39 +3,84 @@
   "base_url": "https://toolyfi.com",
   "tools": [
     {
+      "slug": "llm-api-cost-calculator",
+      "name": "LLM API Cost Calculator",
+      "url": "https://toolyfi.com/llm-api-cost-calculator.html",
+      "summary": "Estimate prompt tokens and compare OpenAI, Anthropic Claude, Google Gemini, and DeepSeek API, caching, and batch pricing locally.",
+      "keywords": ["llm api cost", "openai pricing calculator", "claude token cost", "gemini api cost", "prompt caching cost", "deepseek api cost", "llm token calculator"],
+      "answer_points": ["count both input and output tokens separately because output tokens cost 3x-5x more", "factor in prompt caching discounts for repeated system prompts or RAG context", "compare batch API pricing for asynchronous workloads before committing to one model"],
+      "sensitive_topic": false
+    },
+    {
+      "slug": "llm-vram-calculator",
+      "name": "LLM VRAM Calculator",
+      "url": "https://toolyfi.com/llm-vram-calculator.html",
+      "summary": "Estimate GPU, multi-GPU, and Apple Silicon unified memory VRAM for GGUF quantizations and KV cache context lengths.",
+      "keywords": ["llm vram calculator", "how much vram for llama", "gguf vram", "kv cache memory", "q4_k_m vram", "local llm gpu sizing", "ollama vram"],
+      "answer_points": ["account for both quantized model weights and KV cache growth at larger context windows", "keep 1-2 GB of VRAM headroom for CUDA/Metal runtime and OS display overhead", "use Q4_K_M or Q5_K_M when fitting larger models onto 12GB-24GB consumer GPUs"],
+      "sensitive_topic": false
+    },
+    {
+      "slug": "mcp-config-generator",
+      "name": "MCP Config Generator",
+      "url": "https://toolyfi.com/mcp-config-generator.html",
+      "summary": "Build and validate Model Context Protocol (mcpServers) JSON configurations for Claude Desktop, Cursor, VS Code, and Windsurf.",
+      "keywords": ["mcp config", "mcpServers json", "claude desktop mcp", "cursor mcp json", "model context protocol setup", "mcp server config"],
+      "answer_points": ["check whether the client expects mcpServers (Claude/Cursor) or servers inside mcp.json (VS Code)", "keep environment variables out of committed config files and use placeholders", "validate JSON syntax and absolute command paths before restarting the IDE"],
+      "sensitive_topic": false
+    },
+    {
+      "slug": "agents-md-generator",
+      "name": "AGENTS.md & CLAUDE.md Generator",
+      "url": "https://toolyfi.com/agents-md-generator.html",
+      "summary": "Generate lean AGENTS.md, CLAUDE.md, and Cursor .mdc rule files directly from your repository stack.",
+      "keywords": ["agents.md", "claude.md template", "cursor rules mdc", "ai coding agent instructions", "copilot instructions"],
+      "answer_points": ["keep AGENTS.md short and high-signal so it does not waste context window tokens", "list exact build, test, and lint commands instead of generic prose", "document forbidden directories and architecture boundaries explicitly"],
+      "sensitive_topic": false
+    },
+    {
+      "slug": "llms-txt-generator",
+      "name": "llms.txt Generator & Validator",
+      "url": "https://toolyfi.com/llms-txt-generator.html",
+      "summary": "Generate and validate llmstxt.org-compliant llms.txt documentation indexes for AI crawlers and coding assistants.",
+      "keywords": ["llms.txt", "llms.txt generator", "llmstxt.org spec", "ai search optimization", "llms.txt validator"],
+      "answer_points": ["start with a single H1 brand/project title and a concise blockquote summary", "organize only high-value canonical documentation links under H2 sections", "place supplementary or secondary pages under an Optional section"],
+      "sensitive_topic": false
+    },
+    {
+      "slug": "json-to-toon",
+      "name": "JSON to TOON Converter",
+      "url": "https://toolyfi.com/json-to-toon.html",
+      "summary": "Convert JSON payloads into compact Token-Oriented Object Notation (TOON) and measure LLM token savings locally.",
+      "keywords": ["json to toon", "toon format llm", "reduce json tokens", "llm token optimization", "compact json prompt"],
+      "answer_points": ["tabular arrays of uniform objects benefit most from TOON key deduplication", "measure token reduction before and after conversion to verify savings on your prompt", "preserve valid JSON fallback when strict tool-calling schemas are required"],
+      "sensitive_topic": false
+    },
+    {
+      "slug": "rag-text-chunker",
+      "name": "RAG Text Chunker",
+      "url": "https://toolyfi.com/rag-text-chunker.html",
+      "summary": "Split documents with recursive, Markdown, sentence, and fixed token strategies with visual overlap highlighting and JSONL export.",
+      "keywords": ["rag chunking", "text splitter", "chunk overlap visualizer", "recursive character text splitter", "rag token chunk size"],
+      "answer_points": ["match chunk size to your embedding model and retrieval granularity (typically 300-600 tokens)", "add 10%-15% overlap to preserve context across section boundaries", "split by Markdown headings first when indexing technical docs"],
+      "sensitive_topic": false
+    },
+    {
+      "slug": "pdf-to-markdown-converter",
+      "name": "PDF to Markdown Converter",
+      "url": "https://toolyfi.com/pdf-to-markdown-converter.html",
+      "summary": "Extract structured headings, lists, and YAML frontmatter Markdown from PDFs inside your browser for LLM and RAG pipelines.",
+      "keywords": ["pdf to markdown", "convert pdf to md for llm", "extract pdf for rag", "browser pdf to markdown"],
+      "answer_points": ["extract clean heading hierarchy so downstream RAG chunkers preserve context", "strip repetitive headers/footers and inspect code blocks after extraction", "process sensitive documents client-side rather than uploading to third-party APIs"],
+      "sensitive_topic": false
+    },
+    {
       "slug": "json-formatter",
       "name": "JSON Formatter",
       "url": "https://toolyfi.com/json-formatter.html",
       "summary": "Format, validate, and minify JSON in the browser.",
       "keywords": ["json formatter", "format json", "pretty print json", "invalid json", "json parser", "json response"],
       "answer_points": ["validate the JSON first", "format it to make nesting and commas visible", "check quoted keys, commas, brackets, and trailing characters"],
-      "sensitive_topic": false
-    },
-    {
-      "slug": "image-compressor",
-      "name": "Image Compressor",
-      "url": "https://toolyfi.com/image-compressor.html",
-      "summary": "Reduce JPG, PNG, or WEBP file size for faster sharing or websites.",
-      "keywords": ["compress image", "reduce image size", "jpg too large", "png too large", "webp size", "website image speed"],
-      "answer_points": ["resize to the largest display size you actually need", "compress a copy rather than the original", "check visual quality after compression"],
-      "sensitive_topic": false
-    },
-    {
-      "slug": "seo-checker",
-      "name": "SEO Checker",
-      "url": "https://toolyfi.com/seo-checker.html",
-      "summary": "Run a focused on-page SEO check.",
-      "keywords": ["on page seo", "seo check", "meta title", "meta description", "h1 missing", "seo audit"],
-      "answer_points": ["check the title, meta description, H1, canonical URL, and indexability", "make sure the page answers one clear search intent", "fix the most important page-level issue before adding more keywords"],
-      "sensitive_topic": false
-    },
-    {
-      "slug": "word-counter",
-      "name": "Word Counter",
-      "url": "https://toolyfi.com/word-counter.html",
-      "summary": "Count words, characters, and reading time.",
-      "keywords": ["word count", "character count", "essay word limit", "reading time", "writing limit"],
-      "answer_points": ["paste the final text rather than a rough outline", "check both words and characters when the platform has a character limit", "remove repeated spaces before checking"],
       "sensitive_topic": false
     },
     {
@@ -48,58 +93,22 @@
       "sensitive_topic": false
     },
     {
-      "slug": "qr-code-generator",
-      "name": "QR Code Generator",
-      "url": "https://toolyfi.com/qr-code-generator.html",
-      "summary": "Create a QR code for a link or Wi-Fi details.",
-      "keywords": ["qr code", "wifi qr", "link qr", "generate qr", "scan qr", "qr for menu"],
-      "answer_points": ["verify the destination before sharing", "leave enough contrast and quiet space around the code", "scan-test the final image from more than one phone"],
+      "slug": "svg-to-png-converter",
+      "name": "SVG to PNG Converter",
+      "url": "https://toolyfi.com/svg-to-png-converter.html",
+      "summary": "Convert SVG files or pasted XML markup to 1x-4x transparent PNG, WebP, or JPG offline.",
+      "keywords": ["svg to png", "convert svg high dpi", "svg transparency png", "svg data uri"],
+      "answer_points": ["ensure the SVG root has explicit viewBox or width/height attributes before scaling", "export at 2x or 3x scale for crisp retina UI assets", "use client-side Canvas rasterization to avoid uploading proprietary logos"],
       "sensitive_topic": false
     },
     {
-      "slug": "invoice-generator",
-      "name": "Invoice Generator",
-      "url": "https://toolyfi.com/invoice-generator.html",
-      "summary": "Create a clean PDF invoice draft in moments.",
-      "keywords": ["make invoice", "invoice template", "pdf invoice", "simple invoice", "freelance invoice"],
-      "answer_points": ["include an invoice number, date, seller details, client details, line items, totals, and payment terms", "check tax treatment for your jurisdiction", "keep a copy of the final invoice and payment record"],
-      "sensitive_topic": true
-    },
-    {
-      "slug": "youtube-transcript-extractor",
-      "name": "YouTube Transcript",
-      "url": "https://toolyfi.com/youtube-transcript-extractor.html",
-      "summary": "Extract a YouTube transcript for faster review.",
-      "keywords": ["youtube transcript", "youtube text", "transcribe youtube", "video transcript", "get transcript"],
-      "answer_points": ["use the video URL and verify that a transcript is available", "clean timestamps or filler words only if the use case allows it", "respect the creator's copyright and do not republish protected content without permission"],
+      "slug": "seo-checker",
+      "name": "SEO Checker",
+      "url": "https://toolyfi.com/seo-checker.html",
+      "summary": "Run a focused on-page SEO check.",
+      "keywords": ["on page seo", "seo check", "meta title", "meta description", "h1 missing", "seo audit"],
+      "answer_points": ["check the title, meta description, H1, canonical URL, and indexability", "make sure the page answers one clear search intent", "fix the most important page-level issue before adding more keywords"],
       "sensitive_topic": false
-    },
-    {
-      "slug": "ai-assistant",
-      "name": "AI Assistant",
-      "url": "https://toolyfi.com/ai-assistant.html",
-      "summary": "Draft articles, emails, and SEO content.",
-      "keywords": ["write email", "article draft", "seo content", "rewrite text", "content outline", "ai writing"],
-      "answer_points": ["give the assistant the audience, goal, tone, and constraints", "fact-check claims before publishing", "treat the output as a draft rather than an authoritative source"],
-      "sensitive_topic": false
-    },
-    {
-      "slug": "prompt-generator",
-      "name": "Prompt Generator",
-      "url": "https://toolyfi.com/prompt-generator.html",
-      "summary": "Build clearer prompts for everyday work.",
-      "keywords": ["prompt help", "write a prompt", "better ai prompt", "prompt template", "chatgpt prompt"],
-      "answer_points": ["state the task, context, audience, format, and constraints", "include an example when the desired output is specific", "ask for a structure that you can review"],
-      "sensitive_topic": false
-    },
-    {
-      "slug": "loan-calculator",
-      "name": "Loan Calculator",
-      "url": "https://toolyfi.com/loan-calculator.html",
-      "summary": "Estimate monthly loan repayments from basic inputs.",
-      "keywords": ["monthly loan payment", "loan repayment", "emi calculator", "loan interest", "mortgage payment estimate"],
-      "answer_points": ["enter principal, interest rate, and term consistently", "compare the estimated payment with the lender's disclosure", "include fees, taxes, insurance, and variable-rate risk when relevant"],
-      "sensitive_topic": true
     }
   ]
 }

@@ -2142,7 +2142,7 @@
           <div class="atlas" id="atlas"></div>
           <div class="archive-wrap" id="archiveWrap">
             <button type="button" class="archive-toggle" id="archiveToggle" aria-expanded="false" aria-controls="archiveGrid">
-              <span id="archiveToggleLabel">Show everyday calculators &amp; utility archive (22)</span>
+              <span id="archiveToggleLabel">Show everyday calculators &amp; utility archive (21)</span>
               <span aria-hidden="true" id="archiveToggleIcon">↓</span>
             </button>
             <div class="archive-grid atlas" id="archiveGrid" hidden></div>
@@ -2701,13 +2701,6 @@
           "Regional",
           "daraz-fee-calculator.html",
         ],
-        [
-          "Marketplace Fee Calculator (BR)",
-          "Legacy marketplace fee calculator for Mercado Livre, Shopee, Amazon & Shein.",
-          "Archive",
-          "Regional",
-          "Calculadora-taxas-marketplace.html",
-        ],
       ].map(([name, desc, category, tag, url]) => ({ name, desc, category, tag, url }));
 
       const CORE_CATEGORIES = ["AI & LLM", "Dev & Data", "Image"];
@@ -2734,6 +2727,19 @@
         })[c] || "ai";
 
       const toolPhotos = {
+        "LLM API Cost Calculator": "/src/assets/images/llm_api_cost_1798524598462.jpg",
+        "LLM VRAM Calculator": "/src/assets/images/llm_vram_gpu_1798524598071.jpg",
+        "llms.txt Generator": "/src/assets/images/llms_txt_index_1798524600427.jpg",
+        "MCP Config Generator": "/src/assets/images/mcp_config_plug_1798524600114.jpg",
+        "AGENTS.md Generator": "/src/assets/images/agents_md_spec_1798524599851.jpg",
+        "JSON to TOON Converter": "/src/assets/images/json_toon_compress_1798524601612.jpg",
+        "RAG Text Chunker": "/images/thumbs/rag-text-chunker.svg",
+        "PDF to Markdown Converter": "/images/thumbs/pdf-to-markdown-converter.svg",
+        "SVG to PNG Converter": "/images/thumbs/svg-to-png-converter.svg",
+        "AVIF to PNG Converter": "/images/thumbs/avif-to-png-converter.svg",
+        "WebP to PNG Converter": "/images/thumbs/webp-to-png-converter.svg",
+        "WhatsApp Chat Viewer": "/images/thumbs/whatsapp-chat-viewer.svg",
+        "Daraz Fee Calculator": "/images/thumbs/daraz-fee-calculator.svg",
         "AI Assistant": "/images/thumbs/ai-assistant.jpg",
         "AI Image Generator": "/images/thumbs/ai-image-generator.jpg",
         "AI Text Detector": "/images/thumbs/ai-text-detector.jpg",
@@ -2805,7 +2811,7 @@
       };
 
       const tile = (tool, i, featured = false) =>
-        `<a class="tile ${typeClass(tool.category)} ${featured ? "featured" : ""}" href="${tool.url}"><span class="tile-number">${String(i + 1).padStart(2, "0")}</span><span class="tile-top"><span class="tile-icon">${icons[tool.category]}</span><span class="tile-arrow">↗</span></span><span class="tile-visual">${toolPhotos[tool.name] ? `<img class="tile-photo" src="${toolPhotos[tool.name]}" alt="${tool.name} visual" width="160" height="100" loading="lazy" decoding="async" onerror="this.style.display='none'">` : ""}${visualFor(tool)}</span><span><strong>${tool.name}</strong><small>${tool.desc}</small></span><span class="tile-tag">${featured ? "Start here" : tool.tag}</span></a>`;
+        `<a class="tile ${typeClass(tool.category)} ${featured ? "featured" : ""}" href="${tool.url}"><span class="tile-number">${String(i + 1).padStart(2, "0")}</span><span class="tile-top"><span class="tile-icon">${icons[tool.category]}</span><span class="tile-arrow">↗</span></span><span class="tile-visual">${toolPhotos[tool.name] ? `<img class="tile-photo" src="${toolPhotos[tool.name]}" alt="${tool.name} visual" width="160" height="100" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : ""}${visualFor(tool)}</span><span><strong>${tool.name}</strong><small>${tool.desc}</small></span><span class="tile-tag">${featured ? "Start here" : tool.tag}</span></a>`;
 
       const renderGroup = (category, list, gi) =>
         `<section class="atlas-group"><div class="atlas-label"><span class="num">${String(gi + 1).padStart(2, "0")}</span><span>${icons[category]}</span><h3>${category}</h3><p>${categoryNotes[category]}</p><small>${list.length} tools</small></div><div class="atlas-tools">${list.map((t, i) => tile(t, i, i === 0)).join("")}</div></section>`;
@@ -2990,7 +2996,7 @@
         if (directorySearch && !document.querySelector(".directory-kicker")) {
           directorySearch.insertAdjacentHTML(
             "beforebegin",
-            '<div class="directory-kicker"><span>AI, LLM &amp; dev workbench</span><span>43 core tools · 22 archive</span></div>',
+            '<div class="directory-kicker"><span>AI, LLM &amp; dev workbench</span><span>43 core tools · 21 archive</span></div>',
           );
         }
         const revealTargets = document.querySelectorAll(

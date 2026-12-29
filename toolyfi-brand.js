@@ -16,9 +16,9 @@
           '<span>Tool<span class="tf-word-accent">yfi</span></span>' +
         '</a>' +
         '<nav class="tf-global-links" aria-label="Toolyfi navigation">' +
-          '<a href="/">Home</a>' +
+          '<a href="/">Hub</a>' +
           '<a href="/#directory">Categories</a>' +
-          '<a href="/word-counter.html">Text tools</a>' +
+          '<a href="/llm-api-cost-calculator.html">AI &amp; LLM</a>' +
         '</nav>' +
         '<a class="tf-all-tools" href="/#directory">All tools</a>' +
       '</div>';

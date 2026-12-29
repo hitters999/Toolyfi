@@ -26,11 +26,13 @@ const BLOCKED_EXACT = new Set([
   '/.env',
   '/.env.example',
   '/metadata.json',
-  '/research-queue.md'
+  '/research-queue.md',
+  '/DISTRIBUTION-PLAYBOOK.md'
 ]);
 
 const INDEX_ALIASES = new Map([
   ['/index.html', '/'],
+  ['/pt-br/index.html', '/pt-br/'],
   ['/15-Seconds-For-ALLAH/index.html', '/15-Seconds-For-ALLAH/'],
   ['/pt-br/calculadora-shopee/index.html', '/pt-br/calculadora-shopee/'],
   ['/pt-br/calculadora-mercado-livre/index.html', '/pt-br/calculadora-mercado-livre/'],

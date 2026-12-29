@@ -4,11 +4,15 @@ on:
   push:
     branches:
       - main
+      - master
     paths:
       - "**/*.html"
+      - "robots.txt"
       - "scripts/url-registry.json"
       - "scripts/generate-sitemaps.js"
+      - "scripts/seo-check.js"
       - "sitemap.js"
+      - ".github/workflows/update-sitemap.yml"
   workflow_dispatch:
 
 permissions:
@@ -20,7 +24,7 @@ concurrency:
 
 jobs:
   update-sitemap:
-    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[skip ci]')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository with full history
@@ -33,20 +37,25 @@ jobs:
         with:
           node-version: 20
 
-      - name: Regenerate sitemap.xml from Git history
+      - name: Install dependencies for SEO verification
+        run: npm install --omit=dev --no-audit --no-fund --no-package-lock
+
+      - name: Regenerate sitemaps from Git history
         run: node sitemap.js --use-git
 
       - name: Run SEO validation checks
         run: node scripts/seo-check.js
 
-      - name: Commit updated sitemap if changed
+      - name: Commit updated sitemaps if changed
         run: |
           if [ -n "$(git status --porcelain sitemap.xml pt-br/sitemap.xml 15-Seconds-For-ALLAH/sitemap.xml scripts/sitemap-cache.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add sitemap.xml pt-br/sitemap.xml 15-Seconds-For-ALLAH/sitemap.xml scripts/sitemap-cache.json
             git commit -m "chore(seo): auto-update sitemaps lastmod [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
             git push
           else
             echo "Sitemap already up to date."
           fi
+

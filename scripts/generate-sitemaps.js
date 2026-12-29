@@ -247,7 +247,7 @@ function generate(options = {}) {
     nextCache[expectedLoc] = { hash: currentHash, lastmod };
 
     const item = { loc: expectedLoc, lastmod, urlPath };
-    if (urlPath.startsWith('/pt-br/')) {
+    if (urlPath.startsWith('/pt-br/') || urlPath === '/Calculadora-taxas-marketplace.html') {
       ptbrUrls.push(item);
     } else {
       mainUrls.push(item);

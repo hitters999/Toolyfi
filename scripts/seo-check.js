@@ -225,10 +225,11 @@ async function main() {
   const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const ptbrHubPath = path.join(ROOT, 'pt-br', 'index.html');
   const ptbrHubHtml = fs.existsSync(ptbrHubPath) ? fs.readFileSync(ptbrHubPath, 'utf8') : '';
+  const isPtbrUrl = (p) => p.startsWith('/pt-br/') || p === '/Calculadora-taxas-marketplace.html';
   for (const { rel, urlPath, html } of indexablePages) {
-    if (urlPath.startsWith('/pt-br/')) {
+    if (isPtbrUrl(urlPath)) {
       if (urlPath !== '/pt-br/') {
-        const ptRel = urlPath.replace(/^\/pt-br\//, '');
+        const ptRel = urlPath.replace(/^\/pt-br\//, '').replace(/^\//, '');
         if (!ptbrHubHtml.includes(urlPath) && !ptbrHubHtml.includes(ptRel)) {
           fail(`Orphan risk: pt-br/index.html does not link to PT-BR page ${rel}`);
         }
@@ -238,6 +239,9 @@ async function main() {
       if (!indexHtml.includes(rel) && !indexHtml.includes(urlPath) && !indexHtml.includes(relUrlPath)) {
         fail(`Orphan risk: index.html does not link to indexable page ${rel}`);
       }
+    }
+    if (/#tools\b/i.test(html)) {
+      fail(`Dead #tools anchor found on ${rel} (use #directory instead)`);
     }
     const cleanHtml = html.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '');
     for (const m of cleanHtml.matchAll(/<a\b[^>]*\bhref=["']([^"'#][^"']*)["']/gi)) {
@@ -284,13 +288,13 @@ async function main() {
   const mainLocs = [...mainXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1].trim());
   if (new Set(mainLocs).size !== mainLocs.length) fail('Duplicate <loc> entries in sitemap.xml');
   const mainLocSet = new Set(mainLocs);
-  const expectedMain = [...indexableUrlPaths].filter((p) => !p.startsWith('/pt-br/'));
+  const expectedMain = [...indexableUrlPaths].filter((p) => !isPtbrUrl(p));
   for (const p of expectedMain) {
     if (!mainLocSet.has(`${ORIGIN}${p}`)) fail(`Indexable EN page missing from sitemap.xml: ${ORIGIN}${p}`);
   }
   for (const loc of mainLocs) {
     const p = loc.replace(ORIGIN, '');
-    if (p.startsWith('/pt-br/')) fail(`PT-BR URL should live in pt-br/sitemap.xml, not sitemap.xml: ${loc}`);
+    if (isPtbrUrl(p)) fail(`PT-BR URL should live in pt-br/sitemap.xml, not sitemap.xml: ${loc}`);
     if (!indexableUrlPaths.has(p)) fail(`Non-indexable/invalid URL present in sitemap.xml: ${loc}`);
   }
 
@@ -300,13 +304,13 @@ async function main() {
   const ptbrLocs = [...ptbrXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1].trim());
   if (new Set(ptbrLocs).size !== ptbrLocs.length) fail('Duplicate <loc> entries in pt-br/sitemap.xml');
   const ptbrLocSet = new Set(ptbrLocs);
-  const expectedPtbr = [...indexableUrlPaths].filter((p) => p.startsWith('/pt-br/'));
+  const expectedPtbr = [...indexableUrlPaths].filter((p) => isPtbrUrl(p));
   for (const p of expectedPtbr) {
     if (!ptbrLocSet.has(`${ORIGIN}${p}`)) fail(`Indexable PT-BR page missing from pt-br/sitemap.xml: ${ORIGIN}${p}`);
   }
   for (const loc of ptbrLocs) {
     const p = loc.replace(ORIGIN, '');
-    if (!p.startsWith('/pt-br/') || !indexableUrlPaths.has(p)) {
+    if (!isPtbrUrl(p) || !indexableUrlPaths.has(p)) {
       fail(`Non-PT-BR or invalid URL present in pt-br/sitemap.xml: ${loc}`);
     }
   }
@@ -336,8 +340,8 @@ async function main() {
   try {
     const port = server.address().port;
 
-    // Test every EN & PT-BR sitemap URL returns 200
-    for (const loc of [...mainLocs, ...ptbrLocs]) {
+    // Test every EN & PT-BR sitemap URL + /llms.txt returns 200
+    for (const loc of [...mainLocs, ...ptbrLocs, `${ORIGIN}/llms.txt`]) {
       const p = loc.replace(ORIGIN, '') || '/';
       const res = await httpRequest(port, p);
       if (res.status !== 200) fail(`Live HTTP ${res.status} (expected 200) for sitemap URL ${p}`);
